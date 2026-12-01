@@ -77,6 +77,7 @@ This rebuilds the public `media` branch and prints `https://raw.githubuserconten
 
 ## 6. Schedule in Buffer (both channels, every reel)
 - get_account → currentTime. list_posts (scheduled) for both channel ids → occupied times.
+- Max 2 posts per channel per day (YouTube has a daily upload limit). Read `notes` in state/log.json first.
 - Slots: every day at `daily_slots` (Europe/Zurich, e.g. 12:30 and 16:30). Assign each reel to the next free slot
   that is at least 2 h in the future. Same slot for YouTube and Instagram. Max 10 scheduled per channel (Buffer free).
 - YouTube: `create_post` channelId=youtube, schedulingType automatic, mode customScheduled, dueAt (with +01:00/+02:00 offset),

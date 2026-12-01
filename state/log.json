@@ -44,7 +44,7 @@
       "id": "04_indus",
       "topic": "Indus Valley drains/cities",
       "batch": "batch01",
-      "status": "scheduled",
+      "status": "published",
       "how": "auto",
       "date": "2026-12-01 12:30",
       "yt_post_id": "6b0e89f8b4f5393b0ca7a803",
@@ -54,9 +54,9 @@
       "id": "10_salt_march",
       "topic": "Salt March 1930",
       "batch": "batch01",
-      "status": "scheduled",
+      "status": "instagram published 2026-12-01; youtube scheduled",
       "how": "auto",
-      "date": "2026-12-01 16:30",
+      "date": "IG 2026-12-01 ~17:06 (retry); YT 2026-12-04 16:30",
       "yt_post_id": "6b0e8a008fb9dd9ea6a8af91",
       "ig_post_id": "6b0e8a0212bfe4362f17d9cb"
     },
@@ -120,5 +120,9 @@
     "09_economy_history": "India's share of world GDP 1700 vs 1950",
     "11_independence": "15 August 1947 / Tryst with Destiny",
     "15_yoga": "Yoga / Patanjali / International Day of Yoga"
-  }
+  },
+  "notes": [
+    "Fri 4 Dec 16:30: YouTube slot is taken by 10_salt_march (delayed by YouTube's daily limit on 1 Dec). The Instagram 16:30 slot that day is FREE: give it to the first reel of the 3 Dec run on Instagram only, and schedule that reel's YouTube post at the next free YouTube slot. Never more than 2 posts per channel per day.",
+    "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit."
+  ]
 }
