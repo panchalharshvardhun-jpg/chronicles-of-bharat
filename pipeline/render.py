@@ -17,6 +17,26 @@ INK = hx('2b1d14'); SAF = hx('e07b1a'); SAF_D = hx('b35a0c'); IND_ = hx('22306b'
 PAPER = hx('f1e4c6'); PAPER_L = hx('f7eed9'); SEA = hx('d6c7a1'); LAND = hx('efe1bf'); RIVER = hx('6f8fa8')
 PANEL = (40, 420, 1000, 940)          # x, y, w, h
 CAP_Y = 1470
+# accent theme per reel (layout stays parchment/ink; accents change per topic)
+THEMES = {
+  'saffron': ('e07b1a', 'b35a0c'),   # ancient science
+  'crimson': ('c0392b', '8e1b1b'),   # empires & wars
+  'indigo':  ('4a56c8', '26308a'),   # freedom struggle & politics
+  'emerald': ('16a37f', '0b6b54'),   # economy & tech
+  'cosmic':  ('7b5be0', '4a2fa6'),   # space & science
+  'peacock': ('0e94a8', '0a5f6e'),   # culture
+  'lotus':   ('d1497f', '962457'),   # culture alt
+}
+PILLAR_THEME = {'Ancient science':'saffron','Empires':'crimson','Wars':'crimson','History':'crimson','Freedom struggle':'indigo',
+  'Politics':'indigo','Independence':'indigo','Economy':'emerald','Tech':'emerald','Modern':'cosmic','Space':'cosmic','Culture':'peacock'}
+ACC = hx('e07b1a'); ACC_D = hx('b35a0c')
+def set_theme(reel):
+    global ACC, ACC_D
+    name = reel.get('theme') or PILLAR_THEME.get(reel.get('pillar',''), None)
+    if name is None:
+        pl = reel.get('pillar','').lower()
+        name = next((v for k, v in PILLAR_THEME.items() if k.lower() in pl), 'saffron')
+    a, d = THEMES[name]; ACC = hx(a); ACC_D = hx(d); return name
 
 # ---------- helpers ----------
 def ease(x): x = min(max(x,0),1); return 1-(1-x)**3
@@ -98,6 +118,10 @@ def draw_map_base(sc, scale):
         _,y = pj(0, lat); cr.move_to(0, y); cr.line_to(PANEL[2], y); cr.stroke()
     cr.set_dash([])
     hl = set(sc.get('hl', [])); hl2 = set(sc.get('hl2', []))
+    era = sc.get('era')                      # None = today's borders; 'undivided' = pre-1947 India (IND+PAK+BGD)
+    merged = set()
+    if era == 'undivided':
+        merged = {'IND', 'PAK', 'BGD'} if ('IND' in hl or not hl) else set(); hl |= merged
     narrow = (sc['box'][1]-sc['box'][0]) < 20
     for c in WORLD['countries']:
         for ring in c['rings']:
@@ -106,10 +130,27 @@ def draw_map_base(sc, scale):
             cr.close_path()
         on = c['a3'] in hl or c['a3'] in hl2
         if c['a3'] in hl2: setc(cr, TEAL, 0.7)
-        elif c['a3'] in hl: setc(cr, SAF, 0.45 if narrow else 0.82)
+        elif c['a3'] in hl: setc(cr, ACC, 0.45 if narrow else 0.82)
         else: setc(cr, LAND)
+        if c['a3'] in merged: cr.fill(); continue          # no modern internal borders
         cr.fill_preserve(); cr.set_line_width(1.6 if on else 1.1)
         setc(cr, INK, 0.75 if on else 0.45); cr.stroke()
+    if merged:
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union
+        polys = [Polygon(r).buffer(0.02) for c in WORLD['countries'] if c['a3'] in merged for r in c['rings'] if len(r) > 3]
+        u = unary_union(polys); geoms = getattr(u, 'geoms', [u])
+        for g in geoms:
+            for ring_ in [g.exterior] + list(g.interiors):
+                for i, (lo, la) in enumerate(ring_.coords):
+                    x, y = pj(lo, la); (cr.move_to if i == 0 else cr.line_to)(x, y)
+                cr.close_path()
+        cr.set_line_width(2.2); setc(cr, INK, 0.8); cr.stroke()
+    tag = sc.get('tag') or ('Undivided India, before 1947' if era == 'undivided' else None)
+    if tag:
+        font(cr, "Montserrat", 26, True); e = cr.text_extents(tag)
+        rrect(cr, 28, 28, e.x_advance+36, 52, 26); setc(cr, PAPER_L, 0.92); cr.fill_preserve(); cr.set_line_width(2); setc(cr, ACC_D); cr.stroke()
+        setc(cr, ACC_D); cr.move_to(46, 54 - (e.y_bearing + e.height/2)); cr.show_text(tag)
     setc(cr, RIVER, 0.75); cr.set_line_width(2.0)
     for ln in WORLD['rivers']:
         for i,(lo,la) in enumerate(ln):
@@ -170,8 +211,8 @@ class MapScene:
             cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
             for i,(x,y) in enumerate(part): (cr.move_to if i==0 else cr.line_to)(x,y)
             cr.set_line_width(11); setc(cr, PAPER_L, 0.85); cr.stroke_preserve()
-            cr.set_dash([18, 12]); cr.set_line_width(6); setc(cr, SAF_D if ri==0 else IND_); cr.stroke(); cr.set_dash([])
-            hx_, hy_ = part[-1]; cr.arc(hx_, hy_, 11, 0, 2*math.pi); setc(cr, SAF_D if ri==0 else IND_); cr.fill_preserve()
+            cr.set_dash([18, 12], -t*40); cr.set_line_width(6); setc(cr, ACC_D if ri==0 else IND_); cr.stroke(); cr.set_dash([])
+            hx_, hy_ = part[-1]; cr.arc(hx_, hy_, 11 + 3*math.sin(t*8), 0, 2*math.pi); setc(cr, ACC_D if ri==0 else IND_); cr.fill_preserve()
             cr.set_line_width(3); setc(cr, PAPER_L); cr.stroke()
         if self.sc.get('km') and rfrac > 0.6:
             mx, my = self.routes[0][len(self.routes[0])//2]
@@ -184,20 +225,43 @@ class MapScene:
             if p <= 0: continue
             a = ease(p); rr = 14*back(p)
             if p < 2.2:
-                rp = (p % 1.1)/1.1; cr.arc(x, y, 14+46*rp, 0, 2*math.pi); cr.set_line_width(4); setc(cr, SAF_D, 0.55*(1-rp)*a); cr.stroke()
+                rp = (p % 1.1)/1.1; cr.arc(x, y, 14+46*rp, 0, 2*math.pi); cr.set_line_width(4); setc(cr, ACC_D, 0.55*(1-rp)*a); cr.stroke()
             cr.arc(x, y+3, rr+2, 0, 2*math.pi); setc(cr, INK, 0.3*a); cr.fill()
-            cr.arc(x, y, rr, 0, 2*math.pi); setc(cr, IND_, a); cr.fill_preserve(); cr.set_line_width(4); setc(cr, PAPER_L, a); cr.stroke()
+            cr.arc(x, y, rr, 0, 2*math.pi); setc(cr, ACC_D if i % 2 else IND_, a); cr.fill_preserve(); cr.set_line_width(4); setc(cr, PAPER_L, a); cr.stroke()
             side = fside or (1 if x < w*0.55 else -1)
             label_box(cr, lab, x, y - (34 if i % 2 else 0), a, side, (w,h))
         cr.restore()
 
+# ---------- extra motion ----------
+def sunburst(cr, cx, cy, r, t, alpha=1.0, n=24):
+    cr.save(); cr.translate(cx, cy); cr.rotate(-t*0.08)
+    for i in range(n):
+        a0 = i*2*math.pi/n; a1 = a0 + math.pi/n*0.55
+        cr.move_to(0, 0); cr.arc(0, 0, r, a0, a1); cr.close_path()
+    setc(cr, ACC, 0.10*alpha); cr.fill(); cr.restore()
+
+_MOTES = np.random.default_rng(11).random((26, 4))
+def motes(cr, t, w, h, alpha=1.0):
+    for (u, v, sp, ph) in _MOTES:
+        y = (v*h - t*(18+30*sp)) % h; x = u*w + 14*math.sin(t*0.7 + ph*6)
+        tw = 0.5 + 0.5*math.sin(t*2 + ph*9)
+        cr.arc(x, y, 2.5 + 3*sp, 0, 2*math.pi); setc(cr, ACC, (0.12 + 0.25*tw)*alpha); cr.fill()
+
+def burst(cr, cx, cy, t, alpha=1.0):
+    p = ease(t/0.6)
+    if p >= 1 or p <= 0: return
+    for i in range(14):
+        a = i*2*math.pi/14; r0 = 120 + 220*p; r1 = r0 + 60*(1-p)
+        cr.move_to(cx+math.cos(a)*r0, cy+math.sin(a)*r0); cr.line_to(cx+math.cos(a)*r1, cy+math.sin(a)*r1)
+    cr.set_line_width(8); cr.set_line_cap(cairo.LINE_CAP_ROUND); setc(cr, ACC, (1-p)*0.8*alpha); cr.stroke()
+
 # ---------- motif ring ----------
 def ring(cr, cx, cy, r, t, alpha=1.0):
     cr.save(); cr.translate(cx, cy); cr.rotate(t*0.12)
-    cr.set_line_width(3); setc(cr, SAF, 0.55*alpha); cr.arc(0,0,r,0,2*math.pi); cr.stroke()
+    cr.set_line_width(3); setc(cr, ACC, 0.55*alpha); cr.arc(0,0,r,0,2*math.pi); cr.stroke()
     cr.set_line_width(1.5); setc(cr, INK, 0.25*alpha); cr.arc(0,0,r+16,0,2*math.pi); cr.stroke(); cr.arc(0,0,r-16,0,2*math.pi); cr.stroke()
     for i in range(48):
-        a = i*2*math.pi/48; cr.arc(math.cos(a)*(r+16), math.sin(a)*(r+16), 3.2 if i%4 else 5.5, 0, 2*math.pi); setc(cr, SAF_D if i%4==0 else INK, 0.5*alpha); cr.fill()
+        a = i*2*math.pi/48; cr.arc(math.cos(a)*(r+16), math.sin(a)*(r+16), 3.2 if i%4 else 5.5, 0, 2*math.pi); setc(cr, ACC_D if i%4==0 else INK, 0.5*alpha); cr.fill()
     cr.rotate(-t*0.24)
     for i in range(16):
         a = i*2*math.pi/16; cr.save(); cr.rotate(a); cr.move_to(r-16, 0)
@@ -529,27 +593,33 @@ class IconScene:
     def __init__(self, sc, dur): self.sc, self.dur = sc, dur
     def draw(self, cr, t):
         w, h = PANEL[2], PANEL[3]; cx, cy = w/2, 395
+        motes(cr, t, w, h, ease(t/0.6))
+        sunburst(cr, cx, cy, 470, t, ease(t/0.6))
+        cr.arc(cx, cy, 270 + 8*math.sin(t*1.5), 0, 2*math.pi); setc(cr, ACC, 0.10*ease(t/0.5)); cr.fill()
         ring(cr, cx, cy, 300, t, ease(t/0.5))
         p = back(t/0.5); cr.save(); cr.translate(cx, cy + 6*math.sin(t*1.3)); cr.scale(max(p, 0.01)*1.05, max(p, 0.01)*1.05)
         ICONS[self.sc['icon']](cr, t); cr.restore()
         a = ease((t-0.2)/0.4)
         text_c(cr, self.sc['head'], cx, 780 + 20*(1-a), "Cardo", 70, INK, True, maxw=900, alpha=a)
         a2 = ease((t-0.4)/0.4)
-        text_c(cr, self.sc['sub'], cx, 860 + 20*(1-a2), "Montserrat", 38, SAF_D, True, maxw=880, alpha=a2)
+        text_c(cr, self.sc['sub'], cx, 860 + 20*(1-a2), "Montserrat", 38, ACC_D, True, maxw=880, alpha=a2)
 
 NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 class BigScene:
     def __init__(self, sc, dur): self.sc, self.dur = sc, dur
     def draw(self, cr, t):
         w, h = PANEL[2], PANEL[3]; cx, cy = w/2, 420
+        motes(cr, t, w, h, ease(t/0.6))
+        sunburst(cr, cx, cy, 500, t, ease(t/0.6), n=32)
         ring(cr, cx, cy, 330, t, ease(t/0.5))
+        burst(cr, cx, cy, t - (1.4 if self.sc.get('count') is not None else 0.35))
         s = self.sc['text']; c = self.sc.get('count')
         if c is not None:
             m = NUM.search(s); num = m.group(0); dec = len(num.split('.')[1]) if '.' in num else 0
             v = c*ease((t-0.1)/1.3); fs = f"{v:,.{dec}f}" if ',' in num else f"{v:.{dec}f}"
             s = s[:m.start()] + fs + s[m.end():]
         p = back(t/0.45); size = (150 if self.sc.get('small') else 250)*max(p, 0.01)
-        text_c(cr, s, cx+8, cy+10, "Anton", size, SAF, maxw=860)
+        text_c(cr, s, cx+8, cy+10, "Anton", size, ACC, maxw=860)
         text_c(cr, s, cx, cy, "Anton", size, IND_, maxw=860, stroke=PAPER_L, sw=6)
         a = ease((t-0.3)/0.4)
         for i, ln in enumerate(wrap(cr, self.sc['sub'], "Montserrat", 40, True, 860)[:2]):
@@ -568,9 +638,37 @@ class BarsScene:
             bw = (w-260)*v/mx*p
             rrect(cr, 60, y, w-260, bh-30, 14); setc(cr, INK, 0.08); cr.fill()
             if bw > 2:
-                rrect(cr, 60, y, max(bw, 30), bh-30, 14); setc(cr, SAF if i == 0 else IND_, 0.92); cr.fill_preserve(); cr.set_line_width(4); setc(cr, INK, 0.8); cr.stroke()
+                rrect(cr, 60, y, max(bw, 30), bh-30, 14); setc(cr, ACC if i == 0 else IND_, 0.92); cr.fill_preserve(); cr.set_line_width(4); setc(cr, INK, 0.8); cr.stroke()
             text_c(cr, f"{v*p:.0f}%", 60+max(bw, 30)+90, y+(bh-30)/2, "Anton", 70, INK, alpha=min(1, p*3))
         text_c(cr, "Source: Angus Maddison", w/2, h-50, "Montserrat", 26, INK, alpha=0.55*a)
+
+class TimelineScene:
+    """{"t":"timeline","head":"...","items":[["499","Aryabhatiya"],["1975","Satellite"]],"hi":1}"""
+    def __init__(self, sc, dur): self.sc, self.dur = sc, dur
+    def draw(self, cr, t):
+        w, h = PANEL[2], PANEL[3]; a = ease(t/0.4)
+        motes(cr, t, w, h, a)
+        text_c(cr, self.sc['head'], w/2, 110, "Cardo", 64, INK, True, maxw=900, alpha=a)
+        items = self.sc['items']; n = len(items); x0, x1 = 80, w-80; y = 520
+        step = (len(items) and 1.6/max(n,1)) or 0.5
+        lp = ease((t-0.2)/(0.4+step*n))
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.move_to(x0, y); cr.line_to(x1, y); cr.set_line_width(10); setc(cr, INK, 0.12); cr.stroke()
+        cr.move_to(x0, y); cr.line_to(x0+(x1-x0)*lp, y); cr.set_line_width(10); setc(cr, ACC_D); cr.stroke()
+        hi = self.sc.get('hi', n-1)
+        for i, (yr, lab) in enumerate(items):
+            x = x0 + (x1-x0)*(i+0.5)/n; p = (t - 0.3 - i*step)/0.5
+            if p <= 0: continue
+            q = ease(p); rr = (26 if i == hi else 18)*back(min(p, 1))
+            if i == hi:
+                rp = (t % 1.2)/1.2; cr.arc(x, y, rr+40*rp, 0, 2*math.pi); cr.set_line_width(4); setc(cr, ACC, 0.6*(1-rp)); cr.stroke()
+            cr.arc(x, y, rr, 0, 2*math.pi); setc(cr, ACC if i == hi else IND_, q); cr.fill_preserve(); cr.set_line_width(5); setc(cr, PAPER_L, q); cr.stroke()
+            up = (i % 2 == 0)
+            yy = y - 290 if up else y + 100
+            cr.move_to(x, y + (-rr if up else rr)); cr.line_to(x, y - 70 if up else y + 70); cr.set_line_width(3); setc(cr, INK, 0.4*q); cr.stroke()
+            text_c(cr, yr, x, yy + 15*(1-q), "Anton", 84 if i == hi else 70, ACC_D if i == hi else INK, alpha=q, maxw=(x1-x0)/n+40)
+            for k, ln in enumerate(wrap(cr, lab, "Montserrat", 32, True, (x1-x0)/n + 40)[:3]):
+                text_c(cr, ln, x, yy + 78 + k*40, "Montserrat", 32, INK, True, alpha=q*0.9)
 
 INDIA_RINGS = [r for c in WORLD['countries'] if c['a3'] == 'IND' for r in c['rings']]
 class EndScene:
@@ -591,7 +689,7 @@ class EndScene:
         rrect(cr, cx-230, 845, 460, 76, 38); setc(cr, SAF_D, a2); cr.fill()
         text_c(cr, "FOLLOW FOR MORE", cx, 883, "Montserrat", 36, PAPER_L, True, alpha=a2)
 
-KINDS = {'map': MapScene, 'icon': IconScene, 'big': BigScene, 'bars': BarsScene, 'end': EndScene}
+KINDS = {'map': MapScene, 'icon': IconScene, 'big': BigScene, 'bars': BarsScene, 'end': EndScene, 'timeline': TimelineScene}
 
 # ---------- text & voice ----------
 TOK = re.compile(r'\{([^|}]*)\|([^}]*)\}|(\S+)')
@@ -723,6 +821,7 @@ def music_bed(name, N, voice, moff=None):
 # ---------- build ----------
 def build(reel):
     rid = reel['id']; scenes = []; t = 0.3; GAP = 0.3
+    set_theme(reel)
     voice = []
     for i, (line, sc) in enumerate(reel['scenes']):
         a, sr = tts(spoken_text(line)); a = trim(a, sr); a48 = resample_poly(a, 2, 1).astype(np.float32) if sr == 24000 else a
@@ -734,6 +833,10 @@ def build(reel):
         s['vstart'] = 0.0 if i == 0 else s['start'] - 0.12
         s['vend'] = scenes[i+1]['start'] - 0.12 if i+1 < len(scenes) else total
         s['obj'] = KINDS[s['sc']['t']](s['sc'], s['vend'] - s['vstart'])
+        s['idx'] = i
+        TR = ['iris', 'wipe', 'slide', 'zoom', 'fade']
+        seed = sum(map(ord, rid))
+        s['tr'] = s['sc'].get('tr') or TR[(seed + i) % len(TR)]
     # audio
     N = int(total*SR)+SR; mix = np.zeros(N, np.float32); v = np.zeros(N, np.float32)
     for st, a in voice: s0 = int(st*SR); v[s0:s0+len(a)] += a
@@ -789,6 +892,24 @@ def render(reel, preview_times=None):
             if t > s['vend']: alpha = 1 - (t - s['vend'])/0.3
             pc = cairo.Context(pan); pc.set_operator(cairo.OPERATOR_CLEAR); pc.paint(); pc.set_operator(cairo.OPERATOR_OVER)
             s['obj'].draw(pc, t - s['vstart'])
+            q = (t - s['vstart'])/0.5; tr = s.get('tr', 'fade')
+            if s['idx'] > 0 and 0 <= q < 1 and t <= s['vend']:
+                e_ = ease(q); cr.save()
+                if tr == 'iris':
+                    cr.arc(x0+pw/2, y0+ph/2, 40 + e_*math.hypot(pw, ph)/2, 0, 2*math.pi); cr.clip()
+                    cr.set_source_surface(pan, x0, y0); cr.paint()
+                    cr.arc(x0+pw/2, y0+ph/2, 40 + e_*math.hypot(pw, ph)/2, 0, 2*math.pi); cr.set_line_width(14); setc(cr, ACC, 0.9*(1-e_)); cr.stroke()
+                elif tr == 'wipe':
+                    cr.rectangle(x0, y0, pw*e_, ph); cr.clip(); cr.set_source_surface(pan, x0, y0); cr.paint(); cr.reset_clip()
+                    cr.rectangle(x0+pw*e_-14, y0, 28, ph); setc(cr, ACC, 0.95*(1-e_*0.6)); cr.fill()
+                elif tr == 'slide':
+                    cr.set_source_surface(pan, x0, y0 + (1-e_)*160); cr.paint_with_alpha(e_)
+                elif tr == 'zoom':
+                    zz = 0.82 + 0.18*e_; cr.translate(x0+pw/2, y0+ph/2); cr.scale(zz, zz); cr.translate(-pw/2, -ph/2)
+                    cr.set_source_surface(pan, 0, 0); cr.paint_with_alpha(e_)
+                else:
+                    cr.set_source_surface(pan, x0, y0); cr.paint_with_alpha(e_)
+                cr.restore(); continue
             cr.set_source_surface(pan, x0, y0); cr.paint_with_alpha(max(0, min(1, alpha)))
         cr.restore()
         rrect(cr, x0, y0, pw, ph, 20); cr.set_line_width(5); setc(cr, INK, 0.85); cr.stroke()
@@ -811,11 +932,11 @@ def render(reel, preview_times=None):
                     fe = cr.font_extents(); y = CAP_Y + (fe[0]-fe[1])/2
                     cr.move_to(x, y); cr.text_path(d); cr.set_line_join(cairo.LINE_JOIN_ROUND)
                     cr.set_line_width(14); setc(cr, INK); cr.stroke_preserve()
-                    setc(cr, SAF if j == cur else PAPER_L); cr.fill(); x += wv + spw
+                    setc(cr, ACC if j == cur else PAPER_L); cr.fill(); x += wv + spw
                 break
         # progress
         cr.rectangle(80, 1640, W-160, 8); setc(cr, INK, 0.15); cr.fill()
-        cr.rectangle(80, 1640, (W-160)*t/total, 8); setc(cr, SAF_D); cr.fill()
+        cr.rectangle(80, 1640, (W-160)*t/total, 8); setc(cr, ACC_D); cr.fill()
         frame.flush()
         if preview_times is None: ff.stdin.write(bytes(frame.get_data()))
         else: frame.write_to_png(f"{OUT}/prev_{rid}_{t:05.2f}.png")

@@ -44,6 +44,20 @@ Create `batches/batchNN.py` (next number). Copy the structure of batches/batch01
 - New Indian words (names, places, Sanskrit) → add IPA to `LEX` in pipeline/indvoice.py (look at existing entries;
   keep "India", "Hindu", "UPI" American). Lowercase key.
 
+Visual variety (keep using it, don't make every reel look the same):
+- Colour theme per reel from `pillar` (or set `"theme"`): saffron = ancient science, crimson = empires/wars/history,
+  indigo = freedom struggle/independence/politics, emerald = economy/tech, cosmic = space/modern science,
+  peacock or lotus = culture. Base layout (parchment, ink, header, outro) stays the same.
+- Transitions rotate automatically (iris, wipe, slide, zoom, fade); force one with `"tr":"iris"` in a scene spec.
+- Use at least 3 different scene types per reel, and at least one timeline or bars scene when a story has dates or numbers.
+
+Maps, historically accurate (Harsh's decision, 2 Dec 2026):
+- Topic BEFORE 1947 -> add `"era":"undivided"` to every map scene (shows India + Pakistan + Bangladesh as one undivided India,
+  with the label "Undivided India, before 1947").
+- Empire topics -> highlight the countries that empire actually covered and add `"tag":"Maurya Empire, c. 250 BCE"` (etc.).
+  Afghanistan is only included where that empire really held it (e.g. Maurya, Kushan).
+- Topic AFTER 1947 (ISRO, UPI, 1971, modern economy) -> today's borders (no era key).
+
 Scene specs:
 - `{"t":"map","box":[lon_min,lon_max,lat_min,lat_max],"pins":[[lon,lat,"Label"],[lon,lat,"Label",side]],"hl":["IND"],"hl2":["BGD"],"route":[[lon,lat],…],"route2":[…]}`
   hl = ISO3 codes highlighted saffron, hl2 = teal (use for a second country). side: 0 auto, 1 left, 2 right… (see batch01 14_upi).
@@ -53,6 +67,7 @@ Scene specs:
   rover sun qr phone yoga globe. (New icons may be added in render.py as `def ic_name(cr, t)` in the same flat style.)
 - `{"t":"big","text":"100+","sub":"line","small":False}` big number/text (count-up for plain numbers).
 - `{"t":"bars","items":[["1700",24],["1950",4]],"head":"Title (%)"}`
+- `{"t":"timeline","head":"Title","items":[["499","Aryabhatiya"],["1975","Satellite"]],"hi":1}` 3–5 dated steps, hi = highlighted item.
 - `{"t":"end"}` outro.
 
 POSTS per reel: `yt_title` (≤ 70 chars, ends with ` #shorts` + 1–2 tags), `yt_desc` (2 sentences + FOLLOW + 5–7 hashtags),
