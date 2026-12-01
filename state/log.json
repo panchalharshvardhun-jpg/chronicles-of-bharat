@@ -46,7 +46,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-01 18:30",
+      "date": "2026-12-01 12:30",
       "yt_post_id": "6b0e89f8b4f5393b0ca7a803",
       "ig_post_id": "6b0e89fb12bfe4362f17d69a"
     },
@@ -56,7 +56,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-01 20:30",
+      "date": "2026-12-01 16:30",
       "yt_post_id": "6b0e8a008fb9dd9ea6a8af91",
       "ig_post_id": "6b0e8a0212bfe4362f17d9cb"
     },
@@ -66,7 +66,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-02 18:30",
+      "date": "2026-12-02 12:30",
       "yt_post_id": "6b0e8a05b4f5393b0ca7b14a",
       "ig_post_id": "6b0e8a0801924b24711825b3"
     },
@@ -76,7 +76,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-02 20:30",
+      "date": "2026-12-02 16:30",
       "yt_post_id": "6b0e8a0cb4f5393b0ca7b35e",
       "ig_post_id": "6b0e8a0eb4f5393b0ca7b747"
     },
@@ -86,7 +86,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-03 18:30",
+      "date": "2026-12-03 12:30",
       "yt_post_id": "6b0e8a13b4f5393b0ca7b8ba",
       "ig_post_id": "6b0e8a15b4f5393b0ca7b942"
     },
@@ -96,7 +96,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-03 20:30",
+      "date": "2026-12-03 16:30",
       "yt_post_id": "6b0e8a19b4f5393b0ca7bae7",
       "ig_post_id": "6b0e8a1cb4f5393b0ca7bbbb"
     },
@@ -106,7 +106,7 @@
       "batch": "batch01",
       "status": "scheduled",
       "how": "auto",
-      "date": "2026-12-04 18:30",
+      "date": "2026-12-04 12:30",
       "yt_post_id": "6b0e8a1f01924b247118318f",
       "ig_post_id": "6b0e8a21e29250bfc2fa08df"
     }
