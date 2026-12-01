@@ -1,0 +1,6 @@
+models/
+media/
+out/
+cache/
+__pycache__/
+*.pyc

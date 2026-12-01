@@ -1,0 +1,66 @@
+"""Indian-English voice: Kokoro Hindi voices + pronunciation dictionary for Indian words."""
+import re, numpy as np
+
+# Indian pronunciations (Kokoro IPA symbol set)
+LEX = {
+ "bharat": "bʰˈɑːɾət", "sanskrit": "sˈənskɾɪt", "ayurveda": "ˌɑːjʊɾʋˈeːdə", "ayurvedic": "ˌɑːjʊɾʋˈeːdɪk",
+ "aryabhata": "ˈɑːɾjəbʰəʈə", "aryabhatiya": "ˌɑːɾjəbʰəʈˈiːjə", "brahmagupta": "bɾˈəhməɡʊptə",
+ "bakhshali": "bəkʃˈɑːliː", "sushruta": "sˈʊʃɾʊtə", "samhita": "sˈəmhɪtɑː", "nalanda": "nɑːlˈəndɑː",
+ "gupta": "ɡˈʊptə", "xuanzang": "ɕwˈɛndzɑŋ", "bihar": "bɪhˈɑːɾ", "chola": "tʃˈoːlə", "cholas": "tʃˈoːləz",
+ "rajendra": "ɾɑːdʒˈeːndɾə", "srivijaya": "ʃɾiːʋˈɪdʒəjə", "brihadeeswara": "bɾɪhədˈiːʃʋəɾə",
+ "thanjavur": "tˈəndʒɑːʋuːɾ", "moksha": "mˈoːkʃə", "patam": "pˈəʈəm", "gyan": "ɡjˈɑːn", "chaupar": "tʃˈaʊpəɾ",
+ "karma": "kˈəɾmə", "mohenjo-daro": "moːhˈeːndʒoː dˈɑːɾoː", "harappa": "həɾˈəppɑː", "lothal": "lˈoːtʰəl",
+ "dholavira": "dʰoːlɑːʋˈiːɾɑː", "gujarat": "ɡʊdʒəɾˈɑːt", "wootz": "wˈuːts", "pune": "pˈuːɳeː",
+ "mahatma": "məhˈɑːtmɑː", "gandhi": "ɡˈɑːndʰiː", "ahmedabad": "ˈəhmədɑːbɑːd", "dandi": "dˈɑːɳɖiː",
+ "jawaharlal": "dʒəʋˈɑːhəɾlɑːl", "nehru": "nˈeːhɾuː", "mukti": "mˈʊktiː", "bahini": "bˈɑːhɪniː",
+ "vijay": "ʋˈɪdʒəj", "diwas": "dɪʋˈɑːs", "dhaka": "dʰˈɑːkɑː", "vikram": "ʋˈɪkɾəm", "pragyan": "pɾˈəɡjɑːn",
+ "aditya-l1": "ˈɑːdɪtjə ˈɛl wˈən", "patanjali": "pətˈəndʒəliː", "yoga": "jˈoːɡə", "sutras": "sˈuːtɾəz",
+ "swami": "swˈɑːmiː", "vivekananda": "ʋɪʋˈeːkɑːnəndə", "chakra": "tʃˈəkɾə", "veda": "ʋˈeːdə", "vedas": "ʋˈeːdəz",
+}
+
+# English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)
+def indianise(ph):
+    for a, b in [("ɚɹ", "əɾ"), ("ɹɹ", "ɹ"), ("ɚ", "əɾ"), ("ɝ", "əɾ"), ("ɜː", "əɾ"), ("oʊ", "oː"), ("eɪ", "eː"), ("ɹ", "ɾ"), ("θ", "t"), ("ð", "d"),
+                 ("ɐ", "ə"), ("æ", "ɛ"), ("ɑː", "ɑː"), ("w", "ʋ"), ("ɾʋ", "ɾʋ")]:
+        ph = ph.replace(a, b)
+    return ph
+
+WORD = re.compile(r"[A-Za-z][A-Za-z0-9'\-]*")
+def to_phonemes(tok, text, accent=True):
+    out = []; pos = 0; buf = ""
+    def flush():
+        nonlocal buf
+        if buf.strip():
+            p = tok.phonemize(buf, "en-us"); out.append(indianise(p) if accent else p)
+        elif buf: out.append(" ")
+        buf = ""
+    for m in WORD.finditer(text):
+        w = m.group(0); key = w.lower().rstrip("'")
+        if key in LEX:
+            buf += text[pos:m.start()]; flush(); out.append(" " + LEX[key] + " "); pos = m.end()
+    buf += text[pos:]; flush()
+    s = "".join(out)
+    s = re.sub(r"\s+([,.;:!?])", r"\1", s); s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+VOICES = {  # id: (description, recipe, accent, speed)
+ "v01": ("Indian male, warm (Omega)", {"hm_omega": 1.0}, True, 1.0),
+ "v02": ("Indian male, clear (Psi)", {"hm_psi": 1.0}, True, 1.0),
+ "v03": ("Indian female, bright (Alpha)", {"hf_alpha": 1.0}, True, 1.0),
+ "v04": ("Indian female, calm (Beta)", {"hf_beta": 1.0}, True, 1.0),
+ "v05": ("Indian male, deep storyteller (Omega + Fenrir)", {"hm_omega": 0.7, "am_fenrir": 0.3}, True, 0.97),
+ "v06": ("Indian male, rich (Psi + Omega)", {"hm_psi": 0.6, "hm_omega": 0.4}, True, 1.0),
+ "v07": ("Indian male, documentary (Omega + George)", {"hm_omega": 0.6, "bm_george": 0.4}, True, 0.97),
+ "v08": ("Indian male, light accent (Omega)", {"hm_omega": 1.0}, False, 1.0),
+ "v09": ("Indian female, soft (Alpha + Beta)", {"hf_alpha": 0.5, "hf_beta": 0.5}, True, 0.98),
+ "v10": ("Fenrir with Indian pronunciation", {"am_fenrir": 1.0}, True, 1.0),
+}
+
+def style(k, recipe):
+    return sum(k.get_voice_style(n) * w for n, w in recipe.items()).astype(np.float32)
+
+def speak(k, text, vid):
+    desc, recipe, accent, speed = VOICES[vid]
+    ph = to_phonemes(k.tokenizer, text, accent)
+    a, sr = k.create(ph, voice=style(k, recipe), speed=speed, is_phonemes=True)
+    return a, sr, ph
