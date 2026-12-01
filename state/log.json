@@ -123,6 +123,13 @@
   },
   "notes": [
     "Fri 4 Dec 16:30: YouTube slot is taken by 10_salt_march (delayed by YouTube's daily limit on 1 Dec). The Instagram 16:30 slot that day is FREE: give it to the first reel of the 3 Dec run on Instagram only, and schedule that reel's YouTube post at the next free YouTube slot. Never more than 2 posts per channel per day.",
-    "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit."
+    "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
+    "TikTok connected 2026-12-01. From the next run, every reel is scheduled on YouTube, Instagram AND TikTok in the same slot. Reels already on YT/IG before 1 Dec (04,05,06,07,10,12,13,14) are not yet on TikTok: optionally backfill them on TikTok in free TikTok slots, max 2/day."
+  ],
+  "tiktok_posted": [
+    "01_zero",
+    "02_surgery",
+    "03_aryabhata",
+    "08_snakes_ladders"
   ]
 }

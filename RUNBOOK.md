@@ -75,7 +75,7 @@ bash pipeline/push_media.sh "<comma-separated ids still scheduled in Buffer and 
 This rebuilds the public `media` branch and prints `https://raw.githubusercontent.com/<owner>/<repo>/media/<id>.mp4`.
 `curl -sI` each URL → must be 200. (Ids to keep: Buffer list_posts with status scheduled → match by title.)
 
-## 6. Schedule in Buffer (both channels, every reel)
+## 6. Schedule in Buffer (YouTube, Instagram and TikTok, every reel)
 - get_account → currentTime. list_posts (scheduled) for both channel ids → occupied times.
 - Max 2 posts per channel per day (YouTube has a daily upload limit). Read `notes` in state/log.json first.
 - Slots: every day at `daily_slots` (Europe/Zurich, e.g. 12:30 and 16:30). Assign each reel to the next free slot
@@ -85,6 +85,8 @@ This rebuilds the public `media` branch and prints `https://raw.githubuserconten
   metadata.youtube = {type:"short", title: yt_title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true}
 - Instagram: same dueAt, text = ig, assets=[{video:{url, metadata:{thumbnailOffset:0}}}],
   metadata.instagram = {type:"reel", shouldShareToFeed:true, isAiGenerated:true}
+- TikTok: channelId = buffer_tiktok_channel_id, same dueAt, text = ig caption, assets as above,
+  metadata.tiktok = {title: short title (<= 90 chars, no hashtags), isAiGenerated: true}
 - If create_post errors on one reel, retry once; if it still fails, skip that reel (keep it in ready_unposted) and report.
 
 ## 7. Save state
