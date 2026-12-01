@@ -10,9 +10,10 @@ OWNER=$(python3 -c "import json;print(json.load(open('state/config.json'))['gith
 REPO=$(python3 -c "import json;print(json.load(open('state/config.json'))['github_repo'])")
 TMP=$(mktemp -d)
 if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
-  git fetch -q origin media
+  git fetch -q origin +refs/heads/media:refs/remotes/origin/media
   for id in ${KEEP//,/ }; do
-    for ext in mp4 jpg; do git show "origin/media:$id.$ext" > "$TMP/$id.$ext" 2>/dev/null || rm -f "$TMP/$id.$ext"; done
+    for ext in mp4 jpg; do git show "refs/remotes/origin/media:$id.$ext" > "$TMP/$id.$ext" 2>/dev/null || rm -f "$TMP/$id.$ext"; done
+    [ -s "$TMP/$id.mp4" ] || { echo "ERROR: could not keep $id.mp4 from the media branch - aborting so no scheduled video is lost"; exit 1; }
   done
 fi
 cp media/*.mp4 media/*.jpg "$TMP"/ 2>/dev/null || true
@@ -23,5 +24,9 @@ git worktree add -q --detach "$WT"
   cp "$TMP"/* . && git add -A && git -c user.name="Chronicles Bot" -c user.email="bot@users.noreply.github.com" commit -qm "media $(date -u +%F)" \
   && git push -qf origin media-new:media )
 git worktree remove --force "$WT"; git branch -D media-new >/dev/null 2>&1 || true
-echo "Pushed. Public URLs:"
+echo "Pushed. Checking every public URL..."
+sleep 5; FAIL=0
+for f in "$TMP"/*.mp4; do c=$(curl -s -o /dev/null -w "%{http_code}" "https://raw.githubusercontent.com/$OWNER/$REPO/media/$(basename "$f")?nocache=$RANDOM"); [ "$c" = 200 ] || { sleep 90; c=$(curl -s -o /dev/null -w "%{http_code}" "https://raw.githubusercontent.com/$OWNER/$REPO/media/$(basename "$f")?nocache=$RANDOM"); }; [ "$c" = 200 ] || { echo "NOT LIVE ($c): $(basename "$f")"; FAIL=1; }; done
+[ $FAIL = 0 ] || { echo "ERROR: some media URLs are not live"; exit 1; }
+echo "All live. Public URLs:"
 for f in "$TMP"/*.mp4; do echo "https://raw.githubusercontent.com/$OWNER/$REPO/media/$(basename "$f")"; done

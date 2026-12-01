@@ -70,6 +70,7 @@ map highlights correct, captions readable. Fix and re-render if needed. Check ea
 ## 5. Publish media
 ```
 bash pipeline/push_media.sh "<comma-separated ids still scheduled in Buffer and not yet sent>"
+# The script ABORTS if a kept video cannot be carried over or a URL is not live. Never ignore that error.
 ```
 This rebuilds the public `media` branch and prints `https://raw.githubusercontent.com/<owner>/<repo>/media/<id>.mp4`.
 `curl -sI` each URL → must be 200. (Ids to keep: Buffer list_posts with status scheduled → match by title.)
