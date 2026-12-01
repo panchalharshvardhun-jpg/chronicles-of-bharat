@@ -1,10 +1,124 @@
 {
   "posted": [
-    {"id": "01_zero", "topic": "Zero / Brahmagupta / Hindu numerals", "batch": "batch01", "status": "published", "how": "manual", "date": "2026-11-30"},
-    {"id": "02_surgery", "topic": "Sushruta Samhita / Indian rhinoplasty", "batch": "batch01", "status": "published", "how": "manual", "date": "2026-11-30"},
-    {"id": "03_aryabhata", "topic": "Aryabhata / Earth rotation / pi", "batch": "batch01", "status": "published", "how": "manual", "date": "2026-11-30"},
-    {"id": "08_snakes_ladders", "topic": "Moksha Patam / Snakes and Ladders", "batch": "batch01", "status": "published", "how": "manual", "date": "2026-11-30"},
-    {"id": "13_chandrayaan", "topic": "Chandrayaan-3 south pole landing", "batch": "batch01", "status": "published", "how": "manual", "date": "2026-11-30"}
+    {
+      "id": "01_zero",
+      "topic": "Zero / Brahmagupta / Hindu numerals",
+      "batch": "batch01",
+      "status": "published",
+      "how": "manual",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "02_surgery",
+      "topic": "Sushruta Samhita / Indian rhinoplasty",
+      "batch": "batch01",
+      "status": "published",
+      "how": "manual",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "03_aryabhata",
+      "topic": "Aryabhata / Earth rotation / pi",
+      "batch": "batch01",
+      "status": "published",
+      "how": "manual",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "08_snakes_ladders",
+      "topic": "Moksha Patam / Snakes and Ladders",
+      "batch": "batch01",
+      "status": "published",
+      "how": "manual",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "13_chandrayaan",
+      "topic": "Chandrayaan-3 south pole landing",
+      "batch": "batch01",
+      "status": "published",
+      "how": "manual",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "04_indus",
+      "topic": "Indus Valley drains/cities",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-01 18:30",
+      "yt_post_id": "6b0e89f8b4f5393b0ca7a803",
+      "ig_post_id": "6b0e89fb12bfe4362f17d69a"
+    },
+    {
+      "id": "10_salt_march",
+      "topic": "Salt March 1930",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-01 20:30",
+      "yt_post_id": "6b0e8a008fb9dd9ea6a8af91",
+      "ig_post_id": "6b0e8a0212bfe4362f17d9cb"
+    },
+    {
+      "id": "14_upi",
+      "topic": "UPI record volumes",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-02 18:30",
+      "yt_post_id": "6b0e8a05b4f5393b0ca7b14a",
+      "ig_post_id": "6b0e8a0801924b24711825b3"
+    },
+    {
+      "id": "07_chola",
+      "topic": "Rajendra Chola 1025 naval raid",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-02 20:30",
+      "yt_post_id": "6b0e8a0cb4f5393b0ca7b35e",
+      "ig_post_id": "6b0e8a0eb4f5393b0ca7b747"
+    },
+    {
+      "id": "05_nalanda",
+      "topic": "Nalanda university",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-03 18:30",
+      "yt_post_id": "6b0e8a13b4f5393b0ca7b8ba",
+      "ig_post_id": "6b0e8a15b4f5393b0ca7b942"
+    },
+    {
+      "id": "12_1971",
+      "topic": "1971 war / Bangladesh / Vijay Diwas",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-03 20:30",
+      "yt_post_id": "6b0e8a19b4f5393b0ca7bae7",
+      "ig_post_id": "6b0e8a1cb4f5393b0ca7bbbb"
+    },
+    {
+      "id": "06_wootz",
+      "topic": "Wootz steel / Damascus",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "2026-12-04 18:30",
+      "yt_post_id": "6b0e8a1f01924b247118318f",
+      "ig_post_id": "6b0e8a21e29250bfc2fa08df"
+    }
   ],
-  "ready_unposted": ["04_indus", "05_nalanda", "06_wootz", "07_chola", "09_economy_history", "10_salt_march", "11_independence", "12_1971", "14_upi", "15_yoga"]
+  "ready_unposted": [
+    "09_economy_history",
+    "11_independence",
+    "15_yoga"
+  ],
+  "ready_unposted_topics": {
+    "09_economy_history": "India's share of world GDP 1700 vs 1950",
+    "11_independence": "15 August 1947 / Tryst with Destiny",
+    "15_yoga": "Yoga / Patanjali / International Day of Yoga"
+  }
 }
