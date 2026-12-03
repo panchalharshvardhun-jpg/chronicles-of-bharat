@@ -182,8 +182,7 @@
   "notes": [
     "(resolved 3 Dec run) Fri 4 Dec 16:30 IG slot given to 09_economy_history; since then IG runs one slot ahead of YouTube/TikTok.",
     "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
-    "TikTok connected 2026-12-01. From the next run, every reel is scheduled on YouTube, Instagram AND TikTok in the same slot. Reels already on YT/IG before 1 Dec (04,05,06,07,10,12,13,14) are not yet on TikTok: optionally backfill them on TikTok in free TikTok slots, max 2/day.",
-    "3 Dec run: only 6 reels (not 7) because YouTube and TikTok hit Buffer's 10-scheduled cap. Next free slots: Instagram 7 Dec 16:30; YouTube and TikTok 8 Dec 12:30. TikTok backfill of 04/07/14 not done (no TikTok capacity)."
+    "3 Dec 2026 (Harsh's rule): no more scheduling days ahead in Buffer. Reel runs only add reels to state/queue.json; the publisher task creates each post ~40 min before its 12:30/16:30 slot. Posts already in Buffer up to 7 Dec stay as they are. TikTok never got 04_indus or 13_chandrayaan (media no longer on the media branch); skip unless re-rendered."
   ],
   "tiktok_posted": [
     "01_zero",

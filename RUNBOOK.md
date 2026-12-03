@@ -84,32 +84,41 @@ map highlights correct, captions readable. Fix and re-render if needed. Check ea
 
 ## 5. Publish media
 ```
-bash pipeline/push_media.sh "<comma-separated ids still scheduled in Buffer and not yet sent>"
+KEEP=$(python3 pipeline/postq.py keep)          # reels still waiting in the posting queue
+# plus ids of any post still "scheduled" in Buffer (list_posts status scheduled -> match video URL), comma-joined
+bash pipeline/push_media.sh "$KEEP,<ids still scheduled in Buffer>"
 # The script ABORTS if a kept video cannot be carried over or a URL is not live. Never ignore that error.
 ```
 This rebuilds the public `media` branch and prints `https://raw.githubusercontent.com/<owner>/<repo>/media/<id>.mp4`.
-`curl -sI` each URL → must be 200. (Ids to keep: Buffer list_posts with status scheduled → match by title.)
+`curl -sI` each URL -> must be 200.
 
-## 6. Schedule in Buffer (YouTube, Instagram and TikTok, every reel)
-- get_account → currentTime. list_posts (scheduled) for both channel ids → occupied times.
-- Max 2 posts per channel per day (YouTube has a daily upload limit). Read `notes` in state/log.json first.
-- Slots: every day at `daily_slots` (Europe/Zurich, e.g. 12:30 and 16:30). Assign each reel to the next free slot
-  that is at least 2 h in the future. Same slot for YouTube and Instagram. Max 10 scheduled per channel (Buffer free).
-- YouTube: `create_post` channelId=youtube, schedulingType automatic, mode customScheduled, dueAt (with +01:00/+02:00 offset),
-  text = yt_desc, assets=[{video:{url, metadata:{thumbnailOffset:0}}}],
-  metadata.youtube = {type:"short", title: yt_title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true}
-- Instagram: same dueAt, text = ig, assets=[{video:{url, metadata:{thumbnailOffset:0}}}],
-  metadata.instagram = {type:"reel", shouldShareToFeed:true, isAiGenerated:true}
-- TikTok: channelId = buffer_tiktok_channel_id, same dueAt, text = ig caption, assets as above,
-  metadata.tiktok = {title: short title (<= 90 chars, no hashtags), isAiGenerated: true}
-- If create_post errors on one reel, retry once; if it still fails, skip that reel (keep it in ready_unposted) and report.
+## 6. Add the reels to the posting queue (do NOT schedule them in Buffer)
+Harsh's rule (3 Dec 2026): never fill Buffer days in advance. Reels wait in `state/queue.json`; the separate
+"Chronicles of Bharat – publisher" task creates each Buffer post about 40 minutes before its slot.
+```
+python3 pipeline/postq.py add id1,id2,...     # in the order they should go out
+python3 pipeline/postq.py status
+```
+Every new reel needs a POSTS entry with yt_title, yt_desc, ig and tt_title (TikTok title, <= 90 chars, no hashtags).
 
 ## 7. Save state
-Update state/log.json: move each scheduled reel into `posted` with {id, topic, batch, status:"scheduled", how:"auto",
-date (slot), yt_post_id, ig_post_id}; remove from ready_unposted. Mark earlier "scheduled" entries whose time has passed as "published".
+Update state/log.json: add each new reel to `posted` with {id, topic, batch, status:"queued", how:"auto"}.
 Add new topics used; strike them from topics.md (or add new ideas). Commit and push to main:
 `git add -A batches pipeline state && git commit -m "run YYYY-MM-DD" && git push`  (media/, out/, cache/, models/ are gitignored).
 
 ## 8. Report
-Final message (and SendUserMessage if available): table of reels scheduled (time, title, topic), anything skipped and why.
+Final message (and SendUserMessage if available): table of reels queued (title, topic), queue length per channel, anything skipped and why.
 Keep it short.
+
+## Publisher (separate task, before every slot: 11:47 and 15:47 Europe/Zurich)
+1. `git pull`, then `python3 pipeline/postq.py next` -> next reel per channel (or null).
+2. Buffer get_account -> currentTime; target slot = the next 12:30 or 16:30 today.
+   list_posts (scheduled, sending, sent) with dueAt on that day for each channel.
+3. Per channel: skip if that channel already has a post at the target slot or already 2 posts that day.
+   Otherwise `curl -sI video_url` must be 200, then create_post (mode customScheduled, dueAt = slot with offset; use
+   shareNow if the slot is less than 5 minutes away) with this metadata:
+   YouTube {type:"short", title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true},
+   Instagram {type:"reel", shouldShareToFeed:true, isAiGenerated:true}, TikTok {title, isAiGenerated:true};
+   assets=[{video:{url, metadata:{thumbnailOffset:0}}}].
+   On success: `python3 pipeline/postq.py mark <channel> <id> <post_id> "<YYYY-MM-DD HH:MM>"`.
+4. Commit state/queue.json and push. Notify Harsh only if a post could not be created or the queue has fewer than 4 reels waiting on any channel.

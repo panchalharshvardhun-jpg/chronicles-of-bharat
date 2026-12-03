@@ -1,0 +1,10 @@
+{
+  "note": "Just-in-time posting (since 3 Dec 2026). Reel runs append finished reels to 'queue'; the publisher task posts the next unposted reel per channel ~40 min before each slot. 'posted' = already published or already scheduled in Buffer on that channel. Reels up to b02_kailasa were pre-scheduled in Buffer under the old system (last ones 7 Dec).",
+  "queue": ["05_nalanda", "12_1971", "06_wootz", "10_salt_march", "09_economy_history", "b02_mangalyaan", "15_yoga", "b02_iron_pillar", "11_independence", "b02_kailasa"],
+  "posted": {
+    "youtube":   ["05_nalanda", "12_1971", "06_wootz", "10_salt_march", "09_economy_history", "b02_mangalyaan", "15_yoga", "b02_iron_pillar", "11_independence", "b02_kailasa"],
+    "instagram": ["05_nalanda", "12_1971", "06_wootz", "10_salt_march", "09_economy_history", "b02_mangalyaan", "15_yoga", "b02_iron_pillar", "11_independence", "b02_kailasa"],
+    "tiktok":    ["05_nalanda", "12_1971", "06_wootz", "10_salt_march", "09_economy_history", "b02_mangalyaan", "15_yoga", "b02_iron_pillar", "11_independence", "b02_kailasa"]
+  },
+  "history": []
+}
