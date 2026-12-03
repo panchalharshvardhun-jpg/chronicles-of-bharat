@@ -16,6 +16,10 @@ LEX = {
  "vijay": "ʋˈɪdʒəj", "diwas": "dɪʋˈɑːs", "dhaka": "dʰˈɑːkɑː", "vikram": "ʋˈɪkɾəm", "pragyan": "pɾˈəɡjɑːn",
  "aditya-l1": "ˈɑːdɪtjə ˈɛl wˈən", "patanjali": "pətˈəndʒəliː", "yoga": "jˈoːɡə", "sutras": "sˈuːtɾəz",
  "swami": "swˈɑːmiː", "vivekananda": "ʋɪʋˈeːkɑːnəndə", "chakra": "tʃˈəkɾə", "veda": "ʋˈeːdə", "vedas": "ʋˈeːdəz",
+ "mangalyaan": "mˈəŋɡəljɑːn", "sriharikota": "ʃɾiːhəɾɪkˈoːʈɑː", "chandra": "tʃˈəndɾə", "chandragupta": "tʃˈəndɾəɡʊptə",
+ "qutb": "kˈʊtʊb", "mehrauli": "mˈɛhɾɔːliː", "balasubramaniam": "bɑːləsʊbɾəmˈəɳɪjəm", "kanpur": "kˈɑːnpʊɾ",
+ "kailasa": "kɛːlˈɑːsə", "ellora": "eːlˈoːɾɑː", "rashtrakuta": "ɾɑːʃʈɾəkˈuːʈə", "krishna": "kɾˈɪʃɳə", "shiva": "ʃˈɪʋə",
+ "maharashtra": "məhɑːɾˈɑːʃʈɾə", "crore": "kɾˈoːɾ", "minar": "miːnˈɑːɾ",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

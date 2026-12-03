@@ -64,7 +64,7 @@
       "id": "14_upi",
       "topic": "UPI record volumes",
       "batch": "batch01",
-      "status": "scheduled",
+      "status": "published",
       "how": "auto",
       "date": "2026-12-02 12:30",
       "yt_post_id": "6b0e8a05b4f5393b0ca7b14a",
@@ -74,7 +74,7 @@
       "id": "07_chola",
       "topic": "Rajendra Chola 1025 naval raid",
       "batch": "batch01",
-      "status": "scheduled",
+      "status": "published",
       "how": "auto",
       "date": "2026-12-02 16:30",
       "yt_post_id": "6b0e8a0cb4f5393b0ca7b35e",
@@ -109,27 +109,96 @@
       "date": "2026-12-04 12:30",
       "yt_post_id": "6b0e8a1f01924b247118318f",
       "ig_post_id": "6b0e8a21e29250bfc2fa08df"
+    },
+    {
+      "id": "09_economy_history",
+      "topic": "India's share of world GDP 1700 vs 1950",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-04 16:30; YT+TT 2026-12-05 12:30",
+      "yt_post_id": "6b11058c29c7a3183cd48e65",
+      "ig_post_id": "6b11057bd3dcc50e951cbdc7",
+      "tt_post_id": "6b11058ff2ff418fa8b43ac8"
+    },
+    {
+      "id": "b02_mangalyaan",
+      "topic": "Mangalyaan / Mars Orbiter Mission 2014",
+      "batch": "batch02",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-05 12:30; YT+TT 2026-12-05 16:30",
+      "yt_post_id": "6b110590f0f85dd52c5db5c5",
+      "ig_post_id": "6b11058f29c7a3183cd4909a",
+      "tt_post_id": "6b110591f2ff418fa8b440e7"
+    },
+    {
+      "id": "15_yoga",
+      "topic": "Yoga / Patanjali / International Day of Yoga",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-05 16:30; YT+TT 2026-12-06 12:30",
+      "yt_post_id": "6b1105a66393f7b525e55bfe",
+      "ig_post_id": "6b1105a6f2ff418fa8b45aac",
+      "tt_post_id": "6b1105a729c7a3183cd4aaf8"
+    },
+    {
+      "id": "b02_iron_pillar",
+      "topic": "Iron Pillar of Delhi",
+      "batch": "batch02",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-06 12:30; YT+TT 2026-12-06 16:30",
+      "yt_post_id": "6b1105a8f0f85dd52c5dd6d3",
+      "ig_post_id": "6b1105a8d3dcc50e951ceeb5",
+      "tt_post_id": "6b1105a96393f7b525e55d62"
+    },
+    {
+      "id": "11_independence",
+      "topic": "15 August 1947 / Tryst with Destiny",
+      "batch": "batch01",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-06 16:30; YT+TT 2026-12-07 12:30",
+      "yt_post_id": "6b1105be5b599d9ceab25e9a",
+      "ig_post_id": "6b1105bd6393f7b525e57006",
+      "tt_post_id": "6b1105be29c7a3183cd4c910"
+    },
+    {
+      "id": "b02_kailasa",
+      "topic": "Kailasa temple, Ellora (carved from one rock)",
+      "batch": "batch02",
+      "status": "scheduled",
+      "how": "auto",
+      "date": "IG 2026-12-07 12:30; YT+TT 2026-12-07 16:30",
+      "yt_post_id": "6b1105c05b599d9ceab262e9",
+      "ig_post_id": "6b1105bf29c7a3183cd4c9b7",
+      "tt_post_id": "6b1105c0d3dcc50e951d09b6"
     }
   ],
-  "ready_unposted": [
-    "09_economy_history",
-    "11_independence",
-    "15_yoga"
-  ],
-  "ready_unposted_topics": {
-    "09_economy_history": "India's share of world GDP 1700 vs 1950",
-    "11_independence": "15 August 1947 / Tryst with Destiny",
-    "15_yoga": "Yoga / Patanjali / International Day of Yoga"
-  },
+  "ready_unposted": [],
+  "ready_unposted_topics": {},
   "notes": [
-    "Fri 4 Dec 16:30: YouTube slot is taken by 10_salt_march (delayed by YouTube's daily limit on 1 Dec). The Instagram 16:30 slot that day is FREE: give it to the first reel of the 3 Dec run on Instagram only, and schedule that reel's YouTube post at the next free YouTube slot. Never more than 2 posts per channel per day.",
+    "(resolved 3 Dec run) Fri 4 Dec 16:30 IG slot given to 09_economy_history; since then IG runs one slot ahead of YouTube/TikTok.",
     "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
-    "TikTok connected 2026-12-01. From the next run, every reel is scheduled on YouTube, Instagram AND TikTok in the same slot. Reels already on YT/IG before 1 Dec (04,05,06,07,10,12,13,14) are not yet on TikTok: optionally backfill them on TikTok in free TikTok slots, max 2/day."
+    "TikTok connected 2026-12-01. From the next run, every reel is scheduled on YouTube, Instagram AND TikTok in the same slot. Reels already on YT/IG before 1 Dec (04,05,06,07,10,12,13,14) are not yet on TikTok: optionally backfill them on TikTok in free TikTok slots, max 2/day.",
+    "3 Dec run: only 6 reels (not 7) because YouTube and TikTok hit Buffer's 10-scheduled cap. Next free slots: Instagram 7 Dec 16:30; YouTube and TikTok 8 Dec 12:30. TikTok backfill of 04/07/14 not done (no TikTok capacity)."
   ],
   "tiktok_posted": [
     "01_zero",
     "02_surgery",
     "03_aryabhata",
-    "08_snakes_ladders"
+    "05_nalanda",
+    "06_wootz",
+    "08_snakes_ladders",
+    "09_economy_history",
+    "10_salt_march",
+    "11_independence",
+    "12_1971",
+    "15_yoga",
+    "b02_iron_pillar",
+    "b02_kailasa",
+    "b02_mangalyaan"
   ]
 }

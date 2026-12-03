@@ -8,7 +8,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Pingala: binary-like patterns in Sanskrit prosody
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
-- Iron Pillar of Delhi: 1,600 years without significant rust
 - Jantar Mantar observatories of Jai Singh II
 - Bhaskara II and the Lilavati
 - Chess: chaturanga origins in Gupta-era India
@@ -29,7 +28,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Rani Lakshmibai and 1857
 - Battle of Saragarhi, 1897
 - Konark Sun Temple wheels as sundials
-- Kailasa temple Ellora carved from a single rock
 - Ajanta caves paintings
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
@@ -61,7 +59,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Mumbai's dabbawalas
 
 ## Space & science
-- Mangalyaan 2014: Mars on the first attempt, low cost
 - ISRO 104 satellites in one launch (2017)
 - Aditya-L1
 - Gaganyaan (check current status)
@@ -83,3 +80,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Cricket in India
 - Spices: turmeric, cardamom
 - Khadi
+
+## Done (3 Dec 2026 run)
+- Mangalyaan (b02_mangalyaan), Iron Pillar of Delhi (b02_iron_pillar), Kailasa temple Ellora (b02_kailasa)
