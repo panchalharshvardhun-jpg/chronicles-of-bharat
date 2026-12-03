@@ -27,12 +27,12 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "b02_iron_pillar", "music": "traditional.mp3", "moff": 115, "title": "The Pillar That Barely Rusts", "pillar": "Ancient science",
+{ "id": "b02_iron_pillar", "akhand": True, "music": "traditional.mp3", "moff": 115, "title": "The Pillar That Barely Rusts", "pillar": "Ancient science",
   "scenes": [
    ("In Delhi stands an iron pillar that has faced the weather for more than sixteen hundred years, and it has barely rusted.",
     {"t":"big","text":"1,600+","sub":"years in the open air","count":1600}),
    ("It stands in the Qutb Minar complex in Mehrauli, Delhi.",
-    {"t":"map","era":"undivided","box":INDIA,"pins":[[77.185,28.524,"Mehrauli, Delhi"]],"hl":["IND"]}),
+    {"t":"map","box":INDIA,"pins":[[77.185,28.524,"Mehrauli, Delhi"]],"hl":["IND"]}),
    ("It was made around {400 CE|four hundred C E}, in the age of the Gupta kings, and its inscription honours a king called Chandra.",
     {"t":"icon","icon":"scroll","head":"King 'Chandra'","sub":"possibly Chandragupta II"}),
    ("It is over seven metres tall and weighs about six tonnes.",
@@ -46,12 +46,12 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "b02_kailasa", "music": "sitar.mp3", "moff": 60, "title": "A Temple Carved From One Rock", "pillar": "Culture", "theme": "lotus",
+{ "id": "b02_kailasa", "akhand": True, "music": "sitar.mp3", "moff": 60, "title": "A Temple Carved From One Rock", "pillar": "Culture", "theme": "lotus",
   "scenes": [
    ("This temple in India was not built. It was carved out of a single rock.",
     {"t":"icon","icon":"temple","head":"Kailasa temple","sub":"carved, not built"}),
    ("It is the Kailasa temple, Cave sixteen at Ellora, in Maharashtra.",
-    {"t":"map","era":"undivided","box":INDIA,"pins":[[75.18,20.03,"Ellora · Cave 16"]],"hl":["IND"]}),
+    {"t":"map","box":INDIA,"pins":[[75.18,20.03,"Ellora · Cave 16"]],"hl":["IND"]}),
    ("It is generally credited to the Rashtrakuta king Krishna the First, in the eighth century.",
     {"t":"icon","icon":"scroll","head":"8th century CE","sub":"Rashtrakuta king Krishna I"}),
    ("The carvers began at the top of the cliff and cut their way downward.",

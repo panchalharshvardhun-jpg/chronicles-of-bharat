@@ -6,7 +6,7 @@ SA = [62, 98, 4, 37]          # South Asia
 INDIA = [67, 98, 6, 37]
 
 REELS = [
-{ "id": "01_zero", "music": "sitar.mp3", "moff": 5, "title": "India Gave the World Zero", "pillar": "Ancient science",
+{ "id": "01_zero", "akhand": True, "music": "sitar.mp3", "moff": 5, "title": "India Gave the World Zero", "pillar": "Ancient science",
   "scenes": [
    ("Every phone, every computer and every bank on Earth runs on an idea that came from India: zero.",
     {"t":"big","text":"0","sub":"The most powerful number"}),
@@ -26,7 +26,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "02_surgery", "music": "sitarflute.mp3", "moff": 5, "title": "Ancient India's Plastic Surgery", "pillar": "Ancient science",
+{ "id": "02_surgery", "akhand": True, "music": "sitarflute.mp3", "moff": 5, "title": "Ancient India's Plastic Surgery", "pillar": "Ancient science",
   "scenes": [
    ("Long before modern hospitals, surgeons in India were rebuilding human noses.",
     {"t":"icon","icon":"nose","head":"Rhinoplasty","sub":"rebuilding the nose"}),
@@ -46,7 +46,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "03_aryabhata", "music": "flute.mp3", "moff": 5, "title": "He Said the Earth Spins", "pillar": "Ancient science",
+{ "id": "03_aryabhata", "akhand": True, "music": "flute.mp3", "moff": 5, "title": "He Said the Earth Spins", "pillar": "Ancient science",
   "scenes": [
    ("More than fifteen hundred years ago, an Indian astronomer said that the Earth spins on its own axis.",
     {"t":"icon","icon":"earth","head":"The Earth rotates","sub":"on its own axis"}),
@@ -63,7 +63,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "04_indus", "music": "sitar.mp3", "moff": 60, "title": "Drains Before Rome Existed", "pillar": "Ancient history",
+{ "id": "04_indus", "akhand": True, "music": "sitar.mp3", "moff": 60, "title": "Drains Before Rome Existed", "pillar": "Ancient history",
   "scenes": [
    ("Four and a half thousand years ago, South Asia had some of the best-planned cities on Earth.",
     {"t":"icon","icon":"city","head":"2500 BCE","sub":"planned cities of the Indus"}),
@@ -82,7 +82,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "05_nalanda", "music": "flute.mp3", "moff": 60, "title": "Nalanda Drew Scholars From Afar", "pillar": "Ancient history",
+{ "id": "05_nalanda", "akhand": True, "music": "flute.mp3", "moff": 60, "title": "Nalanda Drew Scholars From Afar", "pillar": "Ancient history",
   "scenes": [
    ("Centuries before Oxford existed, students crossed mountains to study in India.",
     {"t":"icon","icon":"university","head":"Nalanda","sub":"a great centre of learning"}),
@@ -102,7 +102,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "06_wootz", "music": "sitar.mp3", "moff": 115, "title": "The Steel Behind Damascus Swords", "pillar": "Ancient science",
+{ "id": "06_wootz", "akhand": True, "music": "sitar.mp3", "moff": 115, "title": "The Steel Behind Damascus Swords", "pillar": "Ancient science",
   "scenes": [
    ("The legendary Damascus swords had a secret: much of their steel came from India.",
     {"t":"icon","icon":"sword","head":"Damascus blades","sub":"made from Indian steel"}),
@@ -120,7 +120,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "07_chola", "music": "traditional.mp3", "moff": 5, "title": "The Chola Navy of 1025", "pillar": "Empires & wars",
+{ "id": "07_chola", "akhand": True, "music": "traditional.mp3", "moff": 5, "title": "The Chola Navy of 1025", "pillar": "Empires & wars",
   "scenes": [
    ("In {1025|ten twenty-five}, an Indian king sent a fleet across the Bay of Bengal to strike an empire in Southeast Asia.",
     {"t":"icon","icon":"ship","head":"1025 CE","sub":"a fleet crosses the Bay of Bengal"}),
@@ -138,7 +138,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "08_snakes_ladders", "music": "flute.mp3", "moff": 115, "title": "Snakes and Ladders Is Indian", "pillar": "Culture",
+{ "id": "08_snakes_ladders", "akhand": True, "music": "flute.mp3", "moff": 115, "title": "Snakes and Ladders Is Indian", "pillar": "Culture",
   "scenes": [
    ("You probably played Snakes and Ladders as a kid. But did you know it comes from India?",
     {"t":"icon","icon":"board","head":"Snakes & Ladders","sub":"an Indian invention"}),
@@ -156,12 +156,12 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "09_economy_history", "music": "traditional.mp3", "moff": 75, "title": "When India Made a Quarter of the World's Wealth", "pillar": "Economy",
+{ "id": "09_economy_history", "akhand": True, "music": "traditional.mp3", "moff": 75, "title": "When India Made a Quarter of the World's Wealth", "pillar": "Economy",
   "scenes": [
    ("In {1700|seventeen hundred}, India produced about a quarter of the entire world's economic output.",
     {"t":"bars","items":[["India",24],["China",22],["W. Europe",22]],"head":"Share of world GDP, 1700 (%)"}),
    ("Its cotton and silk textiles were prized from Europe all the way to Southeast Asia.",
-    {"t":"map","era":"undivided","box":[-12,112,-5,55],"pins":[[78,22,"India"],[-0.13,51.5,"Europe"],[103.8,1.35,"Southeast Asia"]],
+    {"t":"map","box":[-12,112,-5,55],"pins":[[78,22,"India"],[-0.13,51.5,"Europe"],[103.8,1.35,"Southeast Asia"]],
      "route":[[78,22],[62,16],[46,12],[33,30],[20,36],[5,44],[-0.13,51.5]],"route2":[[80,15],[90,10],[97,6.5],[103.8,1.35]],"hl":["IND"]}),
    ("Then the British East India Company took control, and later the British Crown ruled directly.",
     {"t":"icon","icon":"ship","head":"East India Company","sub":"then direct British rule"}),
@@ -174,7 +174,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "10_salt_march", "music": "traditional.mp3", "moff": 150, "title": "The Walk That Shook an Empire", "pillar": "Independence",
+{ "id": "10_salt_march", "akhand": True, "music": "traditional.mp3", "moff": 150, "title": "The Walk That Shook an Empire", "pillar": "Independence",
   "scenes": [
    ("In {1930|nineteen thirty}, one long walk to the sea shook the British Empire.",
     {"t":"icon","icon":"salt","head":"The Salt March","sub":"1930"}),
@@ -265,7 +265,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "15_yoga", "music": "flute.mp3", "moff": 170, "title": "Yoga: India's Gift to the World", "pillar": "Culture",
+{ "id": "15_yoga", "akhand": True, "music": "flute.mp3", "moff": 170, "title": "Yoga: India's Gift to the World", "pillar": "Culture",
   "scenes": [
    ("Every year on the {21st|twenty-first} of June, millions of people around the world roll out a yoga mat.",
     {"t":"icon","icon":"yoga","head":"21 June","sub":"International Day of Yoga"}),
@@ -274,7 +274,7 @@ REELS = [
    ("More than fifteen hundred years ago, the sage Patanjali gathered its ideas in the Yoga Sutras.",
     {"t":"icon","icon":"scroll","head":"Yoga Sutras","sub":"compiled by Patanjali"}),
    ("In the {1890s|eighteen nineties}, Swami Vivekananda introduced yoga philosophy to audiences in the West.",
-    {"t":"map","era":"undivided","box":[-95,92,5,58],"pins":[[88.36,22.57,"Kolkata"],[-87.63,41.88,"Chicago · 1893"]],
+    {"t":"map","box":[-95,92,5,58],"pins":[[88.36,22.57,"Kolkata"],[-87.63,41.88,"Chicago · 1893"]],
      "route":[[88.36,22.57],[80,8],[60,12],[40,20],[20,36],[0,45],[-30,45],[-60,43],[-87.63,41.88]],"hl":["IND"]}),
    ("In {2014|twenty fourteen}, India proposed an International Day of Yoga at the United Nations.",
     {"t":"icon","icon":"globe","head":"United Nations · 2014","sub":"India's proposal"}),

@@ -51,12 +51,13 @@ Visual variety (keep using it, don't make every reel look the same):
 - Transitions rotate automatically (iris, wipe, slide, zoom, fade); force one with `"tr":"iris"` in a scene spec.
 - Use at least 3 different scene types per reel, and at least one timeline or bars scene when a story has dates or numbers.
 
-Maps, historically accurate (Harsh's decision, 2 Dec 2026):
-- Topic BEFORE 1947 -> add `"era":"undivided"` to every map scene (shows India + Pakistan + Bangladesh as one undivided India,
-  with the label "Undivided India, before 1947").
-- Empire topics -> highlight the countries that empire actually covered and add `"tag":"Maurya Empire, c. 250 BCE"` (etc.).
-  Afghanistan is only included where that empire really held it (e.g. Maurya, Kushan).
-- Topic AFTER 1947 (ISRO, UPI, 1971, modern economy) -> today's borders (no era key).
+Maps: AKHAND BHARAT on history reels (Harsh's decision, 3 Dec 2026; replaces the 2 Dec "undivided India" rule):
+- Every HISTORY reel (ancient, medieval, empires, culture, freedom struggle before 1947) gets `"akhand": True` in its reel dict.
+  render.py then turns every map scene that highlights IND into one merged Akhand Bharat shape
+  (India + Pakistan + Bangladesh + Afghanistan + Nepal + Bhutan + Sri Lanka + Myanmar), labelled "Akhand Bharat",
+  widens the plain INDIA box so the whole shape fits, and uses the Akhand Bharat silhouette in the outro.
+- MODERN reels (1947 Partition/Independence, 1971 war, ISRO, UPI, today's economy) -> no "akhand" key, today's borders.
+- Already-published videos are left as they are (Harsh's choice).
 
 Scene specs:
 - `{"t":"map","box":[lon_min,lon_max,lat_min,lat_max],"pins":[[lon,lat,"Label"],[lon,lat,"Label",side]],"hl":["IND"],"hl2":["BGD"],"route":[[lon,lat],…],"route2":[…]}`
