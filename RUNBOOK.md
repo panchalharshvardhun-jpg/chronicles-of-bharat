@@ -51,13 +51,17 @@ Visual variety (keep using it, don't make every reel look the same):
 - Transitions rotate automatically (iris, wipe, slide, zoom, fade); force one with `"tr":"iris"` in a scene spec.
 - Use at least 3 different scene types per reel, and at least one timeline or bars scene when a story has dates or numbers.
 
-Maps: AKHAND BHARAT on history reels (Harsh's decision, 3 Dec 2026; replaces the 2 Dec "undivided India" rule):
-- Every HISTORY reel (ancient, medieval, empires, culture, freedom struggle before 1947) gets `"akhand": True` in its reel dict.
-  render.py then turns every map scene that highlights IND into one merged Akhand Bharat shape
-  (India + Pakistan + Bangladesh + Afghanistan + Nepal + Bhutan + Sri Lanka + Myanmar), labelled "Akhand Bharat",
-  widens the plain INDIA box so the whole shape fits, and uses the Akhand Bharat silhouette in the outro.
-- MODERN reels (1947 Partition/Independence, 1971 war, ISRO, UPI, today's economy) -> no "akhand" key, today's borders.
-- Already-published videos are left as they are (Harsh's choice).
+Maps match the DATE OF THE EVENT (Harsh's decision, 3 Dec 2026; replaces earlier map rules):
+Set `"era"` on the reel (or on a single map scene if scenes are from different periods). It applies to every map
+scene that highlights IND, merges those countries into one shape with a label, and widens a plain INDIA box to fit.
+- `"akhand"`    event before 1739 (ancient, medieval, Mughal era) -> India+Pakistan+Bangladesh+Afghanistan, "Akhand Bharat".
+                 (Kabul was last held from India by the Mughals; Nadir Shah took it in 1738-39.)
+- `"undivided"` event 1739-1886 or 1937-Aug 1947 -> India+Pakistan+Bangladesh, "Undivided India".
+- `"british"`   event 1886-1937 -> India+Pakistan+Bangladesh+Myanmar, "British India" (Burma was a province until 1 Apr 1937).
+- 1947-1971 (Partition, independence) -> no era; India in hl, Pakistan+Bangladesh together in hl2 (West + East Pakistan).
+- after 1971 (1971 war end, ISRO, UPI, today) -> no era, today's borders.
+Nepal, Bhutan and Sri Lanka are never merged (never part of these states). The outro logo always shows today's India.
+Already-published videos stay as they are.
 
 Scene specs:
 - `{"t":"map","box":[lon_min,lon_max,lat_min,lat_max],"pins":[[lon,lat,"Label"],[lon,lat,"Label",side]],"hl":["IND"],"hl2":["BGD"],"route":[[lon,lat],…],"route2":[…]}`

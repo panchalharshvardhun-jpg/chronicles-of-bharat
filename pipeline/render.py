@@ -92,16 +92,21 @@ def parchment():
 
 # ---------- map ----------
 WORLD = pickle.load(open(os.path.join(ROOT,'assets','world.pkl'),'rb'))
-# Akhand Bharat (Harsh's decision, 3 Dec 2026): used on every map of a history reel (reel key "akhand": True)
-AKHAND = ('IND', 'PAK', 'BGD', 'AFG', 'NPL', 'BTN', 'LKA', 'MMR')
-INDIA_BOX = [67, 98, 6, 37]; AKHAND_BOX = [56, 104, 3, 40]
-def apply_akhand(reel):
-    if not reel.get('akhand'): return
+# Historical map eras (Harsh's decision, 3 Dec 2026): the map shows India as it was at the time of the event.
+# Reel key "era" (or per-scene "era") applies to every map scene that highlights IND. No era = today's borders.
+ERAS = {
+  'akhand':    (('IND', 'PAK', 'BGD', 'AFG'), 'Akhand Bharat',   [58, 99, 5, 39]),   # before 1739 (Mughals lose Kabul)
+  'undivided': (('IND', 'PAK', 'BGD'),        'Undivided India', [62, 98, 4, 37]),   # 1739-1886 and 1937-1947
+  'british':   (('IND', 'PAK', 'BGD', 'MMR'), 'British India',   [62, 102, 4, 37]),  # 1886-1937 (Burma part of British India)
+}
+INDIA_BOX = [67, 98, 6, 37]
+def apply_era(reel):
     for _, sc in reel['scenes']:
-        if sc.get('t') != 'map': continue
-        if 'IND' in sc.get('hl', []) or sc.get('era') == 'undivided':
-            sc['era'] = 'akhand'
-            if list(sc['box']) == INDIA_BOX: sc['box'] = AKHAND_BOX
+        if sc.get('t') != 'map' or 'IND' not in sc.get('hl', []): continue
+        era = sc.get('era', reel.get('era'))
+        if era not in ERAS: continue
+        sc['era'] = era
+        if list(sc['box']) == INDIA_BOX: sc['box'] = ERAS[era][2]
 class MapProj:
     def __init__(self, box, w, h, pad=0):
         lon0, lon1, lat0, lat1 = box; self.k = math.cos(math.radians((lat0+lat1)/2))
@@ -128,10 +133,10 @@ def draw_map_base(sc, scale):
         _,y = pj(0, lat); cr.move_to(0, y); cr.line_to(PANEL[2], y); cr.stroke()
     cr.set_dash([])
     hl = set(sc.get('hl', [])); hl2 = set(sc.get('hl2', []))
-    era = sc.get('era')                      # None = today's borders; 'akhand' (alias 'undivided') = Akhand Bharat
+    era = sc.get('era')                      # None = today's borders; see ERAS
     merged = set()
-    if era in ('akhand', 'undivided'):
-        merged = set(AKHAND) if ('IND' in hl or not hl) else set(); hl |= merged; hl2 -= merged
+    if era in ERAS:
+        merged = set(ERAS[era][0]) if ('IND' in hl or not hl) else set(); hl |= merged; hl2 -= merged
     narrow = (sc['box'][1]-sc['box'][0]) < 20
     for c in WORLD['countries']:
         for ring in c['rings']:
@@ -156,7 +161,7 @@ def draw_map_base(sc, scale):
                     x, y = pj(lo, la); (cr.move_to if i == 0 else cr.line_to)(x, y)
                 cr.close_path()
         cr.set_line_width(2.2); setc(cr, INK, 0.8); cr.stroke()
-    tag = sc.get('tag') or ('Akhand Bharat' if merged else None)
+    tag = sc.get('tag') or (ERAS[era][1] if merged else None)
     if tag:
         font(cr, "Montserrat", 26, True); e = cr.text_extents(tag)
         rrect(cr, 28, 28, e.x_advance+36, 52, 26); setc(cr, PAPER_L, 0.92); cr.fill_preserve(); cr.set_line_width(2); setc(cr, ACC_D); cr.stroke()
@@ -681,20 +686,15 @@ class TimelineScene:
                 text_c(cr, ln, x, yy + 78 + k*40, "Montserrat", 32, INK, True, alpha=q*0.9)
 
 INDIA_RINGS = [r for c in WORLD['countries'] if c['a3'] == 'IND' for r in c['rings']]
-def akhand_rings():
-    from shapely.geometry import Polygon
-    from shapely.ops import unary_union
-    u = unary_union([Polygon(r).buffer(0.02) for c in WORLD['countries'] if c['a3'] in AKHAND for r in c['rings'] if len(r) > 3])
-    return [list(g.exterior.coords) for g in getattr(u, 'geoms', [u]) if g.area > 0.3]
-OUTRO_RINGS = INDIA_RINGS; OUTRO_BOX = INDIA_BOX
+
 class EndScene:
     def __init__(self, sc, dur): self.sc, self.dur = sc, dur
     def draw(self, cr, t):
         w, h = PANEL[2], PANEL[3]; cx, cy = w/2, 390
         ring(cr, cx, cy, 300, t, ease(t/0.5))
-        pj = MapProj(OUTRO_BOX, 440, 440); p = back(t/0.6)
+        pj = MapProj([67, 98, 6, 37], 440, 440); p = back(t/0.6)
         cr.save(); cr.translate(cx-220*p, cy-220*p); cr.scale(p, p)
-        for ring_ in OUTRO_RINGS:
+        for ring_ in INDIA_RINGS:
             for i, (lo, la) in enumerate(ring_):
                 x, y = pj(lo, la); (cr.move_to if i == 0 else cr.line_to)(x, y)
             cr.close_path()
@@ -836,10 +836,8 @@ def music_bed(name, N, voice, moff=None):
 
 # ---------- build ----------
 def build(reel):
-    global OUTRO_RINGS, OUTRO_BOX
     rid = reel['id']; scenes = []; t = 0.3; GAP = 0.3
-    set_theme(reel); apply_akhand(reel)
-    OUTRO_RINGS, OUTRO_BOX = (akhand_rings(), AKHAND_BOX) if reel.get('akhand') else (INDIA_RINGS, INDIA_BOX)
+    set_theme(reel); apply_era(reel)
     voice = []
     for i, (line, sc) in enumerate(reel['scenes']):
         a, sr = tts(spoken_text(line)); a = trim(a, sr); a48 = resample_poly(a, 2, 1).astype(np.float32) if sr == 24000 else a

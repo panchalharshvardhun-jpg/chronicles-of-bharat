@@ -27,7 +27,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "b02_iron_pillar", "akhand": True, "music": "traditional.mp3", "moff": 115, "title": "The Pillar That Barely Rusts", "pillar": "Ancient science",
+{ "id": "b02_iron_pillar", "era": "akhand", "music": "traditional.mp3", "moff": 115, "title": "The Pillar That Barely Rusts", "pillar": "Ancient science",
   "scenes": [
    ("In Delhi stands an iron pillar that has faced the weather for more than sixteen hundred years, and it has barely rusted.",
     {"t":"big","text":"1,600+","sub":"years in the open air","count":1600}),
@@ -46,7 +46,7 @@ REELS = [
    ("Follow Chronicles of Bharat for more.", {"t":"end"}),
   ]},
 
-{ "id": "b02_kailasa", "akhand": True, "music": "sitar.mp3", "moff": 60, "title": "A Temple Carved From One Rock", "pillar": "Culture", "theme": "lotus",
+{ "id": "b02_kailasa", "era": "akhand", "music": "sitar.mp3", "moff": 60, "title": "A Temple Carved From One Rock", "pillar": "Culture", "theme": "lotus",
   "scenes": [
    ("This temple in India was not built. It was carved out of a single rock.",
     {"t":"icon","icon":"temple","head":"Kailasa temple","sub":"carved, not built"}),
