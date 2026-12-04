@@ -15,12 +15,14 @@
   "posted": {
     "youtube": [
       "05_nalanda",
-      "12_1971"
+      "12_1971",
+      "06_wootz"
     ],
     "instagram": [
       "05_nalanda",
       "12_1971",
-      "10_salt_march"
+      "10_salt_march",
+      "06_wootz"
     ],
     "tiktok": [
       "05_nalanda",
@@ -28,5 +30,18 @@
       "06_wootz"
     ]
   },
-  "history": []
+  "history": [
+    {
+      "channel": "youtube",
+      "id": "06_wootz",
+      "buffer_post_id": "6b129a6b12ffb28ae13cfee4",
+      "slot": "2026-12-04 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "06_wootz",
+      "buffer_post_id": "6b129a6c6e4a4454e3aff6ea",
+      "slot": "2026-12-04 12:30"
+    }
+  ]
 }
