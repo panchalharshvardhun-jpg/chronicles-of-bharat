@@ -16,18 +16,21 @@
     "youtube": [
       "05_nalanda",
       "12_1971",
-      "06_wootz"
+      "06_wootz",
+      "10_salt_march"
     ],
     "instagram": [
       "05_nalanda",
       "12_1971",
       "10_salt_march",
-      "06_wootz"
+      "06_wootz",
+      "09_economy_history"
     ],
     "tiktok": [
       "05_nalanda",
       "12_1971",
-      "06_wootz"
+      "06_wootz",
+      "10_salt_march"
     ]
   },
   "history": [
@@ -42,6 +45,24 @@
       "id": "06_wootz",
       "buffer_post_id": "6b129a6c6e4a4454e3aff6ea",
       "slot": "2026-12-04 12:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "10_salt_march",
+      "buffer_post_id": "6b12d2a1e4daf1cde2d6020d",
+      "slot": "2026-12-04 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "09_economy_history",
+      "buffer_post_id": "6b12d2a397aa6e49f07773a8",
+      "slot": "2026-12-04 16:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "10_salt_march",
+      "buffer_post_id": "6b12d2a327b613328e9975e4",
+      "slot": "2026-12-04 16:30"
     }
   ]
 }
