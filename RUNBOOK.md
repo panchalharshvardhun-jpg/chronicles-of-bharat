@@ -126,4 +126,9 @@ Keep it short.
    Instagram {type:"reel", shouldShareToFeed:true, isAiGenerated:true}, TikTok {title, isAiGenerated:true};
    assets=[{video:{url, metadata:{thumbnailOffset:0}}}].
    On success: `python3 pipeline/postq.py mark <channel> <id> <post_id> "<YYYY-MM-DD HH:MM>"`.
-4. Commit state/queue.json and push. Notify Harsh only if a post could not be created or the queue has fewer than 4 reels waiting on any channel.
+4. Commit state/queue.json and push.
+5. Low queue = make more reels, don't just warn (Harsh's rule, 6 Dec 2026). If `postq.py status` shows fewer than 6 reels
+   waiting on any channel, start the "Chronicles of Bharat – reel run" scheduled task right away (fire_trigger
+   trig_014Zo2wBde85srGLA61EGgYH), unless list_triggers shows it already fired in the last 6 hours (a run is then in progress).
+   Notify Harsh only if a post could not be created, if starting the reel run failed, or if a channel has 2 or fewer reels
+   left even though a reel run has already started.

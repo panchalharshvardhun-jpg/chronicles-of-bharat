@@ -10,7 +10,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Charaka Samhita: early Indian medicine
 - Jantar Mantar observatories of Jai Singh II
 - Bhaskara II and the Lilavati
-- Chess: chaturanga origins in Gupta-era India
 - Buttons: Mohenjo-daro ornamental shell button (as ornament)
 - Cotton: Indus valley first to spin cotton
 - Diamonds: India the world's only known source until the 18th century (Golconda)
@@ -19,14 +18,12 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Cataract surgery (couching) in Sushruta
 
 ## Empires & history
-- Ashoka after Kalinga; Edicts across the subcontinent
 - Chandragupta Maurya and Chanakya's Arthashastra
 - Gupta golden age
 - Vijayanagara and Hampi: one of the largest cities of its time
 - Raja Raja Chola and the Brihadeeswara temple shadow myth (debunk gently)
 - Marathas and Shivaji's sea forts
 - Rani Lakshmibai and 1857
-- Battle of Saragarhi, 1897
 - Konark Sun Temple wheels as sundials
 - Ajanta caves paintings
 - Takshashila (Taxila) ancient learning centre
@@ -38,7 +35,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Quit India 1942
 - Bhagat Singh
 - Subhas Chandra Bose and the INA
-- Sardar Patel integrating 560+ princely states
 - B. R. Ambedkar and the Constitution
 - First general election 1951-52: the largest democratic exercise of its time
 - Green Revolution
@@ -50,7 +46,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - 1991 liberalisation
 - India's IT industry (Infosys, TCS) and Bengaluru
 - Aadhaar: world's largest biometric ID system
-- India as world's largest milk producer (Operation Flood / Amul)
 - Tata: from steel to Jaguar Land Rover
 - Indian Railways: one of the world's largest employers
 - India's pharma: "pharmacy of the world", vaccines
@@ -59,10 +54,8 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Mumbai's dabbawalas
 
 ## Space & science
-- ISRO 104 satellites in one launch (2017)
 - Aditya-L1
 - Gaganyaan (check current status)
-- C. V. Raman and the Raman effect (Nobel 1930)
 - S. Ramanujan
 - Homi Bhabha, Vikram Sarabhai
 - A. P. J. Abdul Kalam
@@ -83,3 +76,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Done (3 Dec 2026 run)
 - Mangalyaan (b02_mangalyaan), Iron Pillar of Delhi (b02_iron_pillar), Kailasa temple Ellora (b02_kailasa)
+
+## Done (6 Dec 2026 run)
+- ISRO 104 satellites (b03_isro104), Ashoka/Kalinga (b03_ashoka), Operation Flood (b03_milk), C. V. Raman (b03_raman), Saragarhi (b03_saragarhi), Chaturanga (b03_chess), Sardar Patel (b03_patel)

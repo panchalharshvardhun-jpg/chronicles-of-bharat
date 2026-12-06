@@ -447,6 +447,22 @@ def ic_temple(cr, t):
     cr.move_to(-50, -150); cr.curve_to(-50, -205, 50, -205, 50, -150); cr.close_path(); stroke_fill(cr, SAF)
     cr.move_to(0, -200); cr.line_to(0, -235); cr.set_line_width(6); setc(cr, INK); cr.stroke()
     cr.rectangle(-30, 70, 60, 60); stroke_fill(cr, INK, 4, 0.8)
+def ic_chess(cr, t):
+    # 8x8 ashtapada board with a pawn and an elephant-headed piece, same flat style
+    n = 8; s = 300/n
+    for i in range(n):
+        for j in range(n):
+            cr.rectangle(-150+i*s, -150+j*s, s, s); setc(cr, SAF if (i+j)%2 else PAPER_L, 0.7 if (i+j)%2 else 1); cr.fill()
+    cr.rectangle(-150, -150, 300, 300); cr.set_line_width(7); setc(cr, INK); cr.stroke()
+    b = math.sin(t*2)*4
+    for (x, h, r) in ((-55, 120, 26), (55, 160, 32)):
+        y0 = 110 + b*(1 if x < 0 else -1)
+        cr.move_to(x-48, y0); cr.line_to(x+48, y0); cr.line_to(x+30, y0-22); cr.line_to(x+16, y0-h+r); cr.line_to(x-16, y0-h+r); cr.line_to(x-30, y0-22); cr.close_path()
+        setc(cr, IND_); cr.fill_preserve(); cr.set_line_width(6); setc(cr, INK); cr.stroke()
+        cr.arc(x, y0-h, r, 0, 2*math.pi); setc(cr, IND_); cr.fill_preserve(); cr.set_line_width(6); setc(cr, INK); cr.stroke()
+    cr.move_to(55+28, 110-b-160); cr.curve_to(55+60, 110-b-140, 55+58, 110-b-100, 55+40, 110-b-90)
+    cr.set_line_width(12); setc(cr, IND_); cr.stroke_preserve(); cr.set_line_width(4); setc(cr, INK); cr.stroke()
+
 def ic_board(cr, t):
     n = 6; s = 300/n
     for i in range(n):
@@ -654,8 +670,11 @@ class BarsScene:
             rrect(cr, 60, y, w-260, bh-30, 14); setc(cr, INK, 0.08); cr.fill()
             if bw > 2:
                 rrect(cr, 60, y, max(bw, 30), bh-30, 14); setc(cr, ACC if i == 0 else IND_, 0.92); cr.fill_preserve(); cr.set_line_width(4); setc(cr, INK, 0.8); cr.stroke()
-            text_c(cr, f"{v*p:.0f}%", 60+max(bw, 30)+90, y+(bh-30)/2, "Anton", 70, INK, alpha=min(1, p*3))
-        text_c(cr, "Source: Angus Maddison", w/2, h-50, "Montserrat", 26, INK, alpha=0.55*a)
+            unit = self.sc.get('unit', '%'); lbl = f"{v*p:,.0f}{unit}"
+            fs = 70 if len(lbl) <= 4 else 56
+            text_c(cr, lbl, min(60+max(bw, 30)+90, w-150), y+(bh-30)/2, "Anton", fs, INK, alpha=min(1, p*3), stroke=PAPER_L, sw=5)
+        src = self.sc.get('source', 'Angus Maddison')
+        if src: text_c(cr, f"Source: {src}", w/2, h-50, "Montserrat", 26, INK, alpha=0.55*a)
 
 class TimelineScene:
     """{"t":"timeline","head":"...","items":[["499","Aryabhatiya"],["1975","Satellite"]],"hi":1}"""

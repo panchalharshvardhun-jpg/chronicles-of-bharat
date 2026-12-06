@@ -20,6 +20,13 @@ LEX = {
  "qutb": "kˈʊtʊb", "mehrauli": "mˈɛhɾɔːliː", "balasubramaniam": "bɑːləsʊbɾəmˈəɳɪjəm", "kanpur": "kˈɑːnpʊɾ",
  "kailasa": "kɛːlˈɑːsə", "ellora": "eːlˈoːɾɑː", "rashtrakuta": "ɾɑːʃʈɾəkˈuːʈə", "krishna": "kɾˈɪʃɳə", "shiva": "ʃˈɪʋə",
  "maharashtra": "məhɑːɾˈɑːʃʈɾə", "crore": "kɾˈoːɾ", "minar": "miːnˈɑːɾ",
+ "ashoka": "əʃˈoːkə", "kalinga": "kəlˈɪŋɡə", "odisha": "oːɖˈiːʃɑː", "pataliputra": "pɑːʈəlɪpˈʊtɾə", "dhamma": "dʰˈəmmə",
+ "maurya": "mˈaʊɾjə", "raman": "ɾˈɑːmən", "calcutta": "kəlkˈəttɑː", "kurien": "kˈʊɾjən", "verghese": "ʋˈəɾɡiːs",
+ "anand": "ˈɑːnənd", "amul": "ˈəmʊl", "cartosat": "kˈɑːɾtoːsɛt", "saragarhi": "sɑːɾɑːɡˈəɾhiː", "samana": "sˈəmɑːnɑː",
+ "havildar": "həʋˈɪldɑːɾ", "ishar": "ˈiːʃəɾ", "singh": "sˈɪŋɡʰ", "sikh": "sˈɪkʰ", "sikhs": "sˈɪkʰs", "afridi": "əfɾˈiːdiː",
+ "orakzai": "oːɾəkzˈɛː", "gurmukh": "ɡˈʊɾmʊkʰ", "chaturanga": "tʃətʊɾˈəŋɡə", "ashtapada": "əʃʈˈɑːpədə", "shatranj": "ʃətɾˈəndʒ",
+ "sardar": "səɾdˈɑːɾ", "vallabhbhai": "ʋəllˈəbʰbʰɑːiː", "patel": "pəʈˈeːl", "menon": "mˈeːnən", "junagadh": "dʒuːnɑːɡˈəɽʰ",
+ "kashmir": "kˈəʃmiːɾ", "hyderabad": "hˈɛːdəɾɑːbɑːd", "gujarat": "ɡʊdʒəɾˈɑːt",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)
