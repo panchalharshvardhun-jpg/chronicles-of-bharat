@@ -19,7 +19,8 @@
       "06_wootz",
       "10_salt_march",
       "09_economy_history",
-      "b02_mangalyaan"
+      "b02_mangalyaan",
+      "15_yoga"
     ],
     "instagram": [
       "05_nalanda",
@@ -28,7 +29,8 @@
       "06_wootz",
       "09_economy_history",
       "b02_mangalyaan",
-      "15_yoga"
+      "15_yoga",
+      "b02_iron_pillar"
     ],
     "tiktok": [
       "05_nalanda",
@@ -36,7 +38,8 @@
       "06_wootz",
       "10_salt_march",
       "09_economy_history",
-      "b02_mangalyaan"
+      "b02_mangalyaan",
+      "15_yoga"
     ]
   },
   "history": [
@@ -105,6 +108,24 @@
       "id": "b02_mangalyaan",
       "buffer_post_id": "6b14241aa0f36ef161e80036",
       "slot": "2026-12-05 16:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "15_yoga",
+      "buffer_post_id": "6b153d716f7991d6c5381e4c",
+      "slot": "2026-12-06 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b02_iron_pillar",
+      "buffer_post_id": "6b153d726f7991d6c5381e86",
+      "slot": "2026-12-06 12:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "15_yoga",
+      "buffer_post_id": "6b153d731835e1e9e93e2fa5",
+      "slot": "2026-12-06 12:30"
     }
   ]
 }
