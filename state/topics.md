@@ -8,7 +8,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Pingala: binary-like patterns in Sanskrit prosody
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
-- Jantar Mantar observatories of Jai Singh II
 - Bhaskara II and the Lilavati
 - Buttons: Mohenjo-daro ornamental shell button (as ornament)
 - Cotton: Indus valley first to spin cotton
@@ -20,7 +19,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Empires & history
 - Chandragupta Maurya and Chanakya's Arthashastra
 - Gupta golden age
-- Vijayanagara and Hampi: one of the largest cities of its time
 - Raja Raja Chola and the Brihadeeswara temple shadow myth (debunk gently)
 - Marathas and Shivaji's sea forts
 - Rani Lakshmibai and 1857
@@ -36,14 +34,12 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Bhagat Singh
 - Subhas Chandra Bose and the INA
 - B. R. Ambedkar and the Constitution
-- First general election 1951-52: the largest democratic exercise of its time
 - Green Revolution
 - Pokhran 1998 (neutral, factual)
 - Kargil 1999 (Vijay Diwas, 26 July)
 - India's G20 presidency 2023
 
 ## Economy & tech
-- 1991 liberalisation
 - India's IT industry (Infosys, TCS) and Bengaluru
 - Aadhaar: world's largest biometric ID system
 - Tata: from steel to Jaguar Land Rover
@@ -54,9 +50,7 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Mumbai's dabbawalas
 
 ## Space & science
-- Aditya-L1
 - Gaganyaan (check current status)
-- S. Ramanujan
 - Homi Bhabha, Vikram Sarabhai
 - A. P. J. Abdul Kalam
 - Jagadish Chandra Bose: radio waves & plants
@@ -69,7 +63,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Bharatanatyam / classical dance
 - Indian classical music: ragas
 - Kabaddi, Kho-kho origins
-- Panchatantra stories travelled to the world
 - Cricket in India
 - Spices: turmeric, cardamom
 - Khadi
@@ -79,3 +72,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Done (6 Dec 2026 run)
 - ISRO 104 satellites (b03_isro104), Ashoka/Kalinga (b03_ashoka), Operation Flood (b03_milk), C. V. Raman (b03_raman), Saragarhi (b03_saragarhi), Chaturanga (b03_chess), Sardar Patel (b03_patel)
+
+## Done (7 Dec 2026 run)
+- Jantar Mantar (b04_jantar), 1951-52 election (b04_election), Aditya-L1 (b04_aditya), Hampi/Vijayanagara (b04_hampi), 1991 reforms (b04_1991), Panchatantra (b04_panchatantra), Ramanujan (b04_ramanujan)

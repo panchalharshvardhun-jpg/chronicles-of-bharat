@@ -27,6 +27,14 @@ LEX = {
  "orakzai": "oːɾəkzˈɛː", "gurmukh": "ɡˈʊɾmʊkʰ", "chaturanga": "tʃətʊɾˈəŋɡə", "ashtapada": "əʃʈˈɑːpədə", "shatranj": "ʃətɾˈəndʒ",
  "sardar": "səɾdˈɑːɾ", "vallabhbhai": "ʋəllˈəbʰbʰɑːiː", "patel": "pəʈˈeːl", "menon": "mˈeːnən", "junagadh": "dʒuːnɑːɡˈəɽʰ",
  "kashmir": "kˈəʃmiːɾ", "hyderabad": "hˈɛːdəɾɑːbɑːd", "gujarat": "ɡʊdʒəɾˈɑːt",
+ "jantar": "dʒˈəntəɾ", "mantar": "mˈəntəɾ", "sawai": "səʋˈɑːiː", "jai": "dʒˈɛː", "jaipur": "dʒˈɛːpʊɾ", "yantra": "jˈəntɾə",
+ "samrat": "sˈəmɾɑːʈ", "ujjain": "ˈʊddʒɛːn", "mathura": "mˈətʰʊɾɑː", "varanasi": "ʋɑːɾˈɑːɳəsiː", "hampi": "hˈəmpiː",
+ "vijayanagara": "ʋɪdʒəjənˈəɡəɾə", "harihara": "həɾɪhˈəɾə", "bukka": "bˈʊkkə", "sangama": "sˈəŋɡəmə", "krishnadeva": "kɾɪʃɳədˈeːʋə",
+ "raya": "ɾˈɑːjə", "talikota": "tɑːlɪkˈoːʈə", "tungabhadra": "tʊŋɡəbʰˈədɾɑː", "karnataka": "kəɾnˈɑːʈəkə", "sukumar": "sʊkʊmˈɑːɾ",
+ "chini": "tʃˈiːniː", "himachal": "hɪmˈɑːtʃəl", "pradesh": "pɾədˈeːʃ", "narasimha": "nəɾəsˈɪmhɑː", "rao": "ɾˈɑːʋ",
+ "manmohan": "mənmˈoːhən", "aditya": "ˈɑːdɪtjə", "panchatantra": "pəntʃətˈəntɾə", "vishnusharman": "ʋɪʃɳʊʃˈəɾmən", "vishnu": "ʋˈɪʃɳuː",
+ "kalila": "kəlˈiːlə", "dimna": "dˈɪmnə", "ramanujan": "ɾɑːmˈɑːnʊdʒən", "srinivasa": "ʃɾiːnɪʋˈɑːsə", "erode": "iːɾˈoːɖ",
+ "kumbakonam": "kʊmbəkˈoːɳəm", "madras": "məɖɾˈɑːs", "bidpai": "bˈɪdpɛː", "raj": "ɾˈɑːdʒ", "burzoe": "bˈʊɾzoːeː", "muqaffa": "mʊkˈəffɑː",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

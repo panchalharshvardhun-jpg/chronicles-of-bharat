@@ -574,6 +574,18 @@ def ic_sun(cr, t):
         cr.move_to(math.cos(a)*r1, math.sin(a)*r1); cr.line_to(math.cos(a)*r2, math.sin(a)*r2); cr.set_line_width(9); setc(cr, SAF_D); cr.stroke()
     cr.arc(0, 0, 110, 0, 2*math.pi); stroke_fill(cr, hx('f2b33a'))
     a = t*0.8; cr.arc(220*math.cos(a)*0.0 + 150, -150, 16, 0, 2*math.pi); setc(cr, IND_); cr.fill()
+def ic_ballot(cr, t):
+    # paper sliding into a ballot box
+    k = (t*0.6) % 1.0; y = -200 + 150*ease_io(min(k/0.7, 1))
+    cr.save(); cr.rectangle(-200, -260, 400, 200); cr.clip()
+    rrect(cr, -70, y, 140, 170, 8); stroke_fill(cr, PAPER_L, 6)
+    cr.move_to(-40, y+40); cr.line_to(40, y+40); cr.move_to(-40, y+75); cr.line_to(20, y+75); cr.set_line_width(5); setc(cr, INK, 0.5); cr.stroke()
+    cr.move_to(-25, y+120); cr.line_to(-5, y+140); cr.line_to(35, y+100); cr.set_line_width(8); setc(cr, ACC_D); cr.stroke()
+    cr.restore()
+    rrect(cr, -170, -70, 340, 230, 16); stroke_fill(cr, ACC)
+    rrect(cr, -110, -82, 220, 24, 10); stroke_fill(cr, hx('5a3a22'))
+    rrect(cr, -110, 10, 220, 90, 10); stroke_fill(cr, PAPER_L, 5)
+    cr.arc(0, 55, 28, 0, 2*math.pi); setc(cr, INK, 0.75); cr.set_line_width(6); cr.stroke()
 def ic_qr(cr, t):
     rrect(cr, -170, -170, 340, 340, 24); stroke_fill(cr, PAPER_L)
     rng = np.random.default_rng(11); n = 21; s = 260/n
@@ -670,7 +682,7 @@ class BarsScene:
             rrect(cr, 60, y, w-260, bh-30, 14); setc(cr, INK, 0.08); cr.fill()
             if bw > 2:
                 rrect(cr, 60, y, max(bw, 30), bh-30, 14); setc(cr, ACC if i == 0 else IND_, 0.92); cr.fill_preserve(); cr.set_line_width(4); setc(cr, INK, 0.8); cr.stroke()
-            unit = self.sc.get('unit', '%'); lbl = f"{v*p:,.0f}{unit}"
+            unit = self.sc.get('unit', '%'); dec = self.sc.get('dec', 0); lbl = f"{v*p:,.{dec}f}{unit}"
             fs = 70 if len(lbl) <= 4 else 56
             text_c(cr, lbl, min(60+max(bw, 30)+90, w-150), y+(bh-30)/2, "Anton", fs, INK, alpha=min(1, p*3), stroke=PAPER_L, sw=5)
         src = self.sc.get('source', 'Angus Maddison')

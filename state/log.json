@@ -224,6 +224,55 @@
       "batch": "batch03",
       "status": "queued",
       "how": "auto"
+    },
+    {
+      "id": "b04_jantar",
+      "topic": "Jantar Mantar Jaipur / Samrat Yantra sundial",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_election",
+      "topic": "First general election 1951-52 / Sukumar Sen",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_aditya",
+      "topic": "Aditya-L1 solar mission",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_hampi",
+      "topic": "Vijayanagara / Hampi",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_1991",
+      "topic": "1991 crisis and liberalisation",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_panchatantra",
+      "topic": "Panchatantra / Kalila wa Dimna travels",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
+    },
+    {
+      "id": "b04_ramanujan",
+      "topic": "S. Ramanujan / National Mathematics Day",
+      "batch": "batch04",
+      "status": "queued",
+      "how": "auto"
     }
   ],
   "ready_unposted": [],
