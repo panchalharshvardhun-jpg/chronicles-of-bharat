@@ -36,7 +36,8 @@
       "b02_mangalyaan",
       "15_yoga",
       "b02_iron_pillar",
-      "11_independence"
+      "11_independence",
+      "b02_kailasa"
     ],
     "instagram": [
       "05_nalanda",
@@ -48,7 +49,8 @@
       "15_yoga",
       "b02_iron_pillar",
       "11_independence",
-      "b02_kailasa"
+      "b02_kailasa",
+      "b03_isro104"
     ],
     "tiktok": [
       "05_nalanda",
@@ -59,7 +61,8 @@
       "b02_mangalyaan",
       "15_yoga",
       "b02_iron_pillar",
-      "11_independence"
+      "11_independence",
+      "b02_kailasa"
     ]
   },
   "history": [
@@ -182,6 +185,24 @@
       "id": "11_independence",
       "buffer_post_id": "6b168f247112d89e68279580",
       "slot": "2026-12-07 12:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b02_kailasa",
+      "buffer_post_id": "6b16c72c1aabade460d304ca",
+      "slot": "2026-12-07 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b03_isro104",
+      "buffer_post_id": "6b16c72c27136c9b54513fb8",
+      "slot": "2026-12-07 16:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b02_kailasa",
+      "buffer_post_id": "6b16c72d47b9bc0d1dcbbc60",
+      "slot": "2026-12-07 16:30"
     }
   ]
 }
