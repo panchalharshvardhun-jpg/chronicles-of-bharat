@@ -40,7 +40,8 @@
       "b02_kailasa",
       "b03_isro104",
       "b03_ashoka",
-      "b03_milk"
+      "b03_milk",
+      "b03_raman"
     ],
     "instagram": [
       "05_nalanda",
@@ -56,7 +57,8 @@
       "b03_isro104",
       "b03_ashoka",
       "b03_milk",
-      "b03_raman"
+      "b03_raman",
+      "b03_saragarhi"
     ],
     "tiktok": [
       "05_nalanda",
@@ -71,7 +73,8 @@
       "b02_kailasa",
       "b03_isro104",
       "b03_ashoka",
-      "b03_milk"
+      "b03_milk",
+      "b03_raman"
     ]
   },
   "history": [
@@ -266,6 +269,24 @@
       "id": "b03_milk",
       "buffer_post_id": "6b1931e5c486383b32062411",
       "slot": "2026-12-09 12:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b03_raman",
+      "buffer_post_id": "6b196a1766325991fc8bedcd",
+      "slot": "2026-12-09 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b03_saragarhi",
+      "buffer_post_id": "6b196a17d33ab0e2afb665c2",
+      "slot": "2026-12-09 16:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b03_raman",
+      "buffer_post_id": "6b196a18d33ab0e2afb66608",
+      "slot": "2026-12-09 16:30"
     }
   ]
 }
