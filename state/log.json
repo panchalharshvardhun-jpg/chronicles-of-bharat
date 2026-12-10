@@ -1,302 +1,351 @@
 {
-  "posted": [
-    {
-      "id": "01_zero",
-      "topic": "Zero / Brahmagupta / Hindu numerals",
-      "batch": "batch01",
-      "status": "published",
-      "how": "manual",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "02_surgery",
-      "topic": "Sushruta Samhita / Indian rhinoplasty",
-      "batch": "batch01",
-      "status": "published",
-      "how": "manual",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "03_aryabhata",
-      "topic": "Aryabhata / Earth rotation / pi",
-      "batch": "batch01",
-      "status": "published",
-      "how": "manual",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "08_snakes_ladders",
-      "topic": "Moksha Patam / Snakes and Ladders",
-      "batch": "batch01",
-      "status": "published",
-      "how": "manual",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "13_chandrayaan",
-      "topic": "Chandrayaan-3 south pole landing",
-      "batch": "batch01",
-      "status": "published",
-      "how": "manual",
-      "date": "2026-11-30"
-    },
-    {
-      "id": "04_indus",
-      "topic": "Indus Valley drains/cities",
-      "batch": "batch01",
-      "status": "published",
-      "how": "auto",
-      "date": "2026-12-01 12:30",
-      "yt_post_id": "6b0e89f8b4f5393b0ca7a803",
-      "ig_post_id": "6b0e89fb12bfe4362f17d69a"
-    },
-    {
-      "id": "10_salt_march",
-      "topic": "Salt March 1930",
-      "batch": "batch01",
-      "status": "instagram published 2026-12-01; youtube scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-01 ~17:06 (retry); YT 2026-12-04 16:30",
-      "yt_post_id": "6b0e8a008fb9dd9ea6a8af91",
-      "ig_post_id": "6b0e8a0212bfe4362f17d9cb"
-    },
-    {
-      "id": "14_upi",
-      "topic": "UPI record volumes",
-      "batch": "batch01",
-      "status": "published",
-      "how": "auto",
-      "date": "2026-12-02 12:30",
-      "yt_post_id": "6b0e8a05b4f5393b0ca7b14a",
-      "ig_post_id": "6b0e8a0801924b24711825b3"
-    },
-    {
-      "id": "07_chola",
-      "topic": "Rajendra Chola 1025 naval raid",
-      "batch": "batch01",
-      "status": "published",
-      "how": "auto",
-      "date": "2026-12-02 16:30",
-      "yt_post_id": "6b0e8a0cb4f5393b0ca7b35e",
-      "ig_post_id": "6b0e8a0eb4f5393b0ca7b747"
-    },
-    {
-      "id": "05_nalanda",
-      "topic": "Nalanda university",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "2026-12-03 12:30",
-      "yt_post_id": "6b0e8a13b4f5393b0ca7b8ba",
-      "ig_post_id": "6b0e8a15b4f5393b0ca7b942"
-    },
-    {
-      "id": "12_1971",
-      "topic": "1971 war / Bangladesh / Vijay Diwas",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "2026-12-03 16:30",
-      "yt_post_id": "6b0e8a19b4f5393b0ca7bae7",
-      "ig_post_id": "6b0e8a1cb4f5393b0ca7bbbb"
-    },
-    {
-      "id": "06_wootz",
-      "topic": "Wootz steel / Damascus",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "2026-12-04 12:30",
-      "yt_post_id": "6b0e8a1f01924b247118318f",
-      "ig_post_id": "6b0e8a21e29250bfc2fa08df"
-    },
-    {
-      "id": "09_economy_history",
-      "topic": "India's share of world GDP 1700 vs 1950",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-04 16:30; YT+TT 2026-12-05 12:30",
-      "yt_post_id": "6b11058c29c7a3183cd48e65",
-      "ig_post_id": "6b11057bd3dcc50e951cbdc7",
-      "tt_post_id": "6b11058ff2ff418fa8b43ac8"
-    },
-    {
-      "id": "b02_mangalyaan",
-      "topic": "Mangalyaan / Mars Orbiter Mission 2014",
-      "batch": "batch02",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-05 12:30; YT+TT 2026-12-05 16:30",
-      "yt_post_id": "6b110590f0f85dd52c5db5c5",
-      "ig_post_id": "6b11058f29c7a3183cd4909a",
-      "tt_post_id": "6b110591f2ff418fa8b440e7"
-    },
-    {
-      "id": "15_yoga",
-      "topic": "Yoga / Patanjali / International Day of Yoga",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-05 16:30; YT+TT 2026-12-06 12:30",
-      "yt_post_id": "6b1105a66393f7b525e55bfe",
-      "ig_post_id": "6b1105a6f2ff418fa8b45aac",
-      "tt_post_id": "6b1105a729c7a3183cd4aaf8"
-    },
-    {
-      "id": "b02_iron_pillar",
-      "topic": "Iron Pillar of Delhi",
-      "batch": "batch02",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-06 12:30; YT+TT 2026-12-06 16:30",
-      "yt_post_id": "6b1105a8f0f85dd52c5dd6d3",
-      "ig_post_id": "6b1105a8d3dcc50e951ceeb5",
-      "tt_post_id": "6b1105a96393f7b525e55d62"
-    },
-    {
-      "id": "11_independence",
-      "topic": "15 August 1947 / Tryst with Destiny",
-      "batch": "batch01",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-06 16:30; YT+TT 2026-12-07 12:30",
-      "yt_post_id": "6b1105be5b599d9ceab25e9a",
-      "ig_post_id": "6b1105bd6393f7b525e57006",
-      "tt_post_id": "6b1105be29c7a3183cd4c910"
-    },
-    {
-      "id": "b02_kailasa",
-      "topic": "Kailasa temple, Ellora (carved from one rock)",
-      "batch": "batch02",
-      "status": "scheduled",
-      "how": "auto",
-      "date": "IG 2026-12-07 12:30; YT+TT 2026-12-07 16:30",
-      "yt_post_id": "6b1105c05b599d9ceab262e9",
-      "ig_post_id": "6b1105bf29c7a3183cd4c9b7",
-      "tt_post_id": "6b1105c0d3dcc50e951d09b6"
-    },
-    {
-      "id": "b03_isro104",
-      "topic": "ISRO PSLV-C37 104 satellites (2017)",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_ashoka",
-      "topic": "Ashoka after Kalinga / dhamma",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_milk",
-      "topic": "Operation Flood / India largest milk producer",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_raman",
-      "topic": "C. V. Raman / Raman effect / Nobel 1930",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_saragarhi",
-      "topic": "Battle of Saragarhi 1897",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_chess",
-      "topic": "Chaturanga / chess origins",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b03_patel",
-      "topic": "Sardar Patel / integration of princely states",
-      "batch": "batch03",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_jantar",
-      "topic": "Jantar Mantar Jaipur / Samrat Yantra sundial",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_election",
-      "topic": "First general election 1951-52 / Sukumar Sen",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_aditya",
-      "topic": "Aditya-L1 solar mission",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_hampi",
-      "topic": "Vijayanagara / Hampi",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_1991",
-      "topic": "1991 crisis and liberalisation",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_panchatantra",
-      "topic": "Panchatantra / Kalila wa Dimna travels",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    },
-    {
-      "id": "b04_ramanujan",
-      "topic": "S. Ramanujan / National Mathematics Day",
-      "batch": "batch04",
-      "status": "queued",
-      "how": "auto"
-    }
-  ],
-  "ready_unposted": [],
-  "ready_unposted_topics": {},
-  "notes": [
-    "(resolved 3 Dec run) Fri 4 Dec 16:30 IG slot given to 09_economy_history; since then IG runs one slot ahead of YouTube/TikTok.",
-    "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
-    "3 Dec 2026 (Harsh's rule): no more scheduling days ahead in Buffer. Reel runs only add reels to state/queue.json; the publisher task creates each post ~40 min before its 12:30/16:30 slot. Posts already in Buffer up to 7 Dec stay as they are. TikTok never got 04_indus or 13_chandrayaan (media no longer on the media branch); skip unless re-rendered.",
-    "6 Dec 2026 (Harsh's rule): when the queue runs low, start a reel run right away instead of only warning him. The publisher fires the reel-run task when any channel has fewer than 6 reels waiting."
-  ],
-  "tiktok_posted": [
-    "01_zero",
-    "02_surgery",
-    "03_aryabhata",
-    "05_nalanda",
-    "06_wootz",
-    "08_snakes_ladders",
-    "09_economy_history",
-    "10_salt_march",
-    "11_independence",
-    "12_1971",
-    "15_yoga",
-    "b02_iron_pillar",
-    "b02_kailasa",
-    "b02_mangalyaan"
-  ]
+ "posted": [
+  {
+   "id": "01_zero",
+   "topic": "Zero / Brahmagupta / Hindu numerals",
+   "batch": "batch01",
+   "status": "published",
+   "how": "manual",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "02_surgery",
+   "topic": "Sushruta Samhita / Indian rhinoplasty",
+   "batch": "batch01",
+   "status": "published",
+   "how": "manual",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "03_aryabhata",
+   "topic": "Aryabhata / Earth rotation / pi",
+   "batch": "batch01",
+   "status": "published",
+   "how": "manual",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "08_snakes_ladders",
+   "topic": "Moksha Patam / Snakes and Ladders",
+   "batch": "batch01",
+   "status": "published",
+   "how": "manual",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "13_chandrayaan",
+   "topic": "Chandrayaan-3 south pole landing",
+   "batch": "batch01",
+   "status": "published",
+   "how": "manual",
+   "date": "2026-11-30"
+  },
+  {
+   "id": "04_indus",
+   "topic": "Indus Valley drains/cities",
+   "batch": "batch01",
+   "status": "published",
+   "how": "auto",
+   "date": "2026-12-01 12:30",
+   "yt_post_id": "6b0e89f8b4f5393b0ca7a803",
+   "ig_post_id": "6b0e89fb12bfe4362f17d69a"
+  },
+  {
+   "id": "10_salt_march",
+   "topic": "Salt March 1930",
+   "batch": "batch01",
+   "status": "instagram published 2026-12-01; youtube scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-01 ~17:06 (retry); YT 2026-12-04 16:30",
+   "yt_post_id": "6b0e8a008fb9dd9ea6a8af91",
+   "ig_post_id": "6b0e8a0212bfe4362f17d9cb"
+  },
+  {
+   "id": "14_upi",
+   "topic": "UPI record volumes",
+   "batch": "batch01",
+   "status": "published",
+   "how": "auto",
+   "date": "2026-12-02 12:30",
+   "yt_post_id": "6b0e8a05b4f5393b0ca7b14a",
+   "ig_post_id": "6b0e8a0801924b24711825b3"
+  },
+  {
+   "id": "07_chola",
+   "topic": "Rajendra Chola 1025 naval raid",
+   "batch": "batch01",
+   "status": "published",
+   "how": "auto",
+   "date": "2026-12-02 16:30",
+   "yt_post_id": "6b0e8a0cb4f5393b0ca7b35e",
+   "ig_post_id": "6b0e8a0eb4f5393b0ca7b747"
+  },
+  {
+   "id": "05_nalanda",
+   "topic": "Nalanda university",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "2026-12-03 12:30",
+   "yt_post_id": "6b0e8a13b4f5393b0ca7b8ba",
+   "ig_post_id": "6b0e8a15b4f5393b0ca7b942"
+  },
+  {
+   "id": "12_1971",
+   "topic": "1971 war / Bangladesh / Vijay Diwas",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "2026-12-03 16:30",
+   "yt_post_id": "6b0e8a19b4f5393b0ca7bae7",
+   "ig_post_id": "6b0e8a1cb4f5393b0ca7bbbb"
+  },
+  {
+   "id": "06_wootz",
+   "topic": "Wootz steel / Damascus",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "2026-12-04 12:30",
+   "yt_post_id": "6b0e8a1f01924b247118318f",
+   "ig_post_id": "6b0e8a21e29250bfc2fa08df"
+  },
+  {
+   "id": "09_economy_history",
+   "topic": "India's share of world GDP 1700 vs 1950",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-04 16:30; YT+TT 2026-12-05 12:30",
+   "yt_post_id": "6b11058c29c7a3183cd48e65",
+   "ig_post_id": "6b11057bd3dcc50e951cbdc7",
+   "tt_post_id": "6b11058ff2ff418fa8b43ac8"
+  },
+  {
+   "id": "b02_mangalyaan",
+   "topic": "Mangalyaan / Mars Orbiter Mission 2014",
+   "batch": "batch02",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-05 12:30; YT+TT 2026-12-05 16:30",
+   "yt_post_id": "6b110590f0f85dd52c5db5c5",
+   "ig_post_id": "6b11058f29c7a3183cd4909a",
+   "tt_post_id": "6b110591f2ff418fa8b440e7"
+  },
+  {
+   "id": "15_yoga",
+   "topic": "Yoga / Patanjali / International Day of Yoga",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-05 16:30; YT+TT 2026-12-06 12:30",
+   "yt_post_id": "6b1105a66393f7b525e55bfe",
+   "ig_post_id": "6b1105a6f2ff418fa8b45aac",
+   "tt_post_id": "6b1105a729c7a3183cd4aaf8"
+  },
+  {
+   "id": "b02_iron_pillar",
+   "topic": "Iron Pillar of Delhi",
+   "batch": "batch02",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-06 12:30; YT+TT 2026-12-06 16:30",
+   "yt_post_id": "6b1105a8f0f85dd52c5dd6d3",
+   "ig_post_id": "6b1105a8d3dcc50e951ceeb5",
+   "tt_post_id": "6b1105a96393f7b525e55d62"
+  },
+  {
+   "id": "11_independence",
+   "topic": "15 August 1947 / Tryst with Destiny",
+   "batch": "batch01",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-06 16:30; YT+TT 2026-12-07 12:30",
+   "yt_post_id": "6b1105be5b599d9ceab25e9a",
+   "ig_post_id": "6b1105bd6393f7b525e57006",
+   "tt_post_id": "6b1105be29c7a3183cd4c910"
+  },
+  {
+   "id": "b02_kailasa",
+   "topic": "Kailasa temple, Ellora (carved from one rock)",
+   "batch": "batch02",
+   "status": "scheduled",
+   "how": "auto",
+   "date": "IG 2026-12-07 12:30; YT+TT 2026-12-07 16:30",
+   "yt_post_id": "6b1105c05b599d9ceab262e9",
+   "ig_post_id": "6b1105bf29c7a3183cd4c9b7",
+   "tt_post_id": "6b1105c0d3dcc50e951d09b6"
+  },
+  {
+   "id": "b03_isro104",
+   "topic": "ISRO PSLV-C37 104 satellites (2017)",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_ashoka",
+   "topic": "Ashoka after Kalinga / dhamma",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_milk",
+   "topic": "Operation Flood / India largest milk producer",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_raman",
+   "topic": "C. V. Raman / Raman effect / Nobel 1930",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_saragarhi",
+   "topic": "Battle of Saragarhi 1897",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_chess",
+   "topic": "Chaturanga / chess origins",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b03_patel",
+   "topic": "Sardar Patel / integration of princely states",
+   "batch": "batch03",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_jantar",
+   "topic": "Jantar Mantar Jaipur / Samrat Yantra sundial",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_election",
+   "topic": "First general election 1951-52 / Sukumar Sen",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_aditya",
+   "topic": "Aditya-L1 solar mission",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_hampi",
+   "topic": "Vijayanagara / Hampi",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_1991",
+   "topic": "1991 crisis and liberalisation",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_panchatantra",
+   "topic": "Panchatantra / Kalila wa Dimna travels",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b04_ramanujan",
+   "topic": "S. Ramanujan / National Mathematics Day",
+   "batch": "batch04",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_madhava",
+   "topic": "Madhava of Sangamagrama and infinite series for pi",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_quitindia",
+   "topic": "Quit India 1942, Do or Die",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_thumba",
+   "topic": "Thumba 1963, India's first rocket launch",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_konark",
+   "topic": "Konark Sun Temple",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_aadhaar",
+   "topic": "Aadhaar, world's largest biometric ID",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_ajanta",
+   "topic": "Ajanta Caves",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b05_jcbose",
+   "topic": "Jagadish Chandra Bose and millimetre waves",
+   "batch": "batch05",
+   "status": "queued",
+   "how": "auto"
+  }
+ ],
+ "ready_unposted": [],
+ "ready_unposted_topics": {},
+ "notes": [
+  "(resolved 3 Dec run) Fri 4 Dec 16:30 IG slot given to 09_economy_history; since then IG runs one slot ahead of YouTube/TikTok.",
+  "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
+  "3 Dec 2026 (Harsh's rule): no more scheduling days ahead in Buffer. Reel runs only add reels to state/queue.json; the publisher task creates each post ~40 min before its 12:30/16:30 slot. Posts already in Buffer up to 7 Dec stay as they are. TikTok never got 04_indus or 13_chandrayaan (media no longer on the media branch); skip unless re-rendered.",
+  "6 Dec 2026 (Harsh's rule): when the queue runs low, start a reel run right away instead of only warning him. The publisher fires the reel-run task when any channel has fewer than 6 reels waiting."
+ ],
+ "tiktok_posted": [
+  "01_zero",
+  "02_surgery",
+  "03_aryabhata",
+  "05_nalanda",
+  "06_wootz",
+  "08_snakes_ladders",
+  "09_economy_history",
+  "10_salt_march",
+  "11_independence",
+  "12_1971",
+  "15_yoga",
+  "b02_iron_pillar",
+  "b02_kailasa",
+  "b02_mangalyaan"
+ ]
 }

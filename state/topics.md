@@ -4,7 +4,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Ancient science & maths
 - Baudhayana Sulba Sutra: the "Pythagorean" relation centuries before Pythagoras (careful wording)
-- Madhava of Sangamagrama and the Kerala school: infinite series for pi/sine ~250 yrs before Europe
 - Pingala: binary-like patterns in Sanskrit prosody
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
@@ -22,15 +21,12 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Raja Raja Chola and the Brihadeeswara temple shadow myth (debunk gently)
 - Marathas and Shivaji's sea forts
 - Rani Lakshmibai and 1857
-- Konark Sun Temple wheels as sundials
-- Ajanta caves paintings
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
 - Indian soldiers in WWI and WWII (2.5 million volunteers in WWII)
 - Indian Navy's 1971 Operation Trident (Karachi)
 
 ## Freedom struggle & modern politics
-- Quit India 1942
 - Bhagat Singh
 - Subhas Chandra Bose and the INA
 - B. R. Ambedkar and the Constitution
@@ -41,7 +37,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Economy & tech
 - India's IT industry (Infosys, TCS) and Bengaluru
-- Aadhaar: world's largest biometric ID system
 - Tata: from steel to Jaguar Land Rover
 - Indian Railways: one of the world's largest employers
 - India's pharma: "pharmacy of the world", vaccines
@@ -50,10 +45,9 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Mumbai's dabbawalas
 
 ## Space & science
+- Homi Bhabha (Vikram Sarabhai/Thumba done in b05_thumba)
 - Gaganyaan (check current status)
-- Homi Bhabha, Vikram Sarabhai
 - A. P. J. Abdul Kalam
-- Jagadish Chandra Bose: radio waves & plants
 
 ## Culture
 - Diwali, Holi explained (light, respectful)
@@ -75,3 +69,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Done (7 Dec 2026 run)
 - Jantar Mantar (b04_jantar), 1951-52 election (b04_election), Aditya-L1 (b04_aditya), Hampi/Vijayanagara (b04_hampi), 1991 reforms (b04_1991), Panchatantra (b04_panchatantra), Ramanujan (b04_ramanujan)
+
+## Done (10 Dec 2026 run)
+- Madhava (b05_madhava), Quit India (b05_quitindia), Thumba first rocket (b05_thumba), Konark Sun Temple (b05_konark), Aadhaar (b05_aadhaar), Ajanta Caves (b05_ajanta), J. C. Bose (b05_jcbose)

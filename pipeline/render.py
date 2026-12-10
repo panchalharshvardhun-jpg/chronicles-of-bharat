@@ -630,6 +630,67 @@ def ic_globe(cr, t):
             a = math.pi/2 + side*(0.35 + k*0.22); x, y = math.cos(a)*190*side*-1, math.sin(a)*190
             cr.save(); cr.translate(side*abs(x), y); cr.rotate(side*(k*0.22)); cr.scale(0.5, 1); cr.arc(0, 0, 18, 0, 2*math.pi); cr.restore(); setc(cr, TEAL, 0.8); cr.fill()
 
+def ic_rocket(cr, t):
+    lift = -min(t*18, 60)
+    for i in range(5):
+        a = (t*3 + i*0.37) % 1
+        cr.arc((i-2)*14, 150 + lift + a*90, 18*(1-a)+6, 0, 2*math.pi); setc(cr, hx('c9b28a'), 0.55*(1-a)); cr.fill()
+    cr.save(); cr.translate(0, lift)
+    cr.move_to(0, -190); cr.curve_to(45, -140, 45, -60, 40, 110); cr.line_to(-40, 110); cr.curve_to(-45, -60, -45, -140, 0, -190); cr.close_path()
+    stroke_fill(cr, PAPER_L)
+    cr.move_to(-30, -120); cr.line_to(30, -120); cr.set_line_width(6); setc(cr, ACC_D); cr.stroke()
+    cr.arc(0, -60, 20, 0, 2*math.pi); stroke_fill(cr, hx('9fb7c4'), 5)
+    for d in (-1, 1):
+        cr.move_to(d*40, 40); cr.line_to(d*85, 125); cr.line_to(d*40, 110); cr.close_path(); stroke_fill(cr, ACC, 5)
+    fl = 30 + 12*math.sin(t*25)
+    cr.move_to(-26, 112); cr.line_to(0, 112 + fl + 30); cr.line_to(26, 112); cr.close_path(); stroke_fill(cr, SAF, 4)
+    cr.restore()
+def ic_bicycle(cr, t):
+    rot = t*4
+    for cx in (-110, 110):
+        cr.arc(cx, 70, 75, 0, 2*math.pi); cr.set_line_width(9); setc(cr, INK); cr.stroke()
+        for k in range(6):
+            a = rot + k*math.pi/3; cr.move_to(cx, 70); cr.line_to(cx + 72*math.cos(a), 70 + 72*math.sin(a))
+        cr.set_line_width(2.5); setc(cr, INK, 0.6); cr.stroke()
+    cr.move_to(-110, 70); cr.line_to(-20, 70); cr.line_to(60, -30); cr.line_to(-55, -30); cr.close_path()
+    cr.move_to(-20, 70); cr.line_to(-65, -55); cr.move_to(110, 70); cr.line_to(55, -75); cr.line_to(85, -90)
+    cr.set_line_width(10); cr.set_line_cap(cairo.LINE_CAP_ROUND); setc(cr, ACC_D); cr.stroke()
+    cr.move_to(-90, -58); cr.line_to(-40, -58); cr.set_line_width(14); setc(cr, INK); cr.stroke()
+    rrect(cr, -45, -150, 120, 70, 10); stroke_fill(cr, hx('d9b884'), 6)
+    cr.move_to(-45, -115); cr.line_to(75, -115); cr.set_line_width(3); setc(cr, INK, 0.5); cr.stroke()
+def ic_wheel(cr, t):
+    cr.save(); cr.rotate(t*0.25)
+    cr.arc(0, 0, 175, 0, 2*math.pi); stroke_fill(cr, hx('c9a777'), 9)
+    cr.arc(0, 0, 145, 0, 2*math.pi); cr.set_line_width(5); setc(cr, INK); cr.stroke()
+    for k in range(8):
+        a = k*math.pi/4; cr.move_to(30*math.cos(a), 30*math.sin(a)); cr.line_to(145*math.cos(a), 145*math.sin(a))
+        cr.set_line_width(16 if k % 2 == 0 else 8); setc(cr, INK); cr.stroke()
+    for k in range(16):
+        a = k*math.pi/8 + math.pi/16; cr.arc(160*math.cos(a), 160*math.sin(a), 6, 0, 2*math.pi); setc(cr, ACC_D); cr.fill()
+    cr.arc(0, 0, 32, 0, 2*math.pi); stroke_fill(cr, ACC, 6)
+    cr.restore()
+def ic_cave(cr, t):
+    cr.move_to(-190, 160); cr.curve_to(-190, -60, -120, -170, 0, -170); cr.curve_to(120, -170, 190, -60, 190, 160); cr.close_path()
+    stroke_fill(cr, hx('b8875a'))
+    for x in (-110, 0, 110):
+        cr.move_to(x-38, 150); cr.line_to(x-38, -10); cr.curve_to(x-38, -70, x+38, -70, x+38, -10); cr.line_to(x+38, 150); cr.close_path()
+        stroke_fill(cr, hx('3a2a1e'), 6)
+    a = ease(t*0.8)
+    for x in (-110, 0, 110):
+        cr.arc(x, 20, 16, 0, 2*math.pi); setc(cr, SAF, 0.85*a); cr.fill()
+    cr.move_to(-190, 160); cr.line_to(190, 160); cr.set_line_width(8); setc(cr, INK); cr.stroke()
+def ic_plant(cr, t):
+    g = ease(t*0.7)
+    rrect(cr, -80, 80, 160, 90, 12); stroke_fill(cr, hx('a5592e'))
+    h = 60 + 150*g
+    cr.move_to(0, 80); cr.curve_to(-10, 40, 10, 0, 0, 80 - h); cr.set_line_width(9); setc(cr, hx('2f7a45')); cr.stroke()
+    for k in range(3):
+        y = 60 - (k+1)*h/4; d = -1 if k % 2 else 1; s = g*(1 - k*0.15)
+        cr.move_to(0, y); cr.curve_to(d*40*s, y-40*s, d*100*s, y-30*s, d*110*s, y-5*s); cr.curve_to(d*80*s, y+10*s, d*30*s, y+10*s, 0, y); cr.close_path()
+        stroke_fill(cr, hx('5fae6e'), 5)
+    for k in range(3):
+        r = 40 + k*30 + (t*60 % 30)
+        cr.arc(150, -60, r, -0.6, 0.6); cr.set_line_width(4); setc(cr, ACC, 0.6); cr.stroke()
 ICONS = {k[3:]: v for k, v in globals().items() if k.startswith('ic_')}
 
 class IconScene:

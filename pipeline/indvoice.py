@@ -35,6 +35,12 @@ LEX = {
  "manmohan": "mənmˈoːhən", "aditya": "ˈɑːdɪtjə", "panchatantra": "pəntʃətˈəntɾə", "vishnusharman": "ʋɪʃɳʊʃˈəɾmən", "vishnu": "ʋˈɪʃɳuː",
  "kalila": "kəlˈiːlə", "dimna": "dˈɪmnə", "ramanujan": "ɾɑːmˈɑːnʊdʒən", "srinivasa": "ʃɾiːnɪʋˈɑːsə", "erode": "iːɾˈoːɖ",
  "kumbakonam": "kʊmbəkˈoːɳəm", "madras": "məɖɾˈɑːs", "bidpai": "bˈɪdpɛː", "raj": "ɾˈɑːdʒ", "burzoe": "bˈʊɾzoːeː", "muqaffa": "mʊkˈəffɑː",
+ "madhava": "mˈɑːdʰəʋə", "sangamagrama": "səŋɡəmˈɑːɡɾɑːmə", "kerala": "kˈeːɾəɭə", "yuktibhasha": "jʊktɪbʰˈɑːʃɑː",
+ "jyeshthadeva": "dʒjeːʃʈʰədˈeːʋə", "konark": "koːɳˈɑːɾk", "surya": "sˈuːɾjə", "ganga": "ɡˈəŋɡɑː", "aadhaar": "ˈɑːdʰɑːɾ",
+ "nandurbar": "nəndʊɾbˈɑːɾ", "tembhli": "tˈeːmbʰliː", "sonia": "sˈoːnɪjɑː", "thumba": "tʊmbˈɑː", "sarabhai": "sɑːɾɑːbʰˈɑːiː",
+ "ajanta": "ədʒˈəntɑː", "padmapani": "pədmɑːpˈɑːɳiː", "harishena": "həɾɪʃˈeːɳə", "vakataka": "ʋɑːkˈɑːʈəkə", "waghur": "ʋˈɑːɡʰʊɾ",
+ "jagadish": "dʒəɡədˈiːʃ", "bose": "bˈoːs", "mymensingh": "məjmənsˈɪŋɡʰ", "kolkata": "koːlkˈɑːtɑː", "gowalia": "ɡoːʋˈɑːlɪjɑː",
+ "maidan": "mɛːdˈɑːn", "abdul": "əbdˈʊl", "kalam": "kəlˈɑːm", "karo": "kˈəɾoː", "maro": "mˈəɾoː", "kranti": "kɾˈɑːntiː", "mumbai": "mʊmbˈɛː", "bombay": "bɔmbˈeː",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)
