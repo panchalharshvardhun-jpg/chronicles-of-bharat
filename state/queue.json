@@ -50,7 +50,8 @@
       "b03_milk",
       "b03_raman",
       "b03_saragarhi",
-      "b03_chess"
+      "b03_chess",
+      "b03_patel"
     ],
     "instagram": [
       "05_nalanda",
@@ -69,7 +70,8 @@
       "b03_raman",
       "b03_saragarhi",
       "b03_chess",
-      "b03_patel"
+      "b03_patel",
+      "b04_jantar"
     ],
     "tiktok": [
       "05_nalanda",
@@ -87,7 +89,8 @@
       "b03_milk",
       "b03_raman",
       "b03_saragarhi",
-      "b03_chess"
+      "b03_chess",
+      "b03_patel"
     ]
   },
   "history": [
@@ -336,6 +339,24 @@
       "id": "b03_chess",
       "buffer_post_id": "6b1abc97d24bc3f47c23f3de",
       "slot": "2026-12-10 16:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b03_patel",
+      "buffer_post_id": "6b1bd5e4e028284d39958086",
+      "slot": "2026-12-11 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b04_jantar",
+      "buffer_post_id": "6b1bd5e4e028284d39958089",
+      "slot": "2026-12-11 12:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b03_patel",
+      "buffer_post_id": "6b1bd5e5baead1aa1bfd2a6b",
+      "slot": "2026-12-11 12:30"
     }
   ]
 }
