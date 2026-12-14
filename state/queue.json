@@ -63,7 +63,8 @@
       "b04_election",
       "b04_aditya",
       "b04_hampi",
-      "b04_1991"
+      "b04_1991",
+      "b04_panchatantra"
     ],
     "instagram": [
       "05_nalanda",
@@ -88,7 +89,8 @@
       "b04_aditya",
       "b04_hampi",
       "b04_1991",
-      "b04_panchatantra"
+      "b04_panchatantra",
+      "b04_ramanujan"
     ],
     "tiktok": [
       "05_nalanda",
@@ -112,7 +114,8 @@
       "b04_election",
       "b04_aditya",
       "b04_hampi",
-      "b04_1991"
+      "b04_1991",
+      "b04_panchatantra"
     ]
   },
   "history": [
@@ -469,6 +472,24 @@
       "id": "b04_1991",
       "buffer_post_id": "6b1eb118cc218f1d97af3269",
       "slot": "2026-12-13 16:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b04_panchatantra",
+      "buffer_post_id": "6b1fca57e31fa4a41996dee6",
+      "slot": "2026-12-14 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b04_ramanujan",
+      "buffer_post_id": "6b1fca57edd457b962bc9b12",
+      "slot": "2026-12-14 12:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b04_panchatantra",
+      "buffer_post_id": "6b1fca58edd457b962bc9b21",
+      "slot": "2026-12-14 12:30"
     }
   ]
 }
