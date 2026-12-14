@@ -41,6 +41,16 @@ LEX = {
  "ajanta": "ədʒˈəntɑː", "padmapani": "pədmɑːpˈɑːɳiː", "harishena": "həɾɪʃˈeːɳə", "vakataka": "ʋɑːkˈɑːʈəkə", "waghur": "ʋˈɑːɡʰʊɾ",
  "jagadish": "dʒəɡədˈiːʃ", "bose": "bˈoːs", "mymensingh": "məjmənsˈɪŋɡʰ", "kolkata": "koːlkˈɑːtɑː", "gowalia": "ɡoːʋˈɑːlɪjɑː",
  "maidan": "mɛːdˈɑːn", "abdul": "əbdˈʊl", "kalam": "kəlˈɑːm", "karo": "kˈəɾoː", "maro": "mˈəɾoː", "kranti": "kɾˈɑːntiː", "mumbai": "mʊmbˈɛː", "bombay": "bɔmbˈeː",
+ "banga": "bˈəŋɡɑː", "lyallpur": "lˈɑːjəlpʊɾ", "rajguru": "ɾˈɑːdʒɡʊɾuː", "sukhdev": "sˈʊkʰdeːʋ", "batukeshwar": "bəʈʊkˈeːʃʋəɾ",
+ "dutt": "dˈətt", "lahore": "lɑːhˈɔːɾ", "lala": "lˈɑːlɑː", "lajpat": "lˈɑːdʒpət", "rai": "ɾˈɑːj", "lathi": "lˈɑːʈʰiː", "shaheed": "ʃəhˈiːd",
+ "sindhudurg": "sˈɪndʰʊdʊɾɡ", "malvan": "mˈɑːlʋəɳ", "shivaji": "ʃɪʋˈɑːdʒiː", "maharaj": "məhɑːɾˈɑːdʒ", "kurte": "kˈʊɾʈeː",
+ "konkan": "kˈoːŋkəɳ", "janjira": "dʒəndʒˈiːɾɑː", "siddis": "sˈɪddiːz", "maratha": "məɾˈɑːʈʰɑː",
+ "golconda": "ɡoːlkˈoːɳɖɑː", "kollur": "kˈoːlluːɾ", "koh-i-noor": "kˌoːhɪnˈuːɾ", "tavernier": "tɑːʋɛɾnjˈeː",
+ "khanda": "kʰˈəɳɖə", "qand": "kˈənd", "qandi": "kˈəndiː", "sharkara": "ʃˈəɾkəɾɑː", "shakar": "ʃˈəkkəɾ",
+ "kumbh": "kˈʊmbʰ", "mela": "mˈeːlɑː", "maha": "məhˈɑː", "prayagraj": "pɾəjˈɑːɡɾɑːdʒ", "haridwar": "həɾˈɪdʋɑːɾ", "nashik": "nˈɑːʃɪk",
+ "yamuna": "jˈəmʊnɑː", "saraswati": "səɾˈəsʋətiː", "shipra": "ʃˈɪpɾɑː", "godavari": "ɡoːdˈɑːʋəɾiː",
+ "dabbawala": "dˈəbbɑːʋɑːlɑː", "dabbawalas": "dˈəbbɑːʋɑːlɑːz", "mahadeo": "məhɑːdˈeːoː", "havaji": "həʋˈɑːdʒiː", "bachche": "bˈəttʃeː",
+ "lakh": "lˈɑːkʰ", "rohini": "ɾˈoːhɪɳiː",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

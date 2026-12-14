@@ -10,8 +10,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Bhaskara II and the Lilavati
 - Buttons: Mohenjo-daro ornamental shell button (as ornament)
 - Cotton: Indus valley first to spin cotton
-- Diamonds: India the world's only known source until the 18th century (Golconda)
-- Sugar crystallisation: khanda, origin of the word "candy"
 - Ruler: Lothal ivory scale with fine divisions
 - Cataract surgery (couching) in Sushruta
 
@@ -19,7 +17,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Chandragupta Maurya and Chanakya's Arthashastra
 - Gupta golden age
 - Raja Raja Chola and the Brihadeeswara temple shadow myth (debunk gently)
-- Marathas and Shivaji's sea forts
 - Rani Lakshmibai and 1857
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
@@ -27,7 +24,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Indian Navy's 1971 Operation Trident (Karachi)
 
 ## Freedom struggle & modern politics
-- Bhagat Singh
 - Subhas Chandra Bose and the INA
 - B. R. Ambedkar and the Constitution
 - Green Revolution
@@ -42,17 +38,14 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - India's pharma: "pharmacy of the world", vaccines
 - Digital public infrastructure: ONDC, DigiLocker
 - India the most populous country (2023)
-- Mumbai's dabbawalas
 
 ## Space & science
 - Homi Bhabha (Vikram Sarabhai/Thumba done in b05_thumba)
 - Gaganyaan (check current status)
-- A. P. J. Abdul Kalam
 
 ## Culture
 - Diwali, Holi explained (light, respectful)
 - Sanskrit and the Indo-European language family
-- Kumbh Mela: largest gathering on Earth, visible from space
 - Taj Mahal
 - Bharatanatyam / classical dance
 - Indian classical music: ragas
@@ -72,3 +65,9 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Done (10 Dec 2026 run)
 - Madhava (b05_madhava), Quit India (b05_quitindia), Thumba first rocket (b05_thumba), Konark Sun Temple (b05_konark), Aadhaar (b05_aadhaar), Ajanta Caves (b05_ajanta), J. C. Bose (b05_jcbose)
+
+## Done (14 Dec 2026 run)
+- Sindhudurg/Shivaji sea fort (b06_sindhudurg), SLV-3/Kalam (b06_slv3), sugar & candy words (b06_candy), Kumbh Mela (b06_kumbh), Bhagat Singh (b06_bhagat), Golconda diamonds (b06_diamonds), dabbawalas (b06_dabbawala)
+
+## New ideas
+- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba)

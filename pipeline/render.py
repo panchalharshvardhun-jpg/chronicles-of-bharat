@@ -691,6 +691,63 @@ def ic_plant(cr, t):
     for k in range(3):
         r = 40 + k*30 + (t*60 % 30)
         cr.arc(150, -60, r, -0.6, 0.6); cr.set_line_width(4); setc(cr, ACC, 0.6); cr.stroke()
+def ic_diamond(cr, t):
+    s = 1 + 0.03*math.sin(t*2)
+    cr.save(); cr.scale(s, s)
+    top, gird, tip = -110, -40, 170
+    cr.move_to(-90, top); cr.line_to(90, top); cr.line_to(170, gird); cr.line_to(0, tip); cr.line_to(-170, gird); cr.close_path()
+    stroke_fill(cr, hx('dfe9ee'), 8)
+    cr.move_to(-170, gird); cr.line_to(170, gird)
+    for x in (-90, 90): cr.move_to(x, top); cr.line_to(x*0.45, gird); cr.line_to(0, tip)
+    cr.move_to(-45, gird); cr.line_to(0, top); cr.line_to(45, gird); cr.line_to(0, tip); cr.move_to(-45, gird); cr.line_to(0, tip)
+    cr.set_line_width(4); setc(cr, INK, 0.7); cr.stroke()
+    cr.move_to(-90, top); cr.line_to(-45, gird); cr.line_to(-170, gird); cr.close_path(); setc(cr, hx('9fc3d4'), 0.6); cr.fill()
+    cr.restore()
+    for k in range(4):
+        a = (t*0.9 + k*0.25) % 1; x, y = [(-120, -150), (140, -120), (150, 60), (-140, 80)][k]
+        r = 22*math.sin(a*math.pi)
+        cr.move_to(x-r, y); cr.line_to(x+r, y); cr.move_to(x, y-r); cr.line_to(x, y+r); cr.set_line_width(5); setc(cr, ACC, 0.9); cr.stroke()
+def ic_fort(cr, t):
+    for k in range(3):
+        y = 120 + k*22; ph = t*2 + k
+        cr.move_to(-200, y)
+        for i in range(9): cr.curve_to(-200 + i*50 + 12, y - 10*math.sin(ph), -200 + i*50 + 38, y + 10*math.sin(ph), -200 + (i+1)*50, y)
+        cr.set_line_width(6); setc(cr, TEAL, 0.8 - k*0.2); cr.stroke()
+    cr.move_to(-180, 110); cr.line_to(-180, -30)
+    for i in range(9):
+        x = -180 + i*40; cr.line_to(x, -60); cr.line_to(x+20, -60); cr.line_to(x+20, -30); cr.line_to(x+40, -30)
+    cr.line_to(180, 110); cr.close_path(); stroke_fill(cr, hx('b8875a'))
+    for bx in (-120, 120):
+        cr.move_to(bx-45, 110); cr.line_to(bx-45, -80); cr.line_to(bx+45, -80); cr.line_to(bx+45, 110); cr.close_path(); stroke_fill(cr, hx('a5754a'))
+    cr.move_to(-30, 110); cr.line_to(-30, 30); cr.curve_to(-30, -10, 30, -10, 30, 30); cr.line_to(30, 110); cr.close_path(); stroke_fill(cr, hx('3a2a1e'), 6)
+    cr.move_to(0, -30); cr.line_to(0, -170); cr.set_line_width(6); setc(cr, INK); cr.stroke()
+    w = 8*math.sin(t*4)
+    cr.move_to(0, -170); cr.curve_to(40, -170 + w, 60, -150 - w, 95, -150); cr.line_to(0, -125); cr.close_path(); stroke_fill(cr, SAF, 4)
+def ic_tiffin(cr, t):
+    b = 6*math.sin(t*3)
+    cr.move_to(-40, -150 + b); cr.curve_to(-40, -220 + b, 40, -220 + b, 40, -150 + b); cr.set_line_width(12); setc(cr, INK); cr.stroke()
+    cols = [ACC, hx('c9d3d8'), hx('c9d3d8'), hx('c9d3d8')]
+    for k in range(4):
+        y = -150 + k*75 + b
+        rrect(cr, -110, y, 220, 70, 16); stroke_fill(cr, cols[k], 7)
+        cr.move_to(-110, y + 35); cr.line_to(110, y + 35); cr.set_line_width(3); setc(cr, INK, 0.35); cr.stroke()
+    cr.move_to(-125, -150 + b); cr.line_to(-125, 150 + b); cr.move_to(125, -150 + b); cr.line_to(125, 150 + b); cr.set_line_width(9); setc(cr, INK); cr.stroke()
+    for i, (c, s) in enumerate([(SAF, 'B'), (TEAL, '9'), (IND_, 'E3')]):
+        text_c(cr, s, -60 + i*60, -100 + b, "Montserrat", 34, c, True)
+def ic_cane(cr, t):
+    g = ease(t*0.7)
+    for k, x in enumerate((-90, 0, 90)):
+        h = (260 + k*20)*g
+        cr.move_to(x, 170); cr.line_to(x, 170 - h); cr.set_line_width(22); setc(cr, hx('7da34f')); cr.stroke()
+        for j in range(1, 6):
+            y = 170 - j*55
+            if 170 - y < h: cr.move_to(x-13, y); cr.line_to(x+13, y); cr.set_line_width(5); setc(cr, INK, 0.6); cr.stroke()
+        if h > 200:
+            cr.move_to(x, 170 - h); cr.curve_to(x+40, 140 - h, x+80, 150 - h, x+100, 175 - h); cr.set_line_width(8); setc(cr, hx('5fae6e')); cr.stroke()
+    a = ease(t*0.6 - 0.6)
+    for i in range(5):
+        x, y = 130 + (i % 2)*35, 60 + i*24
+        cr.save(); cr.translate(x, y); cr.rotate(0.6); cr.rectangle(-12*a, -12*a, 24*a, 24*a); cr.restore(); stroke_fill(cr, hx('f3e6c8'), 3)
 ICONS = {k[3:]: v for k, v in globals().items() if k.startswith('ic_')}
 
 class IconScene:

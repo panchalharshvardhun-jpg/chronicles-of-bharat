@@ -322,6 +322,55 @@
    "batch": "batch05",
    "status": "queued",
    "how": "auto"
+  },
+  {
+   "id": "b06_sindhudurg",
+   "topic": "Sindhudurg sea fort / Shivaji 1664",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_slv3",
+   "topic": "SLV-3 / Rohini 1980 / Kalam project director",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_candy",
+   "topic": "Sugar and candy: Sanskrit sharkara/khanda",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_kumbh",
+   "topic": "Kumbh Mela / UNESCO 2017 / Maha Kumbh 2025",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_bhagat",
+   "topic": "Bhagat Singh / Assembly bombs 1929 / 23 March 1931",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_diamonds",
+   "topic": "India's diamonds / Golconda / Kollur",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b06_dabbawala",
+   "topic": "Mumbai dabbawalas since 1890",
+   "batch": "batch06",
+   "status": "queued",
+   "how": "auto"
   }
  ],
  "ready_unposted": [],
@@ -330,7 +379,8 @@
   "(resolved 3 Dec run) Fri 4 Dec 16:30 IG slot given to 09_economy_history; since then IG runs one slot ahead of YouTube/TikTok.",
   "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
   "3 Dec 2026 (Harsh's rule): no more scheduling days ahead in Buffer. Reel runs only add reels to state/queue.json; the publisher task creates each post ~40 min before its 12:30/16:30 slot. Posts already in Buffer up to 7 Dec stay as they are. TikTok never got 04_indus or 13_chandrayaan (media no longer on the media branch); skip unless re-rendered.",
-  "6 Dec 2026 (Harsh's rule): when the queue runs low, start a reel run right away instead of only warning him. The publisher fires the reel-run task when any channel has fewer than 6 reels waiting."
+  "6 Dec 2026 (Harsh's rule): when the queue runs low, start a reel run right away instead of only warning him. The publisher fires the reel-run task when any channel has fewer than 6 reels waiting.",
+  "14 Dec 2026 run: batch06 (7 reels) queued. New icons in render.py: diamond, fort, tiffin, cane. Avoided contested claims: dabbawala six-sigma/error rate, SLV-3 'sixth nation' ordinal, Bhagat Singh exact birth day (27 vs 28 Sep), Brazil diamond year (1726 vs 1730 -> 'early 1700s')."
  ],
  "tiktok_posted": [
   "01_zero",
