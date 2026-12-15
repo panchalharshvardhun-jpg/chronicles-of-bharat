@@ -92,7 +92,8 @@
       "b04_1991",
       "b04_panchatantra",
       "b04_ramanujan",
-      "b05_madhava"
+      "b05_madhava",
+      "b05_quitindia"
     ],
     "tiktok": [
       "05_nalanda",
@@ -118,7 +119,8 @@
       "b04_hampi",
       "b04_1991",
       "b04_panchatantra",
-      "b04_ramanujan"
+      "b04_ramanujan",
+      "b05_madhava"
     ]
   },
   "history": [
@@ -511,6 +513,18 @@
       "id": "b04_ramanujan",
       "buffer_post_id": "6b200298ff735548e9bc820b",
       "slot": "2026-12-14 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b05_quitindia",
+      "buffer_post_id": "6b213e076c0e11a1a2bc1e4a",
+      "slot": "2026-12-15 12:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b05_madhava",
+      "buffer_post_id": "6b213e116a77e6ef65439d5d",
+      "slot": "2026-12-15 12:30"
     }
   ]
 }
