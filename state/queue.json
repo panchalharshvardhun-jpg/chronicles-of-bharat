@@ -106,7 +106,8 @@
       "b05_thumba",
       "b05_konark",
       "b05_aadhaar",
-      "b05_ajanta"
+      "b05_ajanta",
+      "b05_jcbose"
     ],
     "tiktok": [
       "05_nalanda",
@@ -137,7 +138,8 @@
       "b05_quitindia",
       "b05_thumba",
       "b05_konark",
-      "b05_aadhaar"
+      "b05_aadhaar",
+      "b05_ajanta"
     ]
   },
   "history": [
@@ -602,6 +604,18 @@
       "id": "b05_aadhaar",
       "buffer_post_id": "6b23bedcc4a09de3c85aff7a",
       "slot": "2026-12-17 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b05_jcbose",
+      "buffer_post_id": "6b23f71f73c6a9a126893d45",
+      "slot": "2026-12-17 16:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b05_ajanta",
+      "buffer_post_id": "6b23f72070b907478f260f6e",
+      "slot": "2026-12-17 16:30"
     }
   ]
 }
