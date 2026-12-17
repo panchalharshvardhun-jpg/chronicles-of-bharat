@@ -4,7 +4,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Ancient science & maths
 - Baudhayana Sulba Sutra: the "Pythagorean" relation centuries before Pythagoras (careful wording)
-- Pingala: binary-like patterns in Sanskrit prosody
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
 - Bhaskara II and the Lilavati
@@ -16,16 +15,13 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Empires & history
 - Chandragupta Maurya and Chanakya's Arthashastra
 - Gupta golden age
-- Raja Raja Chola and the Brihadeeswara temple shadow myth (debunk gently)
 - Rani Lakshmibai and 1857
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
 - Indian soldiers in WWI and WWII (2.5 million volunteers in WWII)
-- Indian Navy's 1971 Operation Trident (Karachi)
 
 ## Freedom struggle & modern politics
 - Subhas Chandra Bose and the INA
-- B. R. Ambedkar and the Constitution
 - Green Revolution
 - Pokhran 1998 (neutral, factual)
 - Kargil 1999 (Vijay Diwas, 26 July)
@@ -34,18 +30,15 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Economy & tech
 - India's IT industry (Infosys, TCS) and Bengaluru
 - Tata: from steel to Jaguar Land Rover
-- Indian Railways: one of the world's largest employers
 - India's pharma: "pharmacy of the world", vaccines
 - Digital public infrastructure: ONDC, DigiLocker
 - India the most populous country (2023)
 
 ## Space & science
-- Homi Bhabha (Vikram Sarabhai/Thumba done in b05_thumba)
 - Gaganyaan (check current status)
 
 ## Culture
 - Diwali, Holi explained (light, respectful)
-- Sanskrit and the Indo-European language family
 - Taj Mahal
 - Bharatanatyam / classical dance
 - Indian classical music: ragas
@@ -68,6 +61,9 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Done (14 Dec 2026 run)
 - Sindhudurg/Shivaji sea fort (b06_sindhudurg), SLV-3/Kalam (b06_slv3), sugar & candy words (b06_candy), Kumbh Mela (b06_kumbh), Bhagat Singh (b06_bhagat), Golconda diamonds (b06_diamonds), dabbawalas (b06_dabbawala)
+
+## Done (17 Dec 2026 run)
+- Handwritten Constitution/Ambedkar (b07_constitution), Pingala/Hemachandra (b07_pingala), Operation Trident (b07_trident), first train 1853 (b07_railways), Brihadeeswara temple (b07_bigtemple), Homi Bhabha (b07_bhabha), Sanskrit/Indo-European (b07_sanskrit)
 
 ## New ideas
 - Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba)

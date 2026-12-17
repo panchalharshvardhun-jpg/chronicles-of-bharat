@@ -748,6 +748,71 @@ def ic_cane(cr, t):
     for i in range(5):
         x, y = 130 + (i % 2)*35, 60 + i*24
         cr.save(); cr.translate(x, y); cr.rotate(0.6); cr.rectangle(-12*a, -12*a, 24*a, 24*a); cr.restore(); stroke_fill(cr, hx('f3e6c8'), 3)
+def ic_train(cr, t):
+    for k in range(3):
+        a = (t*0.5 + k/3) % 1
+        cr.arc(105 - 150*a, -165 - 75*a, 16 + 30*a, 0, 2*math.pi); setc(cr, INK, 0.28*(1-a)); cr.fill()
+    cr.move_to(-215, 152); cr.line_to(215, 152); cr.set_line_width(10); setc(cr, INK, 0.8); cr.stroke()
+    off = (t*60) % 43
+    for i in range(10):
+        x = -205 + i*43 - off + 21
+        if -212 < x < 205: cr.move_to(x, 158); cr.line_to(x, 174); cr.set_line_width(9); setc(cr, INK, 0.5); cr.stroke()
+    b = 2.5*math.sin(t*9)
+    cr.move_to(85, -65+b); cr.line_to(92, -135+b); cr.line_to(76, -152+b); cr.line_to(134, -152+b); cr.line_to(118, -135+b); cr.line_to(125, -65+b); cr.close_path(); stroke_fill(cr, hx('4a3a30'))
+    cr.move_to(0, -65+b); cr.curve_to(0, -110+b, 50, -110+b, 50, -65+b); cr.close_path(); stroke_fill(cr, SAF)
+    rrect(cr, -60, -68+b, 240, 125, 26); stroke_fill(cr, ACC)
+    for x in (10, 70, 130): cr.move_to(x, -66+b); cr.line_to(x, 55+b); cr.set_line_width(5); setc(cr, INK, 0.5); cr.stroke()
+    cr.rectangle(-185, -120+b, 130, 178); stroke_fill(cr, ACC_D)
+    rrect(cr, -160, -92+b, 78, 62, 8); stroke_fill(cr, PAPER_L, 6)
+    cr.rectangle(-205, -146+b, 170, 26); stroke_fill(cr, hx('4a3a30'))
+    cr.rectangle(-190, 56+b, 375, 26); stroke_fill(cr, hx('4a3a30'))
+    cr.move_to(185, 70+b); cr.line_to(222, 142); cr.line_to(165, 142); cr.close_path(); stroke_fill(cr, SAF, 6)
+    def wheel(x, y, r):
+        cr.new_sub_path(); cr.arc(x, y, r, 0, 2*math.pi); stroke_fill(cr, PAPER_L)
+        for i in range(6):
+            a = t*3 + i*math.pi/3; cr.move_to(x, y); cr.line_to(x + r*math.cos(a), y + r*math.sin(a))
+        cr.set_line_width(4); setc(cr, INK, 0.7); cr.stroke()
+    wheel(-125, 94, 52); wheel(-5, 94, 52); wheel(88, 112, 34)
+def ic_pen(cr, t):
+    rrect(cr, -170, -190, 290, 370, 12); stroke_fill(cr, PAPER_L)
+    rrect(cr, -152, -172, 254, 334, 8); cr.set_line_width(5); setc(cr, ACC, 0.85); cr.stroke()
+    n = 6; prog = (t*0.45) % 1.25*n; tx, ty = -120, -120
+    for i in range(n):
+        f = min(max(prog - i, 0), 1)
+        if f <= 0: break
+        y = -120 + i*46; L = 190 if i != n-1 else 120
+        cr.move_to(-120, y)
+        for k in range(1, int(L*f/6)+1): cr.line_to(-120 + k*6, y + 6*math.sin(k*1.5))
+        cr.set_line_width(5); setc(cr, INK, 0.75); cr.stroke(); tx, ty = -120 + L*f, y
+    cr.save(); cr.translate(tx, ty); cr.rotate(0.62)
+    cr.move_to(0, 0); cr.line_to(-18, -52); cr.line_to(-12, -78); cr.line_to(12, -78); cr.line_to(18, -52); cr.close_path(); stroke_fill(cr, hx('e0b34a'), 5)
+    cr.move_to(0, -4); cr.line_to(0, -46); cr.set_line_width(3); setc(cr, INK, 0.8); cr.stroke()
+    rrect(cr, -15, -238, 30, 162, 12); stroke_fill(cr, ACC_D, 6)
+    cr.restore()
+def ic_warship(cr, t):
+    cr.save(); cr.rotate(0.02*math.sin(t*1.6)); cr.translate(0, 4*math.sin(t*1.6))
+    cr.move_to(20, -60); cr.line_to(20, -175); cr.move_to(-8, -135); cr.line_to(48, -135); cr.move_to(2, -158); cr.line_to(38, -158); cr.set_line_width(8); setc(cr, INK); cr.stroke()
+    a = t*1.8; cr.move_to(20 - 34*math.cos(a), -178); cr.line_to(20 + 34*math.cos(a), -178); cr.set_line_width(11); setc(cr, ACC_D); cr.stroke()
+    cr.move_to(-30, 30); cr.line_to(-30, -20); cr.line_to(0, -20); cr.line_to(0, -62); cr.line_to(62, -62); cr.line_to(76, -20); cr.line_to(104, 30); cr.close_path(); stroke_fill(cr, hx('c9d3d8'))
+    for x in (12, 36): cr.rectangle(x, -50, 16, 18); stroke_fill(cr, hx('9fc3d4'), 4)
+    for x in (-165, -100):
+        cr.save(); cr.translate(x, 22); cr.rotate(-0.3); rrect(cr, -8, -42, 92, 34, 10); stroke_fill(cr, ACC, 6); cr.restore()
+    cr.move_to(-205, 28); cr.line_to(225, 18); cr.line_to(165, 105); cr.line_to(-185, 105); cr.close_path(); stroke_fill(cr, hx('7f8f99'))
+    cr.move_to(-196, 68); cr.line_to(190, 68); cr.set_line_width(4); setc(cr, INK, 0.4); cr.stroke()
+    cr.restore()
+    for k in range(3):
+        y = 112 + k*22; ph = t*2 + k
+        cr.move_to(-220, y)
+        for i in range(9): cr.curve_to(-220 + i*49 + 12, y - 10*math.sin(ph), -220 + i*49 + 37, y + 10*math.sin(ph), -220 + (i+1)*49, y)
+        cr.set_line_width(6); setc(cr, TEAL, 0.8 - k*0.2); cr.stroke()
+def ic_nucleus(cr, t):
+    for k in range(3):
+        cr.save(); cr.rotate(k*math.pi/3 + t*0.15); cr.save(); cr.scale(1, 0.36); cr.new_sub_path(); cr.arc(0, 0, 185, 0, 2*math.pi); cr.restore()
+        cr.set_line_width(6); setc(cr, IND_, 0.85); cr.stroke()
+        a = t*2 + k*2.1; cr.new_sub_path(); cr.arc(185*math.cos(a), 185*0.36*math.sin(a), 15, 0, 2*math.pi); stroke_fill(cr, ACC, 5); cr.restore()
+    for i in range(7):
+        a = i*math.pi/3; r = 0 if i == 6 else 30
+        cr.new_sub_path(); cr.arc(r*math.cos(a), r*math.sin(a), 22, 0, 2*math.pi); stroke_fill(cr, SAF if i % 2 else PAPER_L, 5)
 ICONS = {k[3:]: v for k, v in globals().items() if k.startswith('ic_')}
 
 class IconScene:
@@ -800,7 +865,7 @@ class BarsScene:
             rrect(cr, 60, y, w-260, bh-30, 14); setc(cr, INK, 0.08); cr.fill()
             if bw > 2:
                 rrect(cr, 60, y, max(bw, 30), bh-30, 14); setc(cr, ACC if i == 0 else IND_, 0.92); cr.fill_preserve(); cr.set_line_width(4); setc(cr, INK, 0.8); cr.stroke()
-            unit = self.sc.get('unit', '%'); dec = self.sc.get('dec', 0); lbl = f"{v*p:,.{dec}f}{unit}"
+            unit = self.sc.get('unit', '%'); dec = self.sc.get('dec', 0) if v != int(v) or self.sc.get('dec', 0) > 1 else 0; lbl = f"{v*p:,.{dec}f}{unit}"
             fs = 70 if len(lbl) <= 4 else 56
             text_c(cr, lbl, min(60+max(bw, 30)+90, w-150), y+(bh-30)/2, "Anton", fs, INK, alpha=min(1, p*3), stroke=PAPER_L, sw=5)
         src = self.sc.get('source', 'Angus Maddison')

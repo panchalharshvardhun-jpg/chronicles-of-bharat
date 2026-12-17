@@ -51,6 +51,13 @@ LEX = {
  "yamuna": "jˈəmʊnɑː", "saraswati": "səɾˈəsʋətiː", "shipra": "ʃˈɪpɾɑː", "godavari": "ɡoːdˈɑːʋəɾiː",
  "dabbawala": "dˈəbbɑːʋɑːlɑː", "dabbawalas": "dˈəbbɑːʋɑːlɑːz", "mahadeo": "məhɑːdˈeːoː", "havaji": "həʋˈɑːdʒiː", "bachche": "bˈəttʃeː",
  "lakh": "lˈɑːkʰ", "rohini": "ɾˈoːhɪɳiː",
+ "pingala": "pˈɪŋɡələ", "virahanka": "ʋɪɾəhˈɑːŋkə", "hemachandra": "heːmətʃˈəndɾə", "laghu": "lˈəɡʰʊ", "guru": "ɡˈʊɾuː",
+ "nipat": "nɪpˈɑːt", "nirghat": "nɪɾɡʰˈɑːt", "veer": "ʋˈiːɾ", "babru": "bˈəbɾuː", "bhan": "bʰˈɑːn", "yadav": "jˈɑːdəʋ", "khaibar": "kʰˈɛːbəɾ",
+ "muhafiz": "mʊhˈɑːfɪz", "karachi": "kəɾˈɑːtʃiː", "ambedkar": "əmbˈeːɖkəɾ", "prem": "pɾˈeːm", "behari": "bɪhˈɑːɾiː", "narain": "nɑːɾˈɑːjəɳ",
+ "raizada": "ɾɑːjzˈɑːdɑː", "shantiniketan": "ʃɑːntɪnɪkˈeːtən", "nandalal": "nəndəlˈɑːl", "delhi": "dˈɪlliː",
+ "rajaraja": "ɾɑːdʒəɾˈɑːdʒə", "bharatanatyam": "bʰəɾətənˈɑːʈjəm", "tamil": "tˈəmɪɭ", "nadu": "nˈɑːɖuː",
+ "bori": "bˈoːɾiː", "thane": "ʈʰˈɑːɳeː", "sahib": "sˈɑːhɪb", "sindh": "sˈɪndʰ", "sultan": "sʊltˈɑːn",
+ "matar": "mˈɑːtəɾ", "bhratar": "bʰɾˈɑːtəɾ", "homi": "hˈoːmiː", "bhabha": "bʰˈɑːbʰɑː", "apsara": "ˈəpsəɾɑː", "trombay": "ʈɾˈɔmbeː", "tata": "ʈˈɑːʈɑː",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

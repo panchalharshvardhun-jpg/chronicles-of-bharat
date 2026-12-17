@@ -371,6 +371,55 @@
    "batch": "batch06",
    "status": "queued",
    "how": "auto"
+  },
+  {
+   "id": "b07_constitution",
+   "topic": "Handwritten Constitution / Ambedkar / Raizada / Nandalal Bose",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_pingala",
+   "topic": "Pingala, Virahanka, Hemachandra / Fibonacci numbers in Sanskrit prosody",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_trident",
+   "topic": "Operation Trident 1971 / Navy Day",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_railways",
+   "topic": "First passenger train 1853 / Indian Railways electrification",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_bigtemple",
+   "topic": "Brihadeeswara temple Thanjavur / Rajaraja Chola",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_bhabha",
+   "topic": "Homi Bhabha / TIFR / Apsara",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b07_sanskrit",
+   "topic": "Sanskrit and the Indo-European family / William Jones 1786",
+   "batch": "batch07",
+   "status": "queued",
+   "how": "auto"
   }
  ],
  "ready_unposted": [],
@@ -380,7 +429,9 @@
   "Never upload to YouTube outside Buffer: manual uploads count toward YouTube's daily upload limit.",
   "3 Dec 2026 (Harsh's rule): no more scheduling days ahead in Buffer. Reel runs only add reels to state/queue.json; the publisher task creates each post ~40 min before its 12:30/16:30 slot. Posts already in Buffer up to 7 Dec stay as they are. TikTok never got 04_indus or 13_chandrayaan (media no longer on the media branch); skip unless re-rendered.",
   "6 Dec 2026 (Harsh's rule): when the queue runs low, start a reel run right away instead of only warning him. The publisher fires the reel-run task when any channel has fewer than 6 reels waiting.",
-  "14 Dec 2026 run: batch06 (7 reels) queued. New icons in render.py: diamond, fort, tiffin, cane. Avoided contested claims: dabbawala six-sigma/error rate, SLV-3 'sixth nation' ordinal, Bhagat Singh exact birth day (27 vs 28 Sep), Brazil diamond year (1726 vs 1730 -> 'early 1700s')."
+  "14 Dec 2026 run: batch06 (7 reels) queued. New icons in render.py: diamond, fort, tiffin, cane. Avoided contested claims: dabbawala six-sigma/error rate, SLV-3 'sixth nation' ordinal, Bhagat Singh exact birth day (27 vs 28 Sep), Brazil diamond year (1726 vs 1730 -> 'early 1700s').",
+  "17 Dec 2026 run: batch07 (7 reels) queued. New icons: train, pen, warship, nucleus. Bars with whole-number values now show no decimals next to decimal ones. Avoided: Big Temple shadow story (no reliable source either way), Apsara 'first in Asia', railway 'fourth-largest' rank, Trident casualty counts.",
+  "17 Dec 2026: YouTube posts of b03_patel (11 Dec), b04_panchatantra (14 Dec) and b05_madhava (15 Dec, twice) are in status error in Buffer (YouTube daily posting limit) but marked as posted in queue.json, so they never reached YouTube. b04_panchatantra and b05_madhava videos were kept on the media branch for a possible repost (postq.py unmark youtube <id>); b03_patel would need a re-render. Harsh to decide."
  ],
  "tiktok_posted": [
   "01_zero",
