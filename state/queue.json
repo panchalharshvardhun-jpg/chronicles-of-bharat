@@ -108,7 +108,8 @@
       "b05_aadhaar",
       "b05_ajanta",
       "b05_jcbose",
-      "b06_sindhudurg"
+      "b06_sindhudurg",
+      "b06_slv3"
     ],
     "tiktok": [
       "05_nalanda",
@@ -141,7 +142,8 @@
       "b05_konark",
       "b05_aadhaar",
       "b05_ajanta",
-      "b05_jcbose"
+      "b05_jcbose",
+      "b06_sindhudurg"
     ]
   },
   "history": [
@@ -630,6 +632,18 @@
       "id": "b05_jcbose",
       "buffer_post_id": "6b25105f528dc8e76848313e",
       "slot": "2026-12-18 12:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b06_slv3",
+      "buffer_post_id": "6b25489f2967ee21eeef3555",
+      "slot": "2026-12-18 16:30"
+    },
+    {
+      "channel": "tiktok",
+      "id": "b06_sindhudurg",
+      "buffer_post_id": "6b2548a0a69625304c2fea1c",
+      "slot": "2026-12-18 16:30"
     }
   ]
 }
