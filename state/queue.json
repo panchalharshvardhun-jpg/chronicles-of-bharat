@@ -110,7 +110,8 @@
       "b05_ajanta",
       "b05_jcbose",
       "b06_sindhudurg",
-      "b06_slv3"
+      "b06_slv3",
+      "b08_pepper"
     ],
     "tiktok": [
       "05_nalanda",
@@ -645,6 +646,12 @@
       "id": "b06_sindhudurg",
       "buffer_post_id": "6b2548a0a69625304c2fea1c",
       "slot": "2026-12-18 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b08_pepper",
+      "buffer_post_id": "6b2661ca4d1fecd24aa4345c",
+      "slot": "2026-12-19 12:30"
     }
   ]
 }
