@@ -1,5 +1,5 @@
 {
-  "note": "Just-in-time posting (since 3 Dec 2026). Reel runs append finished reels to 'queue'; the publisher task posts the next unposted reel per channel ~40 min before each slot. 'posted' = already published or created in Buffer on that channel. On 3 Dec the old pre-scheduled Buffer posts (4-7 Dec) were deleted and their reels put back here, except TikTok 06_wootz (still in Buffer for 4 Dec 12:30).",
+  "note": "Since 20 Dec 2026: one reel a day, the same one on Instagram and YouTube at 14:30, posted only after Harsh approves it in the 9:00 review task. 'posted' = created in Buffer on that channel. 'held' = rejected or being fixed. TikTok is cancelled. Reels posted on Instagram but not YouTube before 20 Dec are old backlog; do not post them automatically.",
   "queue": [
     "05_nalanda",
     "12_1971",

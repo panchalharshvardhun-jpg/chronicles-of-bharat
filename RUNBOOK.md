@@ -114,12 +114,12 @@ This rebuilds the public `media` branch and prints `https://raw.githubuserconten
 
 ## 6. Add the reels to the posting queue (do NOT schedule them in Buffer)
 Harsh's rule (3 Dec 2026): never fill Buffer days in advance. Reels wait in `state/queue.json`; the separate
-"Chronicles of Bharat – publisher" task creates each Buffer post about 40 minutes before its slot.
+"Chronicles of Bharat – daily review" task sends Harsh one reel at 9:00 and creates the Buffer posts for 14:30 after he approves.
 ```
 python3 pipeline/postq.py add id1,id2,...     # in the order they should go out
 python3 pipeline/postq.py status
 ```
-Every new reel needs a POSTS entry with yt_title, yt_desc, ig and tt_title (TikTok title, <= 90 chars, no hashtags).
+Every new reel needs a POSTS entry with yt_title, yt_desc and ig (TikTok is cancelled, no tt_title needed).
 
 ## 7. Save state
 Update state/log.json: add each new reel to `posted` with {id, topic, batch, status:"queued", how:"auto"}.
@@ -130,20 +130,15 @@ Add new topics used; strike them from topics.md (or add new ideas). Commit and p
 Final message (and SendUserMessage if available): table of reels queued (title, topic), queue length per channel, anything skipped and why.
 Keep it short.
 
-## Publisher (separate task, before every slot: 11:47 and 15:47 Europe/Zurich)
-1. `git pull`, then `python3 pipeline/postq.py next` -> next reel per channel (or null).
-2. Buffer get_account -> currentTime; target slot = the next 12:30 or 16:30 today.
-   list_posts (scheduled, sending, sent) with dueAt on that day for each channel.
-3. Per channel: skip if that channel already has a post at the target slot or already 2 posts that day.
-   Otherwise `curl -sI video_url` must be 200, then create_post (mode customScheduled, dueAt = slot with offset; use
-   shareNow if the slot is less than 5 minutes away) with this metadata:
-   YouTube {type:"short", title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true},
-   Instagram {type:"reel", shouldShareToFeed:true, isAiGenerated:true}, TikTok {title, isAiGenerated:true};
-   assets=[{video:{url, metadata:{thumbnailOffset:0}}}].
-   On success: `python3 pipeline/postq.py mark <channel> <id> <post_id> "<YYYY-MM-DD HH:MM>"`.
-4. Commit state/queue.json and push.
-5. Low queue = make more reels, don't just warn (Harsh's rule, 6 Dec 2026). If `postq.py status` shows fewer than 6 reels
-   waiting on any channel, start the "Chronicles of Bharat – reel run" scheduled task right away (fire_trigger
-   trig_014Zo2wBde85srGLA61EGgYH), unless list_triggers shows it already fired in the last 6 hours (a run is then in progress).
-   Notify Harsh only if a post could not be created, if starting the reel run failed, or if a channel has 2 or fewer reels
-   left even though a reel run has already started.
+## Daily review + publish (separate task, 9:00 Europe/Zurich)
+Harsh's plan (19 Dec 2026): ONE reel a day, the same reel on Instagram and YouTube at 14:30. Harsh reviews the video first.
+Never post a reel Harsh has not approved that day in his own reply. No reply = no post; the same reel is sent again next morning.
+TikTok is cancelled.
+1. `python3 pipeline/postq.py review` -> today's reel. Send Harsh the video file, the title and both captions, and notify him.
+2. Approved -> upload the video with Buffer upload_asset (url = video_url), wait until it is ready, then create_post on both channels with
+   assets=[{video:{id, metadata:{thumbnailOffset:0}}}], mode customScheduled, dueAt 14:30 that day (shareNow if 14:30 is past):
+   Instagram {type:"reel", shouldShareToFeed:true, isAiGenerated:true},
+   YouTube {type:"short", title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true}.
+   Then `postq.py mark <channel> <id> <post_id> "<YYYY-MM-DD 14:30>"` for each, commit and push.
+3. Changes wanted -> fix the batch file, re-render, push media, send the new version, ask again. Rejected -> `postq.py hold <id>`, send the next reel.
+The "upload check" task looks at both channels at 14:53.

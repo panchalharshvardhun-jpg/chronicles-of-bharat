@@ -7,7 +7,10 @@ script what to post on each channel and creates only those posts in Buffer.
 
 Usage (repo root):
   python3 pipeline/postq.py add id1,id2,...          # reel run: append finished reels (in posting order)
-  python3 pipeline/postq.py next                     # publisher: JSON with the next reel per channel
+  python3 pipeline/postq.py review                   # daily task: JSON with today's reel (same reel for Instagram + YouTube)
+  python3 pipeline/postq.py hold <id>                # Harsh rejected it / wants changes: skip it until unhold
+  python3 pipeline/postq.py unhold <id>              # fixed and ready for review again
+  python3 pipeline/postq.py next                     # JSON with the next reel per channel (YouTube also has older backlog)
   python3 pipeline/postq.py mark <channel> <id> <buffer_post_id> <slot>   # publisher: record a created post
   python3 pipeline/postq.py unmark <channel> <id>    # put a reel back (e.g. Buffer post failed and was deleted)
   python3 pipeline/postq.py status                   # how many reels are waiting per channel
@@ -18,7 +21,7 @@ import json, os, re, sys, glob, importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QF = os.path.join(ROOT, "state", "queue.json")
 CFG = json.load(open(os.path.join(ROOT, "state", "config.json")))
-CHANNELS = ["youtube", "instagram", "tiktok"]
+CHANNELS = ["youtube", "instagram"]   # TikTok cancelled by Harsh on 19 Dec 2026
 
 
 def load():
@@ -59,7 +62,7 @@ def cmd_next(q):
     posts = posts_by_id()
     res = {}
     for ch in CHANNELS:
-        done = set(q["posted"][ch])
+        done = set(q["posted"][ch]) | set(q.get("held", []))
         nxt = next((r for r in q["queue"] if r not in done), None)
         if nxt is None:
             res[ch] = None
@@ -78,7 +81,26 @@ def cmd_next(q):
 
 
 def waiting(q):
-    return {ch: [r for r in q["queue"] if r not in set(q["posted"][ch])] for ch in CHANNELS}
+    held = set(q.get("held", []))
+    return {ch: [r for r in q["queue"] if r not in set(q["posted"][ch]) and r not in held] for ch in CHANNELS}
+
+
+def ready(q):
+    """Reels not yet posted on ANY channel and not held: the candidates for the daily review."""
+    w = waiting(q)
+    return [r for r in w["instagram"] if r in w["youtube"]]
+
+
+def cmd_review(q):
+    ids = ready(q)
+    if not ids:
+        print("null")
+        return
+    p = posts_by_id()[ids[0]]
+    print(json.dumps({"id": ids[0], "video_url": media_url(ids[0]), "ready_count": len(ids),
+                      "instagram": {"channel_id": CFG["buffer_instagram_channel_id"], "text": p["ig"]},
+                      "youtube": {"channel_id": CFG["buffer_youtube_channel_id"], "title": p["yt_title"], "text": p["yt_desc"]}},
+                     indent=2, ensure_ascii=False))
 
 
 def main():
@@ -95,6 +117,15 @@ def main():
         print("queued:", waiting(q))
     elif a[0] == "next":
         cmd_next(q)
+    elif a[0] == "review":
+        cmd_review(q)
+    elif a[0] in ("hold", "unhold"):
+        if a[1] not in q["queue"]:
+            sys.exit(f"ERROR: {a[1]} is not in the queue")
+        held = [r for r in q.get("held", []) if r != a[1]]
+        q["held"] = held + ([a[1]] if a[0] == "hold" else [])
+        save(q)
+        print(a[0], a[1])
     elif a[0] == "mark":
         ch, rid, pid, slot = a[1], a[2], a[3], a[4]
         if rid not in q["posted"][ch]:
@@ -109,10 +140,13 @@ def main():
         print("unmarked", ch, rid)
     elif a[0] == "status":
         w = waiting(q)
-        print(json.dumps({ch: {"waiting": len(v), "ids": v} for ch, v in w.items()}, indent=2))
+        out = {ch: {"waiting": len(v), "ids": v} for ch, v in w.items()}
+        out["ready_for_review"] = {"waiting": len(ready(q)), "ids": ready(q)}
+        out["held"] = q.get("held", [])
+        print(json.dumps(out, indent=2))
     elif a[0] == "keep":
         w = waiting(q)
-        print(",".join(sorted({r for v in w.values() for r in v})))
+        print(",".join(sorted({r for v in w.values() for r in v} | set(q.get("held", [])))))
     else:
         sys.exit(__doc__)
 

@@ -3,10 +3,9 @@
   "github_repo": "chronicles-of-bharat",
   "timezone": "Europe/Zurich",
   "daily_slots": [
-    "12:30",
-    "16:30"
+    "14:30"
   ],
-  "reels_per_run": 7,
+  "reels_per_run": 4,
   "buffer_org_id": "6b0c7af5f219aa7300b997b1",
   "buffer_youtube_channel_id": "6b0c80d98541f09ecbe960e0",
   "buffer_instagram_channel_id": "6b0c82f48541f09ecbe9705b",
