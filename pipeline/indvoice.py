@@ -3,6 +3,7 @@ import re, numpy as np
 
 # Indian pronunciations (Kokoro IPA symbol set)
 LEX = {
+ "muziris": "muːzˈiːɹɪs", "berenike": "bˌɛɹənˈaɪki", "sesterces": "sˈɛstəɹsˌiz",
  "bharat": "bʰˈɑːɾət", "sanskrit": "sˈənskɾɪt", "ayurveda": "ˌɑːjʊɾʋˈeːdə", "ayurvedic": "ˌɑːjʊɾʋˈeːdɪk",
  "aryabhata": "ˈɑːɾjəbʰəʈə", "aryabhatiya": "ˌɑːɾjəbʰəʈˈiːjə", "brahmagupta": "bɾˈəhməɡʊptə",
  "bakhshali": "bəkʃˈɑːliː", "sushruta": "sˈʊʃɾʊtə", "samhita": "sˈəmhɪtɑː", "nalanda": "nɑːlˈəndɑː",

@@ -919,7 +919,21 @@ class EndScene:
         rrect(cr, cx-230, 845, 460, 76, 38); setc(cr, SAF_D, a2); cr.fill()
         text_c(cr, "FOLLOW FOR MORE", cx, 883, "Montserrat", 36, PAPER_L, True, alpha=a2)
 
-KINDS = {'map': MapScene, 'icon': IconScene, 'big': BigScene, 'bars': BarsScene, 'end': EndScene, 'timeline': TimelineScene}
+class ClipScene:
+    """{"t":"clip","clip":"name"}: pre-rendered 3D frames in clips/<name>/NNNN.jpg (1000x940 aspect), stretched over the scene."""
+    def __init__(self, sc, dur):
+        self.dur = dur + 0.3; d = os.path.join(ROOT, 'clips', sc['clip']); self.files = sorted(os.path.join(d, f) for f in os.listdir(d)) if os.path.isdir(d) else []
+        self.last = (None, None)
+    def draw(self, cr, t):
+        if not self.files: setc(cr, INK); cr.paint(); return
+        i = min(len(self.files)-1, max(0, int(t/self.dur*len(self.files))))
+        if self.last[0] != i:
+            from PIL import Image
+            a = np.asarray(Image.open(self.files[i]).convert('RGB').resize((PANEL[2], PANEL[3]), Image.LANCZOS)); b = np.full((PANEL[3], PANEL[2], 4), 255, np.uint8); b[..., :3] = a[..., ::-1]
+            self.buf = b.copy(); self.last = (i, cairo.ImageSurface.create_for_data(self.buf, cairo.FORMAT_ARGB32, PANEL[2], PANEL[3]))
+        cr.set_source_surface(self.last[1], 0, 0); cr.paint()
+
+KINDS = {'clip': ClipScene, 'map': MapScene, 'icon': IconScene, 'big': BigScene, 'bars': BarsScene, 'end': EndScene, 'timeline': TimelineScene}
 
 # ---------- text & voice ----------
 TOK = re.compile(r'\{([^|}]*)\|([^}]*)\}|(\S+)')

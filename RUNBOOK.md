@@ -78,6 +78,21 @@ Scene specs:
 POSTS per reel: `yt_title` (≤ 70 chars, ends with ` #shorts` + 1–2 tags), `yt_desc` (2 sentences + FOLLOW + 5–7 hashtags),
 `ig` (hook line with emoji, 1 fact line, question or CTA, then EXACTLY 5 lowercase hashtags, Instagram allows max 5).
 
+## 3b. 3D clips (Harsh's choice, 19 Dec 2026)
+Harsh wants a few seconds of 3D animation in the reels, inside the normal parchment layout:
+- **Living map** (ships, routes, flags on a 3D map): whenever a map is shown, best for trade, wars, empires.
+- **Cinematic 3D** (camera flies around a temple, fort, city or object): for stories about a place or event.
+Never the cartoon clay style here. Scene spec: `{"t":"clip","clip":"NAME"}` plays `clips/NAME/*.jpg` (1000x940) over the whole scene.
+Examples: batches/batch08.py (b08_pepper) and b07_bigtemple in batch07.py. Shots are made by `pipeline/clips3d.py`:
+```
+pip install --break-system-packages bpy shapely     # bpy wheel must match the Python version
+python3 pipeline/clips3d.py NAME frames_NAME 5,40   # test frames first, LOOK at them
+python3 pipeline/clips3d.py NAME frames_NAME        # all frames, about 7 s each, run in background
+mkdir -p clips/NAME && ffmpeg -framerate 12 -i frames_NAME/%04d.jpg -vf "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale=1000:940:flags=lanczos,unsharp=5:5:0.4" -q:v 2 clips/NAME/%04d.jpg
+```
+Set the clip length in DUR to the scene length (render.build gives vstart/vend). Aim for 1-3 clips per new reel. clips/ is gitignored.
+If Blender cannot be installed, use the normal map/icon scenes rather than skipping the reel, and say so in the report.
+
 ## 4. Render + visual check
 ```
 python3 pipeline/render.py batches/batchNN.py <id> 1,6,12,18,24,30      # preview PNGs into out/
