@@ -1,12 +1,12 @@
 """3D clips for reels (Blender, module bpy). Usage: python3 pipeline/clips3d.py <shot> <frames_dir> [frame,frame]
-Shots: pepper_fleet pepper_coast temple_map (living map) | temple_fly temple_rise (Big Temple) | pepper_jar.
+Shots: pepper_fleet pepper_coast temple_map ww2_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
 New shots: add a duration to DUR and a camera/route branch. Then smooth to 30 fps with the ffmpeg line in RUNBOOK.md."""
 import bpy,math,random,sys,time,pickle,os
 from mathutils import Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 random.seed(5);var=sys.argv[1];outd=sys.argv[2]
-FPS3=12;DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22)[var];N=int(DUR*FPS3)+1
-which='map' if var in('pepper_fleet','pepper_coast','temple_map') else 'temple' if 'temple' in var else 'jar'
+FPS3=12;DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13)[var];N=int(DUR*FPS3)+1
+which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map') else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;L=S.collection.objects.link
 def mat(n,c,c2=None,scale=3,bump=.3,rough=.6,metal=0,em=0,dist=.05):
     m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;b=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
@@ -43,7 +43,7 @@ if which=='map':
     from shapely.geometry import Polygon,box as sb
     from shapely.ops import unary_union
     d=pickle.load(open(ROOT+'/assets/world.pkl','rb'));P=lambda lo,la:((lo-85)*.3,(la-12)*.3)
-    u=unary_union([Polygon(r).buffer(.03) for c in d['countries'] for r in c['rings'] if len(r)>3]).intersection(sb(8,-30,150,74))
+    u=unary_union([Polygon(r).buffer(.03) for c in d['countries'] for r in c['rings'] if len(r)>3]).intersection(sb(-20 if var=='ww2_map' else 8,-30,150,74))
     land=mat('land',(.86,.66,.38),(.68,.47,.24),1.6,.5,.75);edge=mat('edge',(.5,.27,.11));sea=mat('sea',(.05,.24,.28),(.03,.15,.2),1.2,.6,.28,dist=.12)
     for g in getattr(u,'geoms',[u]):
         if g.area<.15:continue
@@ -84,7 +84,7 @@ if which=='map':
             for p in o.data.polygons:p.material_index=1 if 3<=p.index%8<=4 else 0
             mesh('fl',[(x,0,h+.1),(x,0,h+.32),(x-.42,0.03,h+.2)],[(0,1,2)],saf,e)
         return e
-    rom=mat('rom',(.55,.05,.04));col=rom if var!='temple_map' else saf
+    rom=mat('rom',(.55,.05,.04));col=rom if var in('pepper_fleet','pepper_coast') else saf
     tk=mat('tk',(.28,.1,.04))
     if col is rom:saf_old=saf;saf=rom
     def path(pts,n=200):
@@ -100,7 +100,18 @@ if which=='map':
     def flag(lo,la,m,h=1.1):
         x,y=P(lo,la);cyl((x,y,.2+h/2),.022,h,wood);mesh('flag',[(x+.55*i/8,y+.05*math.sin(i*.9),z) for i in range(9) for z in(h-.15,h+.18)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(8)],m);ball((x,y,h+.22),(.045,)*3,gold)
     F=[];dots=[]
-    if var!='temple_map':
+    if var=='ww2_map':
+        R3=path([(77.2,28.6),(82,26.6),(87,25.2),(91,25.4),(94.1,25.7)]);R1=path([(72.8,18.9),(66,15.5),(57,13.6),(48,12.4),(43.4,12.7),(39,18.5),(35,25.5),(32.6,29.8),(30.5,30.6),(28.95,30.83)])
+        R2=path([(32.3,31.3),(27,33.3),(21,34.6),(16.5,37.2),(15.2,39.5),(14.2,40.8),(13.81,41.49)])
+        RT=[(R3,0,.38),(R1,.12,.72),(R2,.58,.97)]
+        for R,a0,a1 in RT:
+            for i in range(55):x,y=at(R,i/54);dots.append((ball((x,y,.25),(.05,.05,.035),glow,None,10),a0+(a1-a0)*i/54))
+        so=bpy.data.materials['saf']
+        for lo,la in((28.95,30.83),(13.81,41.49),(94.11,25.67),(72.8,18.9)):flag(lo,la,so,1.5)
+        lb=mat('lb',(.95,.85,.6))
+        txt('INDIA',79,21,1.1,tk,0,.24);txt('EGYPT',29.5,26,.9,tk,0,.24);txt('ITALY',13.5,44.2,.8,tk,0,.24);txt('BURMA',96.5,21,.8,tk,0,.24)
+        txt('El Alamein',27.5,33.0,.55,lb,0,.06);txt('Monte Cassino',11,39.6,.55,lb,0,.06);txt('Kohima',94.1,28.4,.55,lb,0,.06);txt('Arabian Sea',63.5,15.8,.8,ink,0)
+    elif var!='temple_map':
         LP=path([(43.4,12.4),(46.5,12.0),(51.8,12.9),(60,13.2),(68,12.2),(75.7,10.2)])
         form=[(0,0,.46),(-.05,.62,.36),(-.055,-.62,.36),(-.11,.12,.34),(-.125,1.1,.3),(-.12,-1.1,.3)]
         if var=='pepper_coast':form=[(0,0,.42),(-.06,.5,.32),(-.065,-.5,.32)]
@@ -115,7 +126,11 @@ if which=='map':
         LP=path([(83,13.2),(86,14.6),(91,15.5)]);F=[(ship(.3),0,0),(ship(.24),-.1,.45)]
     bg.inputs[0].default_value=(.5,.55,.65,1);bg.inputs[1].default_value=.35;sun((.75,-.65,.2),3.3,(1,.8,.56),.06);C.lens=33;C.dof.use_dof=True;C.dof.aperture_fstop=.4
     def pose(f):
-        t=f/(N-1);k=ez(t);q={'pepper_fleet':.54+.28*t,'pepper_coast':.74+.13*(1-(1-t)**2),'temple_map':.2+.3*t}[var]
+        t=f/(N-1);k=ez(t)
+        if var=='ww2_map':
+            for o,u in dots:o.scale=((.05,.05,.035) if u<t*1.05 else (0,0,0))
+            X,Y=P(84-54*k,24+8*k);look((X,Y-8.5-3.5*k,10.5+5*k),(X,Y+1.2,0));C.dof.focus_distance=(Vector((X,Y,0))-cam.location).length;return
+        q={'pepper_fleet':.54+.28*t,'pepper_coast':.74+.13*(1-(1-t)**2),'temple_map':.2+.3*t}[var]
         for e,dt,off in F:
             u=max(.01,q+dt);x,y=at(LP,u);x2,y2=at(LP,u+.02);a=math.atan2(y2-y,x2-x);e.location=(x-math.sin(a)*off,y+math.cos(a)*off,.06+.02*math.sin(f*.5+off*5));e.rotation_euler=(.06*math.sin(f*.4+off*4),.04*math.sin(f*.45+off),a)
         for o,u in dots:o.scale=((.045,.045,.03) if u<q-.02 else (0,0,0))
@@ -183,6 +198,73 @@ elif which=='temple':
         else:a=-.75+.5*t;r=10.5-1.6*t;h=4.4+6.4*t;look((r*math.sin(a),-r*math.cos(a),h+.5),(0,0,h-.7))
         for o,x,z,p in birds:
             o.location=(x-4+f*.07,-2+p*.3,z+.2*math.sin(f*.1+p));k=.1+.16*math.sin(f*.9+p);o.data.vertices[0].co.z=k;o.data.vertices[3].co.z=k;o.data.update()
+if which=='taj':
+    mar=mat('marble',(.93,.9,.85),(.83,.79,.73),6,.06,.3);mar2=mat('marble2',(.88,.84,.78),(.76,.71,.64),5,.1,.4);dk=mat('dark',(.07,.055,.05),rough=.85)
+    red=mat('redsand',(.5,.2,.12),(.35,.13,.08),3,.3,.8);grass=mat('grass',(.13,.26,.07),(.08,.17,.04),2,.3,.9);water=mat('water',(.03,.08,.11),rough=.03)
+    gold=mat('gold',(1,.62,.16),rough=.25,metal=1);cyp=mat('cyp',(.04,.12,.04),(.02,.07,.02),8,.5,.8)
+    bpy.ops.mesh.primitive_plane_add(size=400);fin(bpy.context.object,grass)
+    box((0,-26,.03),(6,36,.06),red,0);box((0,-26,.07),(1.8,36,.06),water,0);box((0,-26,.04),(36,4,.06),red,0);box((0,-26,.08),(3.4,3.4,.08),water,0)
+    for y in range(-43,-9,2):
+        for x in(-2.3,2.3):cyl((x,y,1.35),.36,2.7,cyp,None,10,.02)
+    def prism(pts,z0,z1,m):
+        n=len(pts);v=[(x,y,z0) for x,y in pts]+[(x,y,z1) for x,y in pts];fa=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[tuple(range(n))[::-1],tuple(range(n,2*n))];return mesh('pr',v,fa,m,None,False)
+    def lathe(prof,z0,m,cx=0,cy=0,sc=1,n=48):
+        v=[(cx+sc*r*math.cos(a*2*math.pi/n),cy+sc*r*math.sin(a*2*math.pi/n),z0+sc*z) for r,z in prof for a in range(n)]
+        fa=[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for i in range(len(prof)-1) for a in range(n)];return mesh('la',v,fa,m)
+    DOME=[(1.0,0),(1.16,.31),(1.22,.69),(1.16,1.06),(.94,1.44),(.62,1.75),(.31,2.0),(.11,2.19),(.03,2.34),(0,2.38)]
+    def arch(cx,cy,ang,w,z0,h,m=dk,off=.03):
+        sp=h-w*.62;pts=[(-w/2,0),(-w/2,sp)]+[(-w/2*(1-u/8),sp+w*.62*(u/8)**.55) for u in range(1,9)]+[(w/2*(1-u/8),sp+w*.62*(u/8)**.55) for u in range(8,0,-1)]+[(w/2,sp),(w/2,0)]
+        ca,sa=math.cos(ang),math.sin(ang);nx,ny=sa,-ca
+        v=[(cx+ca*x+nx*off,cy+sa*x+ny*off,z0+z) for x,z in pts]+[(cx+nx*off,cy+ny*off,z0+sp*.5)];c=len(pts)
+        return mesh('ar',v,[(i,i+1,c) for i in range(c-1)]+[(c-1,0,c)],m,None,False)
+    box((0,0,.45),(10.4,10.4,.9),mar2,.03)
+    for i in range(4):
+        a=i*math.pi/2;ca,sa=math.cos(a),math.sin(a)
+        for j in range(7):
+            q=-4.4+j*1.47;arch(ca*q-sa*(-5.2),sa*q+ca*(-5.2),a,.7,.12,.62,dk,.01)
+    A,Cc=2.9,1.9;oct=[(Cc,-A),(A,-Cc),(A,Cc),(Cc,A),(-Cc,A),(-A,Cc),(-A,-Cc),(-Cc,-A)]
+    prism(oct,.9,4.45,mar);prism([(x*1.02,y*1.02) for x,y in oct],4.45,4.65,mar2)
+    for i in range(4):
+        a=i*math.pi/2;ca,sa=math.cos(a),math.sin(a)
+        P2=lambda x,y:(ca*x-sa*y,sa*x+ca*y)
+        x,y=P2(0,-A-.08);box((x,y,2.95),(2.5 if i%2==0 else .16,.16 if i%2==0 else 2.5,4.1),mar,.02)
+        x,y=P2(0,-A-.18);arch(x,y,a,1.95,.95,3.55,mar2,0)
+        x,y=P2(0,-A-.19);arch(x,y,a,1.7,1.05,3.25,dk,0)
+        for sx in(-1,1):
+            for z0 in(1.05,2.75):x,y=P2(sx*1.55,-A);arch(x,y,a,.48,z0,1.35)
+        d=a+math.pi/4;cd,sd=math.cos(d),math.sin(d);mx,my=(A+Cc)/2,-(A+Cc)/2;x,y=ca*mx-sa*my,sa*mx+ca*my
+        for z0 in(1.05,2.75):arch(x,y,a-math.pi/4+math.pi/2 if False else a+math.pi/4,.8,z0,1.45)
+    cyl((0,0,5.3),1.72,1.3,mar,None,64);cyl((0,0,5.98),1.8,.08,mar2,None,64)
+    lathe(DOME,5.95,mar,0,0,1.78,64);z=5.95+2.38*1.78
+    for zz,r,h in((0,.12,.2),(.2,.06,.15)):cyl((0,0,z+zz+h/2),r,h,gold,None,16)
+    ball((0,0,z+.45),(.13,.13,.13),gold);ball((0,0,z+.68),(.1,.1,.1),gold);cyl((0,0,z+.95),.03,.5,gold,None,8,.005)
+    def chhatri(cx,cy,z0,s):
+        cyl((cx,cy,z0+.1*s),.6*s,.2*s,mar2,None,24)
+        for k in range(8):b=k*math.pi/4;cyl((cx+.45*s*math.cos(b),cy+.45*s*math.sin(b),z0+.2*s+.35*s),.05*s,.7*s,mar,None,8)
+        cyl((cx,cy,z0+.95*s),.6*s,.12*s,mar2,None,24);lathe(DOME,z0+1.0*s,mar,cx,cy,.5*s,24);ball((cx,cy,z0+(1.0+2.38*.5)*s+.06*s),(.06*s,)*3,gold)
+    for sx in(-1,1):
+        for sy in(-1,1):chhatri(sx*2.05,sy*2.05,4.65,1.0)
+    for sx in(-1,1):
+        for sy in(-1,1):
+            x,y=sx*4.75,sy*4.75;cyl((x,y,.9+3.75),.42,7.5,mar,None,24,.3)
+            for zz in(3.3,5.8,8.2):cyl((x,y,zz),.6,.16,mar2,None,24);cyl((x,y,zz+.12),.62,.08,mar,None,24)
+            chhatri(x,y,8.4,.82)
+    for sx in(-1,1):
+        x=sx*14;box((x,0,1.4),(4,9,2.8),red,.03);box((x,0,2.9),(4.3,9.3,.2),red,.02)
+        for yy in(-3,0,3):lathe(DOME,3.0,mar,x,yy,.75 if yy else 1.0,32)
+        for yy in(-3.6,-1.2,1.2,3.6):arch(x-sx*2.0,yy,math.pi/2 if sx<0 else -math.pi/2,.9,.3,1.9,dk,.01)
+    birds=[]
+    for i in range(8):
+        o=mesh('b',[(-.24,0,.1),(0,.05,0),(0,-.05,0),(.24,0,.1)],[(0,1,2),(1,2,3)],dk,None,False);birds.append((o,random.uniform(-6,2),random.uniform(11,14),random.random()*6))
+    tc=wt.nodes.new('ShaderNodeTexCoord');sp=wt.nodes.new('ShaderNodeSeparateXYZ');rp=wt.nodes.new('ShaderNodeValToRGB');e=rp.color_ramp.elements;e[0].position=0;e[0].color=(1,.68,.42,1);e[1].position=.7;e[1].color=(.2,.36,.66,1);m=e.new(.25);m.color=(.98,.6,.48,1);m=e.new(.45);m.color=(.55,.5,.66,1)
+    wt.links.new(tc.outputs['Generated'],sp.inputs[0]);wt.links.new(sp.outputs[2],rp.inputs[0]);wt.links.new(rp.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.8
+    sun((1.2,0,-.62),4.6,(1,.74,.5),.04);C.lens=28
+    def pose(f):
+        t=ez(f/(N-1))
+        if var=='taj_fly':look((-.7+1.4*t,-44+16*t,1.9+1.6*t),(0,0,5.8))
+        else:a=-.68+.38*t;r=23-4.5*t;h=2.8+6.5*t;look((r*math.sin(a),-r*math.cos(a),h),(0,0,5.0+1.2*t))
+        for o,x,z,p in birds:
+            o.location=(x-4+f*.08,-6+p*.4,z+.2*math.sin(f*.1+p));k=.1+.16*math.sin(f*.9+p);o.data.vertices[0].co.z=k;o.data.vertices[3].co.z=k;o.data.update()
 if which=='jar':
     sand=mat('sand',(.66,.45,.27),(.46,.29,.16),1.6,.6,.9);ter=mat('ter',(.52,.2,.08),(.34,.12,.05),3.5,.5,.7);st=mat('st',(.62,.5,.36),(.42,.31,.2),2.2,.8,.9);pep=mat('pep',(.055,.03,.018),(.02,.01,.007),40,.9,.55,dist=.01)
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=160,y_subdivisions=160,size=40);o=bpy.context.object

@@ -59,6 +59,10 @@ LEX = {
  "rajaraja": "ɾɑːdʒəɾˈɑːdʒə", "bharatanatyam": "bʰəɾətənˈɑːʈjəm", "tamil": "tˈəmɪɭ", "nadu": "nˈɑːɖuː",
  "bori": "bˈoːɾiː", "thane": "ʈʰˈɑːɳeː", "sahib": "sˈɑːhɪb", "sindh": "sˈɪndʰ", "sultan": "sʊltˈɑːn",
  "matar": "mˈɑːtəɾ", "bhratar": "bʰɾˈɑːtəɾ", "homi": "hˈoːmiː", "bhabha": "bʰˈɑːbʰɑː", "apsara": "ˈəpsəɾɑː", "trombay": "ʈɾˈɔmbeː", "tata": "ʈˈɑːʈɑː",
+ "bhaskara": "bʰˈɑːskəɾə", "lilavati": "liːlˈɑːʋətiː", "siddhanta": "sɪddʰˈɑːntə", "shiromani": "ʃɪɾˈoːməɳiː",
+ "swaminathan": "swɑːmiːnˈɑːtʰən", "punjab": "pəndʒˈɑːb", "mumtaz": "mʊmtˈɑːz", "mahal": "məhˈəl", "shah": "ʃˈɑːh",
+ "jahan": "dʒəhˈɑːn", "agra": "ˈɑːɡɾɑː", "makrana": "məkɾˈɑːnɑː", "rajasthan": "ɾɑːdʒəstʰˈɑːn", "kohima": "kˈoːhɪmɑː",
+ "imphal": "ˈɪmpʰɑːl",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

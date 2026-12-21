@@ -6,7 +6,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Baudhayana Sulba Sutra: the "Pythagorean" relation centuries before Pythagoras (careful wording)
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
-- Bhaskara II and the Lilavati
 - Buttons: Mohenjo-daro ornamental shell button (as ornament)
 - Cotton: Indus valley first to spin cotton
 - Ruler: Lothal ivory scale with fine divisions
@@ -18,11 +17,9 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Rani Lakshmibai and 1857
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
-- Indian soldiers in WWI and WWII (2.5 million volunteers in WWII)
 
 ## Freedom struggle & modern politics
 - Subhas Chandra Bose and the INA
-- Green Revolution
 - Pokhran 1998 (neutral, factual)
 - Kargil 1999 (Vijay Diwas, 26 July)
 - India's G20 presidency 2023
@@ -39,7 +36,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Culture
 - Diwali, Holi explained (light, respectful)
-- Taj Mahal
 - Bharatanatyam / classical dance
 - Indian classical music: ragas
 - Kabaddi, Kho-kho origins
@@ -65,5 +61,8 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Done (17 Dec 2026 run)
 - Handwritten Constitution/Ambedkar (b07_constitution), Pingala/Hemachandra (b07_pingala), Operation Trident (b07_trident), first train 1853 (b07_railways), Brihadeeswara temple (b07_bigtemple), Homi Bhabha (b07_bhabha), Sanskrit/Indo-European (b07_sanskrit)
 
+## Done (21 Dec 2026 run)
+- Taj Mahal (b09_taj), Indian Army in WW2 (b09_ww2), Green Revolution (b09_greenrev), Bhaskara II / Pell equation (b09_bhaskara)
+
 ## New ideas
-- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba)
+- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Indian soldiers in WWI (Neuve Chapelle, Gallipoli), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri

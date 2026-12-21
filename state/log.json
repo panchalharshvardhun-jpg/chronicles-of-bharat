@@ -427,6 +427,34 @@
    "batch": "batch08",
    "status": "queued",
    "how": "manual"
+  },
+  {
+   "id": "b09_taj",
+   "topic": "Taj Mahal / Shah Jahan, Mumtaz Mahal / 1632-1653 / UNESCO 1983",
+   "batch": "batch09",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b09_ww2",
+   "topic": "Indian Army in WW2 / 2.5 million volunteers / Kohima-Imphal / 28 VCs",
+   "batch": "batch09",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b09_greenrev",
+   "topic": "Green Revolution / Swaminathan, Borlaug / wheat 1966-72",
+   "batch": "batch09",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b09_bhaskara",
+   "topic": "Bhaskara II / Lilavati / 61x^2+1=y^2 before Fermat 1657",
+   "batch": "batch09",
+   "status": "queued",
+   "how": "auto"
   }
  ],
  "ready_unposted": [],
@@ -439,7 +467,8 @@
   "14 Dec 2026 run: batch06 (7 reels) queued. New icons in render.py: diamond, fort, tiffin, cane. Avoided contested claims: dabbawala six-sigma/error rate, SLV-3 'sixth nation' ordinal, Bhagat Singh exact birth day (27 vs 28 Sep), Brazil diamond year (1726 vs 1730 -> 'early 1700s').",
   "17 Dec 2026 run: batch07 (7 reels) queued. New icons: train, pen, warship, nucleus. Bars with whole-number values now show no decimals next to decimal ones. Avoided: Big Temple shadow story (no reliable source either way), Apsara 'first in Asia', railway 'fourth-largest' rank, Trident casualty counts.",
   "17 Dec 2026: YouTube posts of b03_patel (11 Dec), b04_panchatantra (14 Dec) and b05_madhava (15 Dec, twice) are in status error in Buffer (YouTube daily posting limit) but marked as posted in queue.json, so they never reached YouTube. b04_panchatantra and b05_madhava videos were kept on the media branch for a possible repost (postq.py unmark youtube <id>); b03_patel would need a re-render. Harsh to decide.",
-  "19 Dec 2026: Harsh chose two 3D styles for the reels: living map and cinematic 3D (see RUNBOOK '3D clips'). b08_pepper and the re-rendered b07_bigtemple were put first in the queue at his request."
+  "19 Dec 2026: Harsh chose two 3D styles for the reels: living map and cinematic 3D (see RUNBOOK '3D clips'). b08_pepper and the re-rendered b07_bigtemple were put first in the queue at his request.",
+  "21 Dec 2026 run: batch09 (4 reels) queued. New 3D shots in clips3d.py: taj_fly, taj_rise (Taj Mahal cinematic), ww2_map (living map, routes India->El Alamein->Monte Cassino and Delhi->Kohima). b09_greenrev and b09_bhaskara have no 3D clip. Bars scene now given unit/dec/source for non-% data. Avoided: Taj 1,000 elephants and dome height (58 vs 73 m), 31 VCs (used IWM's 28), History Hit WW2 death toll, Lilavati daughter legend, Bhaskara 'calculus' claims, seed-import year (1965 vs 1966)."
  ],
  "tiktok_posted": [
   "01_zero",
