@@ -116,7 +116,8 @@
       "b06_sindhudurg",
       "b06_slv3",
       "b08_pepper",
-      "b07_bigtemple"
+      "b07_bigtemple",
+      "b06_candy"
     ],
     "tiktok": [
       "05_nalanda",
@@ -663,6 +664,12 @@
       "id": "b07_bigtemple",
       "buffer_post_id": "6b269a153f69accb1ccf1926",
       "slot": "2026-12-19 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b06_candy",
+      "buffer_post_id": "6b2be014cec113a4e075ef76",
+      "slot": "2026-12-23 16:30"
     }
   ]
 }
