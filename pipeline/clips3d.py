@@ -1,12 +1,12 @@
 """3D clips for reels (Blender, module bpy). Usage: python3 pipeline/clips3d.py <shot> <frames_dir> [frame,frame]
-Shots: pepper_fleet pepper_coast temple_map ww2_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
+Shots: pepper_fleet pepper_coast temple_map ww2_map jhansi_map maurya_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
 New shots: add a duration to DUR and a camera/route branch. Then smooth to 30 fps with the ffmpeg line in RUNBOOK.md."""
 import bpy,math,random,sys,time,pickle,os
 from mathutils import Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 random.seed(5);var=sys.argv[1];outd=sys.argv[2]
-FPS3=12;DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13)[var];N=int(DUR*FPS3)+1
-which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map') else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
+FPS3=12;DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13,jhansi_map=8.5,maurya_map=7.4)[var];N=int(DUR*FPS3)+1
+which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map','jhansi_map','maurya_map') else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;L=S.collection.objects.link
 def mat(n,c,c2=None,scale=3,bump=.3,rough=.6,metal=0,em=0,dist=.05):
     m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;b=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
@@ -57,9 +57,9 @@ if which=='map':
     def mount(lo,la,h):
         x,y=P(lo,la);r=h*.75;cyl((x,y,.22+h/2),r,h,stone,None,7,.0,(0,0,random.random()*3))
         if h>.6:cyl((x,y,.22+h*.83),r*.36,h*.37,snow,None,7,0,(0,0,random.random()*3))
-    for i in range(34):
+    for i in range(0 if var=='jhansi_map' else 34):
         t=i/33;lo=73.5+t*22;la=35.3-12.5*t+6.2*(t**2)-.6*math.sin(t*3.14)*2;mount(lo+random.uniform(-.3,.3),la+random.uniform(-.2,.9),random.uniform(.65,1.15))
-    for i in range(13):mount(73.9+i*.27+random.uniform(-.1,.1),20-i*.85,random.uniform(.26,.42))
+    for i in range(0 if var=='jhansi_map' else 13):mount(73.9+i*.27+random.uniform(-.1,.1),20-i*.85,random.uniform(.26,.42))
     cloth=mat('cl',(.93,.86,.7));saf=mat('saf',(.85,.27,.03));gold=mat('gold',(1,.62,.14),rough=.25,metal=1);glow=mat('glow',(1,.55,.12),em=3.5);ink=mat('ink',(.75,.62,.4))
     f=bpy.data.fonts.load(ROOT+'/assets/fonts/Cardo-Italic.ttf')
     def txt(s,lo,la,sz,m,rot=0,z=.03):
@@ -97,8 +97,8 @@ if which=='map':
         return o+[pts[-1]]
     def at(L,t):
         x=max(0,min(1,t))*(len(L)-1);i=min(len(L)-2,int(x));u=x-i;return L[i][0]*(1-u)+L[i+1][0]*u,L[i][1]*(1-u)+L[i+1][1]*u
-    def flag(lo,la,m,h=1.1):
-        x,y=P(lo,la);cyl((x,y,.2+h/2),.022,h,wood);mesh('flag',[(x+.55*i/8,y+.05*math.sin(i*.9),z) for i in range(9) for z in(h-.15,h+.18)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(8)],m);ball((x,y,h+.22),(.045,)*3,gold)
+    def flag(lo,la,m,h=1.1,w=1.0):
+        x,y=P(lo,la);cyl((x,y,.2+h/2),.022*w,h,wood);mesh('flag',[(x+.55*w*i/8,y+.05*w*math.sin(i*.9),z) for i in range(9) for z in(h-.15*w,h+.18*w)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(8)],m);ball((x,y,h+.22*w),(.045*w,)*3,gold)
     F=[];dots=[]
     if var=='ww2_map':
         R3=path([(77.2,28.6),(82,26.6),(87,25.2),(91,25.4),(94.1,25.7)]);R1=path([(72.8,18.9),(66,15.5),(57,13.6),(48,12.4),(43.4,12.7),(39,18.5),(35,25.5),(32.6,29.8),(30.5,30.6),(28.95,30.83)])
@@ -111,6 +111,25 @@ if which=='map':
         lb=mat('lb',(.95,.85,.6))
         txt('INDIA',79,21,1.1,tk,0,.24);txt('EGYPT',29.5,26,.9,tk,0,.24);txt('ITALY',13.5,44.2,.8,tk,0,.24);txt('BURMA',96.5,21,.8,tk,0,.24)
         txt('El Alamein',27.5,33.0,.55,lb,0,.06);txt('Monte Cassino',11,39.6,.55,lb,0,.06);txt('Kohima',94.1,28.4,.55,lb,0,.06);txt('Arabian Sea',63.5,15.8,.8,ink,0)
+    elif var=='jhansi_map':
+        R1=path([(78.57,25.45),(78.95,25.62),(79.35,25.92),(79.75,26.12)]);R2=path([(79.75,26.12),(79.3,26.35),(78.75,26.35),(78.18,26.22)])
+        for R,a0,a1 in((R1,.05,.5),(R2,.5,.85)):
+            for i in range(40):x,y=at(R,i/39);dots.append((ball((x,y,.22),(.016,.016,.012),glow,None,10),a0+(a1-a0)*i/39))
+        so=bpy.data.materials['saf'];lb=mat('lb',(.95,.85,.6))
+        FL=[]
+        for lo,la,nm,dx,dy,u in((78.57,25.45,'Jhansi',-.45,-.2,0),(79.75,26.12,'Kalpi',.45,-.12,.5),(78.18,26.22,'Gwalior',-.55,.05,.85)):
+            n0=set(bpy.data.objects);flag(lo,la,so,.3,.3);FL.append(([(o,tuple(o.scale),o.location.z) for o in set(bpy.data.objects)-n0],u))
+            txt(nm,lo+dx,la+dy,.12,tk,0,.24)
+        txt('INDIA',79.3,24.5,.2,edge,0,.24)
+    elif var=='maurya_map':
+        R1=path([(85.14,25.6),(81.8,25.4),(77.2,28.6),(74.3,31.5),(72.8,33.7)]);R2=path([(72.8,33.7),(70.5,33.0),(68.2,32.2),(65.7,31.6)])
+        for R,a0,a1 in((R1,.02,.55),(R2,.55,.88)):
+            for i in range(55):x,y=at(R,i/54);dots.append((ball((x,y,.24),(.045,.045,.03),glow,None,10),a0+(a1-a0)*i/54))
+        so=bpy.data.materials['saf'];lb=mat('lb',(.95,.85,.6));FL=[]
+        for lo,la,nm,dx,dy,u in((85.14,25.6,'Pataliputra',0,-1.3,0),(72.8,33.7,'Taxila',-1.2,-1.6,.55),(65.7,31.6,'Kandahar',0,-1.5,.88)):
+            n0=set(bpy.data.objects);flag(lo,la,so,1.2);FL.append(([(o,tuple(o.scale),o.location.z) for o in set(bpy.data.objects)-n0],u))
+            txt(nm,lo+dx,la+dy,.6,tk,0,.24)
+        txt('MAGADHA',86.8,22.3,.75,edge,0,.24);txt('Arabian Sea',64.5,17.5,.8,ink,0)
     elif var!='temple_map':
         LP=path([(43.4,12.4),(46.5,12.0),(51.8,12.9),(60,13.2),(68,12.2),(75.7,10.2)])
         form=[(0,0,.46),(-.05,.62,.36),(-.055,-.62,.36),(-.11,.12,.34),(-.125,1.1,.3),(-.12,-1.1,.3)]
@@ -127,6 +146,14 @@ if which=='map':
     bg.inputs[0].default_value=(.5,.55,.65,1);bg.inputs[1].default_value=.35;sun((.75,-.65,.2),3.3,(1,.8,.56),.06);C.lens=33;C.dof.use_dof=True;C.dof.aperture_fstop=.4
     def pose(f):
         t=f/(N-1);k=ez(t)
+        if var in('jhansi_map','maurya_map'):
+            for o,u in dots:o.hide_render=not(u<t*1.02)
+            for obs,u in FL:
+                g=max(0,min(1,(t-u+.04)/.1))
+                for o,sc,z0 in obs:o.hide_render=g<=0;o.scale=(sc[0],sc[1],sc[2]*max(.001,g));o.location.z=.2+(z0-.2)*max(.001,g)
+            if var=='jhansi_map':X,Y=P(78.75+.25*k,25.55+.4*k);look((X+.15-.15*k,Y-1.25+.15*k,1.35-.15*k),(X,Y+.05,0));C.dof.aperture_fstop=2.2
+            else:X,Y=P(84.5-16*k,25.5+5.5*k);look((X+1-1*k,Y-7+.5*k,6+2*k),(X,Y+.5,0))
+            C.dof.focus_distance=(Vector((X,Y,0))-cam.location).length;return
         if var=='ww2_map':
             for o,u in dots:o.scale=((.05,.05,.035) if u<t*1.05 else (0,0,0))
             X,Y=P(84-54*k,24+8*k);look((X,Y-8.5-3.5*k,10.5+5*k),(X,Y+1.2,0));C.dof.focus_distance=(Vector((X,Y,0))-cam.location).length;return

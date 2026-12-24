@@ -455,6 +455,34 @@
    "batch": "batch09",
    "status": "queued",
    "how": "auto"
+  },
+  {
+   "id": "b10_cotton",
+   "topic": "Ancient cotton / Mehrgarh copper bead (6th millennium BCE) / Mohenjo-daro / calico from Calicut",
+   "batch": "batch10",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b10_chandragupta",
+   "topic": "Chandragupta Maurya / c. 321 BCE / Seleucus treaty c. 305 BCE, 500 elephants / Megasthenes",
+   "batch": "batch10",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b10_lakshmibai",
+   "topic": "Rani Lakshmibai of Jhansi / Doctrine of Lapse / 1858 escape, Kalpi, Gwalior",
+   "batch": "batch10",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b10_population",
+   "topic": "India most populous country, April 2023 (UN DESA 1,425,775,850)",
+   "batch": "batch10",
+   "status": "queued",
+   "how": "auto"
   }
  ],
  "ready_unposted": [],
@@ -468,7 +496,8 @@
   "17 Dec 2026 run: batch07 (7 reels) queued. New icons: train, pen, warship, nucleus. Bars with whole-number values now show no decimals next to decimal ones. Avoided: Big Temple shadow story (no reliable source either way), Apsara 'first in Asia', railway 'fourth-largest' rank, Trident casualty counts.",
   "17 Dec 2026: YouTube posts of b03_patel (11 Dec), b04_panchatantra (14 Dec) and b05_madhava (15 Dec, twice) are in status error in Buffer (YouTube daily posting limit) but marked as posted in queue.json, so they never reached YouTube. b04_panchatantra and b05_madhava videos were kept on the media branch for a possible repost (postq.py unmark youtube <id>); b03_patel would need a re-render. Harsh to decide.",
   "19 Dec 2026: Harsh chose two 3D styles for the reels: living map and cinematic 3D (see RUNBOOK '3D clips'). b08_pepper and the re-rendered b07_bigtemple were put first in the queue at his request.",
-  "21 Dec 2026 run: batch09 (4 reels) queued. New 3D shots in clips3d.py: taj_fly, taj_rise (Taj Mahal cinematic), ww2_map (living map, routes India->El Alamein->Monte Cassino and Delhi->Kohima). b09_greenrev and b09_bhaskara have no 3D clip. Bars scene now given unit/dec/source for non-% data. Avoided: Taj 1,000 elephants and dome height (58 vs 73 m), 31 VCs (used IWM's 28), History Hit WW2 death toll, Lilavati daughter legend, Bhaskara 'calculus' claims, seed-import year (1965 vs 1966)."
+  "21 Dec 2026 run: batch09 (4 reels) queued. New 3D shots in clips3d.py: taj_fly, taj_rise (Taj Mahal cinematic), ww2_map (living map, routes India->El Alamein->Monte Cassino and Delhi->Kohima). b09_greenrev and b09_bhaskara have no 3D clip. Bars scene now given unit/dec/source for non-% data. Avoided: Taj 1,000 elephants and dome height (58 vs 73 m), 31 VCs (used IWM's 28), History Hit WW2 death toll, Lilavati daughter legend, Bhaskara 'calculus' claims, seed-import year (1965 vs 1966).",
+  "24 Dec 2026 run: batch10 (4 reels) queued. New 3D shots in clips3d.py: jhansi_map (Jhansi->Kalpi->Gwalior, flags rise in turn, no mountains), maurya_map (Pataliputra->Taxila->Kandahar). flag() takes a width factor. b10_cotton and b10_population have no 3D clip. New LEX words (Chanakya, Kautilya, Arthashastra, Jhansi, Lakshmibai, Gwalior, Kalpi, Mehrgarh...). Avoided: Rani's birth year (1827 vs 1835) and death day (17 vs 18 June), 'Main apni Jhansi nahi doongi' (traditional, possibly from a 1946 novel), her role in the June 1857 killings, 'first Indian empire', Mauryan army sizes, Harappan cotton exports to Egypt/Mesopotamia (single source), exact age of the Mehrgarh bead (said 7,000+ years)."
  ],
  "tiktok_posted": [
   "01_zero",

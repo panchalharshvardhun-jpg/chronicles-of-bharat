@@ -63,6 +63,10 @@ LEX = {
  "swaminathan": "swɑːmiːnˈɑːtʰən", "punjab": "pəndʒˈɑːb", "mumtaz": "mʊmtˈɑːz", "mahal": "məhˈəl", "shah": "ʃˈɑːh",
  "jahan": "dʒəhˈɑːn", "agra": "ˈɑːɡɾɑː", "makrana": "məkɾˈɑːnɑː", "rajasthan": "ɾɑːdʒəstʰˈɑːn", "kohima": "kˈoːhɪmɑː",
  "imphal": "ˈɪmpʰɑːl",
+ "chanakya": "tʃɑːɳˈəkjə", "kautilya": "kaʊʈˈɪljə", "arthashastra": "əɾtʰəʃˈɑːstɾə", "nanda": "nˈəndə", "magadha": "mˈəɡədʰə",
+ "patna": "pˈəʈnɑː", "jhansi": "dʒʰˈɑːnsiː", "lakshmibai": "lˈəkʃmiːbɑːiː", "manikarnika": "məɳɪkˈəɾɳɪkɑː", "gangadhar": "ɡˈəŋɡɑːdʰəɾ",
+ "damodar": "dˈɑːmoːdəɾ", "kalpi": "kˈɑːlpiː", "gwalior": "ɡʋˈɑːlɪjəɾ", "tatya": "tˈɑːtjɑː", "tope": "tˈoːpeː", "rani": "ɾˈɑːniː",
+ "mehrgarh": "mˈeːhəɾɡəɽ", "kozhikode": "koːɻɪkˈoːɖ", "calicut": "kˈælɪkət",
 }
 
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)

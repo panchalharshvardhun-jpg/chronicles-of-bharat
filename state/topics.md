@@ -7,14 +7,11 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Varahamihira and the Brihat Samhita
 - Charaka Samhita: early Indian medicine
 - Buttons: Mohenjo-daro ornamental shell button (as ornament)
-- Cotton: Indus valley first to spin cotton
 - Ruler: Lothal ivory scale with fine divisions
 - Cataract surgery (couching) in Sushruta
 
 ## Empires & history
-- Chandragupta Maurya and Chanakya's Arthashastra
 - Gupta golden age
-- Rani Lakshmibai and 1857
 - Takshashila (Taxila) ancient learning centre
 - Silk Road and Indian spices; black pepper as "black gold"
 
@@ -29,7 +26,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Tata: from steel to Jaguar Land Rover
 - India's pharma: "pharmacy of the world", vaccines
 - Digital public infrastructure: ONDC, DigiLocker
-- India the most populous country (2023)
 
 ## Space & science
 - Gaganyaan (check current status)
@@ -64,5 +60,8 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Done (21 Dec 2026 run)
 - Taj Mahal (b09_taj), Indian Army in WW2 (b09_ww2), Green Revolution (b09_greenrev), Bhaskara II / Pell equation (b09_bhaskara)
 
+## Done (24 Dec 2026 run)
+- Ancient cotton/Mehrgarh (b10_cotton), Chandragupta Maurya (b10_chandragupta), Rani Lakshmibai (b10_lakshmibai), most populous country (b10_population)
+
 ## New ideas
-- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Indian soldiers in WWI (Neuve Chapelle, Gallipoli), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri
+- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Indian soldiers in WWI (Neuve Chapelle, Gallipoli), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri, Tatya Tope, Bindusara and Ashoka's edicts in Greek/Aramaic (Kandahar), Calico Acts and Indian textiles in Britain
