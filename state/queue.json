@@ -123,7 +123,8 @@
       "b07_bigtemple",
       "b06_candy",
       "b06_kumbh",
-      "b06_bhagat"
+      "b06_bhagat",
+      "b06_diamonds"
     ],
     "tiktok": [
       "05_nalanda",
@@ -688,6 +689,12 @@
       "id": "b06_bhagat",
       "buffer_post_id": "6b2d31aad256f8ae321f3c8e",
       "slot": "2026-12-24 16:30"
+    },
+    {
+      "channel": "instagram",
+      "id": "b06_diamonds",
+      "buffer_post_id": "6b2e4ae63b7750b7ea83452f",
+      "slot": "2026-12-25 12:30"
     }
   ]
 }
