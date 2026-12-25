@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronicles of Bharat posting kit</title>
+<meta name="claude:search" content="A daily posting kit for the Chronicles of Bharat history reels: today's reel for YouTube Shorts and for Instagram Reels, each with its cover, a download link and copy buttons for the title, description and caption, then every reel still waiting. Tick a reel off once it is posted. Works like an upload checklist or content calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1a1817,#f1ebe4);--mut:light-dark(#5c5651,#b3aaa1);--line:light-dark(#e6e0da,#2e2925);--acc:#d4601a;--card:light-dark(#faf7f4,#1d1916);--ok:#0d7680}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:26px 16px 22px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}header .w{padding:0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:70ch}
+h2.sec{font-size:24px;margin:28px 0 6px}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.note{color:var(--mut);font-size:15px;margin:8px 0 14px;max-width:80ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{display:grid;gap:14px;padding-bottom:40px}
+.c{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.today .c{border:2px solid var(--acc)}
+.c.done{opacity:.55}.today .c.done{opacity:1;border-color:var(--ok)}
+.c img{width:110px;border-radius:8px;display:block}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.n{font-weight:800;color:var(--acc);font-size:18px}
+.plat{font-weight:800;color:#fff;background:var(--acc);border-radius:6px;padding:2px 8px;font-size:14px}
+.done .plat{background:var(--ok)}
+.c h3{font-size:19px;margin:0;line-height:1.2}
+.f{margin-top:10px}.f b{font-size:13px;color:var(--mut);font-weight:600;display:block}
+.f div{white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts a,.acts button{font:inherit;font-size:15px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
+.acts a{background:var(--acc);color:#fff;border-color:var(--acc)}
+label.p{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+label.p input{width:22px;height:22px;accent-color:var(--ok)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:20px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+@media(max-width:560px){.c{grid-template-columns:72px minmax(0,1fr);gap:12px}.c img{width:72px}label.p{margin-left:0}}
+</style></head><body>
+<header><div class="w"><h1>Today's posts</h1>
+<p>__DAY__ · one reel for YouTube, one for Instagram. Download the video, paste the text, post it, then tick it off.</p></div></header>
+<main class="w">
+<h2 class="sec">Post today</h2>
+<p class="note" id="sync">Ticks are saved for Claude, so tomorrow's kit knows what you posted.</p>
+<div class="today" id="today"></div>
+<h2 class="sec">Waiting after today</h2>
+<p class="note">Already posted one extra? Tick it here and it won't come back.</p>
+<div class="tabs"><button id="tyt" aria-pressed="true"></button><button id="tig" aria-pressed="false"></button></div>
+<div class="list" id="list"></div>
+<p class="note">YouTube: post as a Short, not made for kids, and answer yes to "Altered or synthetic content" (AI voice). Instagram: share to feed and turn on the AI label.</p>
+</main>
+<script id="kit" type="application/json">__DATA__</script>
+<script>
+{
+const K=JSON.parse(document.getElementById('kit').textContent);
+const CH={youtube:'YouTube',instagram:'Instagram'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='youtube',done={},db=null;
+try{done=JSON.parse(localStorage.getItem('cob-done2')||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem('cob-done2',JSON.stringify(done))}catch(e){}};
+function card(ch,id,num,big){
+ const r=K.d[id],key=ch+'__'+id,ok=!!done[key];
+ const f=ch=='youtube'?`<div class="f"><b>Title</b><div>${esc(r.yt_title)}</div></div><div class="f"><b>Description</b><div>${esc(r.yt_desc)}</div></div>`:`<div class="f"><b>Caption</b><div>${esc(r.ig)}</div></div>`;
+ const b=ch=='youtube'?`<button data-c="yt_title" data-id="${esc(id)}">Copy title</button><button data-c="yt_desc" data-id="${esc(id)}">Copy description</button>`:`<button data-c="ig" data-id="${esc(id)}">Copy caption</button>`;
+ const lab=big?`<span class="plat">${CH[ch]}${ok?' · posted':''}</span>`:`<span class="n">${num}</span>`;
+ return `<article class="c${ok?' done':''}"><img src="${r.img}" alt="Cover: ${esc(r.name)}"><div><div class="top">${lab}<h3>${esc(r.name)}</h3><label class="p"><input type="checkbox" id="p-${esc(key)}" data-k="${esc(key)}"${ok?' checked':''}> Posted</label></div>${f}<div class="acts"><a href="${esc(r.url)}" target="_blank" rel="noopener">Download video</a>${b}</div></div></article>`;
+}
+function draw(){
+ document.getElementById('today').innerHTML=['youtube','instagram'].map(ch=>K.today[ch]?card(ch,K.today[ch],0,true):`<div class="empty"><b>${CH[ch]}</b>: nothing waiting. New reels come with the next reel run.</div>`).join('');
+ const rest=(K.wait[tab]||[]).filter(id=>id!==K.today[tab]);
+ document.getElementById('list').innerHTML=rest.length?rest.map((id,i)=>card(tab,id,i+1,false)).join(''):'<div class="empty">Nothing else waiting here.</div>';
+ for(const [b,ch] of [['tyt','youtube'],['tig','instagram']]){const n=(K.wait[ch]||[]).filter(id=>id!==K.today[ch]&&!done[ch+'__'+id]).length;const e=document.getElementById(b);e.textContent=CH[ch]+' ('+n+')';e.setAttribute('aria-pressed',tab==ch)}
+}
+async function tick(key,on){
+ const [ch,id]=key.split('__');
+ if(on)done[key]=1;else delete done[key];keep();draw();
+ if(!db)return;
+ try{const ref=db.doc('posted/'+key);if(on)await ref.set({ch,id,at:new Date().toISOString()});else await ref.delete()}
+ catch(e){document.getElementById('sync').textContent='Could not save that tick for Claude. Tick it again in a moment.'}
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(b){
+ try{await navigator.clipboard.writeText(K.d[b.dataset.id][b.dataset.c]);const t=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=t,1200)}catch(err){b.textContent='Select the text instead'}}
+ const t=e.target.closest('.tabs button');if(t){tab=t.id=='tyt'?'youtube':'instagram';draw()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k)tick(k,e.target.checked)});
+draw();
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){document.getElementById('sync').textContent='Ticks are only saved in this browser right now. Open the kit from Claude to save them for tomorrow.';return}
+ db.collection('posted').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>{m[d.id]=1});done=m;keep();draw()},()=>{})})();
+}
+</script>
+</body></html>

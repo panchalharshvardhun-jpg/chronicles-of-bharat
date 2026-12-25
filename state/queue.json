@@ -1,5 +1,5 @@
 {
-  "note": "Since 20 Dec 2026: one reel a day, the same one on Instagram and YouTube at 14:30, posted only after Harsh approves it in the 9:00 review task. 'posted' = created in Buffer on that channel. 'held' = rejected or being fixed. TikTok is cancelled. Reels posted on Instagram but not YouTube before 20 Dec are old backlog; do not post them automatically.",
+  "note": "Since 25 Dec 2026: Harsh posts manually, one reel per platform per day, from the daily posting kit artifact. 'posted' = Harsh ticked it in the kit (history entries with buffer_post_id 'manual') or, before 25 Dec, created in Buffer. 'held' = rejected or being fixed. TikTok is cancelled.",
   "queue": [
     "05_nalanda",
     "12_1971",
@@ -74,15 +74,12 @@
       "b03_raman",
       "b03_saragarhi",
       "b03_chess",
-      "b03_patel",
       "b04_jantar",
       "b04_election",
       "b04_aditya",
       "b04_hampi",
       "b04_1991",
-      "b04_panchatantra",
       "b04_ramanujan",
-      "b05_madhava",
       "b05_quitindia"
     ],
     "instagram": [
@@ -123,8 +120,7 @@
       "b07_bigtemple",
       "b06_candy",
       "b06_kumbh",
-      "b06_bhagat",
-      "b06_diamonds"
+      "b06_bhagat"
     ],
     "tiktok": [
       "05_nalanda",

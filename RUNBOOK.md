@@ -1,7 +1,7 @@
 # Chronicles of Bharat: automatic run (RUNBOOK)
 
 This repo is the full reel factory for Harsh's channel **Chronicles of Bharat**
-(YouTube Shorts "Chronicles of Bharat" + Instagram @bharatchronicles1, both via Buffer).
+(YouTube Shorts "Chronicles of Bharat" + Instagram @bharatchronicles1). Since 25 Dec 2026 Harsh posts everything himself; Buffer is no longer used at all.
 A scheduled Claude session follows this file end to end. Do not ask questions; take the
 most reasonable choice and note it in the final report. Never publish a reel that failed a check.
 
@@ -105,16 +105,14 @@ map highlights correct, captions readable. Fix and re-render if needed. Check ea
 ## 5. Publish media
 ```
 KEEP=$(python3 pipeline/postq.py keep)          # reels still waiting in the posting queue
-# plus ids of any post still "scheduled" in Buffer (list_posts status scheduled -> match video URL), comma-joined
-bash pipeline/push_media.sh "$KEEP,<ids still scheduled in Buffer>"
+bash pipeline/push_media.sh "$KEEP"
 # The script ABORTS if a kept video cannot be carried over or a URL is not live. Never ignore that error.
 ```
 This rebuilds the public `media` branch and prints `https://raw.githubusercontent.com/<owner>/<repo>/media/<id>.mp4`.
 `curl -sI` each URL -> must be 200.
 
-## 6. Add the reels to the posting queue (do NOT schedule them in Buffer)
-Harsh's rule (3 Dec 2026): never fill Buffer days in advance. Reels wait in `state/queue.json`; the separate
-"Chronicles of Bharat – daily review" task sends Harsh one reel at 9:00 and creates the Buffer posts for 14:30 after he approves.
+## 6. Add the reels to the posting queue (never use Buffer)
+Reels wait in `state/queue.json`; the separate "Chronicles of Bharat – daily posting kit" task gives Harsh one reel per platform each morning.
 ```
 python3 pipeline/postq.py add id1,id2,...     # in the order they should go out
 python3 pipeline/postq.py status
@@ -130,15 +128,14 @@ Add new topics used; strike them from topics.md (or add new ideas). Commit and p
 Final message (and SendUserMessage if available): table of reels queued (title, topic), queue length per channel, anything skipped and why.
 Keep it short.
 
-## Daily review + publish (separate task, 9:00 Europe/Zurich)
-Harsh's plan (19 Dec 2026): ONE reel a day, the same reel on Instagram and YouTube at 14:30. Harsh reviews the video first.
-Never post a reel Harsh has not approved that day in his own reply. No reply = no post; the same reel is sent again next morning.
-TikTok is cancelled.
-1. `python3 pipeline/postq.py review` -> today's reel. Send Harsh the video file, the title and both captions, and notify him.
-2. Approved -> upload the video with Buffer upload_asset (url = video_url), wait until it is ready, then create_post on both channels with
-   assets=[{video:{id, metadata:{thumbnailOffset:0}}}], mode customScheduled, dueAt 14:30 that day (shareNow if 14:30 is past):
-   Instagram {type:"reel", shouldShareToFeed:true, isAiGenerated:true},
-   YouTube {type:"short", title, categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true, notifySubscribers:true}.
-   Then `postq.py mark <channel> <id> <post_id> "<YYYY-MM-DD 14:30>"` for each, commit and push.
-3. Changes wanted -> fix the batch file, re-render, push media, send the new version, ask again. Rejected -> `postq.py hold <id>`, send the next reel.
-The "upload check" task looks at both channels at 14:53.
+## Daily posting kit (separate task, 8:55 Europe/Zurich) - Harsh posts manually (25 Dec 2026)
+Harsh stopped using Buffer (free plan kept blocking uploads, and he is opening more YouTube channels). He posts by hand.
+Every morning the kit task updates the artifact "Chronicles of Bharat posting kit"
+(slug 47403b9d-58b6-4d5a-b74e-079cac456a12, https://claude.ai/artifact/9oJhoaNNpvS7Y1wCGkZo4V):
+1. `db_list` collection `posted` on that artifact: each doc {ch, id, at} is a reel Harsh ticked. For each one not yet in
+   `state/queue.json` posted[ch]: `python3 pipeline/postq.py mark <ch> <id> manual "<YYYY-MM-DD>"`.
+2. `python3 pipeline/kit.py <scratch>/kit/index.html <today>`: today's reel per channel = first unposted in queue order
+   (a reel he skipped stays as today's reel until he ticks it). Publish it to the same slug with publish_files (index.html).
+3. Commit state/queue.json and push. Push notification: today's YouTube and Instagram titles + the kit link.
+4. If a channel has fewer than 6 reels waiting, fire the "Chronicles of Bharat – reel run" task.
+One reel per platform per day for now; Harsh may raise it later (more YouTube channels).
