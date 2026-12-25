@@ -90,8 +90,13 @@ python3 pipeline/clips3d.py NAME frames_NAME 5,40   # test frames first, LOOK at
 python3 pipeline/clips3d.py NAME frames_NAME        # all frames, about 7 s each, run in background
 mkdir -p clips/NAME && ffmpeg -framerate 12 -i frames_NAME/%04d.jpg -vf "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale=1000:940:flags=lanczos,unsharp=5:5:0.4" -q:v 2 clips/NAME/%04d.jpg
 ```
-Set the clip length in DUR to the scene length (render.build gives vstart/vend). Aim for 1-3 clips per new reel. clips/ is gitignored.
-If Blender cannot be installed, use the normal map/icon scenes rather than skipping the reel, and say so in the report.
+Set the clip length in DUR to the scene length (render.build gives vstart/vend). clips/ is gitignored.
+MANDATORY (Harsh, 25 Dec 2026): EVERY new reel must contain 3D animation: at least 1 clip scene, ideally 2-3
+(living map for trades, wars, journeys, empires; cinematic 3D for a place, building or object). No new reel without a clip.
+Reuse an existing shot only if it truly fits the story; otherwise add a new shot to clips3d.py and LOOK at its test frames.
+Renders take ~15-20 s per frame on 2 cores (a 7 s shot is ~25-30 min): start them in the background right after the
+scripts are timed, and make fewer reels in a run rather than dropping the 3D. Already-made reels stay as they are.
+If Blender truly cannot be installed, do NOT queue reels without 3D: stop and report it to Harsh.
 
 ## 4. Render + visual check
 ```
