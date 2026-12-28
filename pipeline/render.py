@@ -723,6 +723,29 @@ def ic_fort(cr, t):
     cr.move_to(0, -30); cr.line_to(0, -170); cr.set_line_width(6); setc(cr, INK); cr.stroke()
     w = 8*math.sin(t*4)
     cr.move_to(0, -170); cr.curve_to(40, -170 + w, 60, -150 - w, 95, -150); cr.line_to(0, -125); cr.close_path(); stroke_fill(cr, SAF, 4)
+def ic_gate(cr, t):
+    # memorial arch (India Gate style): plinth, arch body with opening, cornice, shallow dome bowl, glowing flame
+    cr.move_to(-190, 150); cr.line_to(190, 150); cr.line_to(190, 125); cr.line_to(-190, 125); cr.close_path(); stroke_fill(cr, hx('a5754a'))
+    cr.move_to(-150, 125); cr.line_to(-150, -110); cr.line_to(150, -110); cr.line_to(150, 125); cr.close_path(); stroke_fill(cr, hx('c99a6a'))
+    cr.move_to(-62, 125); cr.line_to(-62, -10); cr.curve_to(-62, -80, 62, -80, 62, -10); cr.line_to(62, 125); cr.close_path(); stroke_fill(cr, hx('3a2a1e'), 6)
+    for y in (-110, -140): cr.move_to(-170, y); cr.line_to(170, y); cr.line_to(170, y-30); cr.line_to(-170, y-30); cr.close_path(); stroke_fill(cr, hx('b8875a'))
+    cr.move_to(-70, -170); cr.curve_to(-60, -215, 60, -215, 70, -170); cr.close_path(); stroke_fill(cr, hx('a5754a'))
+    for x in (-110, 110): cr.rectangle(x-14, -60, 28, 150); stroke_fill(cr, hx('b8875a'), 4)
+    f = 1 + 0.12*math.sin(t*7)
+    cr.move_to(-14, 125); cr.curve_to(-22, 95, -4, 85*f + 0, 0, 60 - 30*f); cr.curve_to(6, 85, 22, 95, 14, 125); cr.close_path(); stroke_fill(cr, SAF, 4)
+def ic_sub(cr, t):
+    for k in range(3):
+        y = 70 + k*28; ph = t*2 + k
+        cr.move_to(-210, y)
+        for i in range(10): cr.curve_to(-210 + i*42 + 10, y - 9*math.sin(ph), -210 + i*42 + 32, y + 9*math.sin(ph), -210 + (i+1)*42, y)
+        cr.set_line_width(6); setc(cr, TEAL, 0.8 - k*0.2); cr.stroke()
+    cr.save(); cr.translate(0, 8*math.sin(t*1.5))
+    cr.move_to(-190, 20); cr.curve_to(-190, -30, -120, -45, 0, -45); cr.curve_to(130, -45, 200, -25, 200, 15); cr.curve_to(200, 45, 130, 55, 0, 55); cr.curve_to(-120, 55, -190, 50, -190, 20); cr.close_path(); stroke_fill(cr, hx('6f7a78'))
+    cr.move_to(-30, -45); cr.line_to(-20, -110); cr.line_to(55, -110); cr.line_to(70, -45); cr.close_path(); stroke_fill(cr, hx('5c6664'))
+    cr.move_to(20, -110); cr.line_to(20, -165); cr.line_to(50, -165); cr.set_line_width(8); setc(cr, INK); cr.stroke()
+    for x in (-110, -60, 90, 140): cr.arc(x, 5, 11, 0, 2*math.pi); stroke_fill(cr, hx('e8c77a'), 4)
+    cr.move_to(-190, 10); cr.line_to(-225, -20); cr.line_to(-225, 40); cr.close_path(); stroke_fill(cr, hx('5c6664'))
+    cr.restore()
 def ic_tiffin(cr, t):
     b = 6*math.sin(t*3)
     cr.move_to(-40, -150 + b); cr.curve_to(-40, -220 + b, 40, -220 + b, 40, -150 + b); cr.set_line_width(12); setc(cr, INK); cr.stroke()

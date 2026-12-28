@@ -16,7 +16,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 - Silk Road and Indian spices; black pepper as "black gold"
 
 ## Freedom struggle & modern politics
-- Subhas Chandra Bose and the INA
 - Pokhran 1998 (neutral, factual)
 - Kargil 1999 (Vijay Diwas, 26 July)
 - India's G20 presidency 2023
@@ -63,5 +62,8 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Done (24 Dec 2026 run)
 - Ancient cotton/Mehrgarh (b10_cotton), Chandragupta Maurya (b10_chandragupta), Rani Lakshmibai (b10_lakshmibai), most populous country (b10_population)
 
+## Done (28 Dec 2026 run)
+- Netaji's submarine voyage/INA (b11_bose), Indians in WWI/Khudadad Khan (b11_wwi), Calico Acts (b11_calico)
+
 ## New ideas
-- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Indian soldiers in WWI (Neuve Chapelle, Gallipoli), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri, Tatya Tope, Bindusara and Ashoka's edicts in Greek/Aramaic (Kandahar), Calico Acts and Indian textiles in Britain
+- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri, Tatya Tope, Bindusara and Ashoka's edicts in Greek/Aramaic (Kandahar), INA trials at the Red Fort 1945, Siege of Kut 1916 (careful), Indian textiles: Dhaka muslin

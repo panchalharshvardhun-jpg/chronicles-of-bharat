@@ -67,8 +67,10 @@ LEX = {
  "patna": "pˈəʈnɑː", "jhansi": "dʒʰˈɑːnsiː", "lakshmibai": "lˈəkʃmiːbɑːiː", "manikarnika": "məɳɪkˈəɾɳɪkɑː", "gangadhar": "ɡˈəŋɡɑːdʰəɾ",
  "damodar": "dˈɑːmoːdəɾ", "kalpi": "kˈɑːlpiː", "gwalior": "ɡʋˈɑːlɪjəɾ", "tatya": "tˈɑːtjɑː", "tope": "tˈoːpeː", "rani": "ɾˈɑːniː",
  "mehrgarh": "mˈeːhəɾɡəɽ", "kozhikode": "koːɻɪkˈoːɖ", "calicut": "kˈælɪkət",
+ "netaji": "neːtˈɑːdʒiː", "subhas": "sʊbʰˈɑːʃ", "abid": "ˈɑːbɪd", "hasan": "hˈəsən", "azad": "ɑːzˈɑːd", "hind": "hˈɪnd",
+ "sabang": "sˈɑːbɑŋ", "cuttack": "kˈəʈʈək", "chalo": "tʃˈəloː", "dilli": "dˈɪlliː", "kiel": "kˈiːl",
+ "khudadad": "kʰʊdɑːdˈɑːd", "khan": "kʰˈɑːn", "hollebeke": "hˈɔləbeːkə", "chhint": "tʃʰˈiːɳʈ",
 }
-
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)
 def indianise(ph):
     for a, b in [("ɚɹ", "əɾ"), ("ɹɹ", "ɹ"), ("ɚ", "əɾ"), ("ɝ", "əɾ"), ("ɜː", "əɾ"), ("oʊ", "oː"), ("eɪ", "eː"), ("ɹ", "ɾ"), ("θ", "t"), ("ð", "d"),

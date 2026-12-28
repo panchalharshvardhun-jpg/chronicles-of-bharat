@@ -1,12 +1,13 @@
 """3D clips for reels (Blender, module bpy). Usage: python3 pipeline/clips3d.py <shot> <frames_dir> [frame,frame]
-Shots: pepper_fleet pepper_coast temple_map ww2_map jhansi_map maurya_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
+Shots: bose_sea1 bose_sea2 (Netaji's submarines) wwi_map (Indian Army WWI) calico_map (EIC cotton ships) | pepper_fleet pepper_coast temple_map ww2_map jhansi_map maurya_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
 New shots: add a duration to DUR and a camera/route branch. Then smooth to 30 fps with the ffmpeg line in RUNBOOK.md."""
 import bpy,math,random,sys,time,pickle,os
 from mathutils import Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 random.seed(5);var=sys.argv[1];outd=sys.argv[2]
-FPS3=12;DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13,jhansi_map=8.5,maurya_map=7.4)[var];N=int(DUR*FPS3)+1
-which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map','jhansi_map','maurya_map') else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
+FPS3=int(os.environ.get("FPS3","12"));DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13,jhansi_map=8.5,maurya_map=7.4,bose_sea1=6.1,bose_sea2=7.0,wwi_map=7.2,calico_map=6.8,wwi_flanders=7.67,calico_india=6.51)[var];N=int(DUR*FPS3)+1
+J=('bose_sea1','bose_sea2','wwi_map','calico_map','wwi_flanders','calico_india')
+which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map','jhansi_map','maurya_map')+J else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;L=S.collection.objects.link
 def mat(n,c,c2=None,scale=3,bump=.3,rough=.6,metal=0,em=0,dist=.05):
     m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;b=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
@@ -43,7 +44,7 @@ if which=='map':
     from shapely.geometry import Polygon,box as sb
     from shapely.ops import unary_union
     d=pickle.load(open(ROOT+'/assets/world.pkl','rb'));P=lambda lo,la:((lo-85)*.3,(la-12)*.3)
-    u=unary_union([Polygon(r).buffer(.03) for c in d['countries'] for r in c['rings'] if len(r)>3]).intersection(sb(-20 if var=='ww2_map' else 8,-30,150,74))
+    u=unary_union([Polygon(r).buffer(.03) for c in d['countries'] for r in c['rings'] if len(r)>3]).intersection(sb(-25 if var in J else -20 if var=='ww2_map' else 8,-42 if var in J else -30,150,74))
     land=mat('land',(.86,.66,.38),(.68,.47,.24),1.6,.5,.75);edge=mat('edge',(.5,.27,.11));sea=mat('sea',(.05,.24,.28),(.03,.15,.2),1.2,.6,.28,dist=.12)
     for g in getattr(u,'geoms',[u]):
         if g.area<.15:continue
@@ -130,6 +131,56 @@ if which=='map':
             n0=set(bpy.data.objects);flag(lo,la,so,1.2);FL.append(([(o,tuple(o.scale),o.location.z) for o in set(bpy.data.objects)-n0],u))
             txt(nm,lo+dx,la+dy,.6,tk,0,.24)
         txt('MAGADHA',86.8,22.3,.75,edge,0,.24);txt('Arabian Sea',64.5,17.5,.8,ink,0)
+    elif var in J:
+        so=bpy.data.materials['saf'];lb=mat('lb',(.95,.85,.6));FL=[];VE=[]
+        def sub(s,m):
+            e=empty();e.scale=(s,)*3;ball((0,0,0),(1,.13,.11),m,e,32);box((.12,0,.15),(.34,.09,.2),m,.02,e);box((-.86,0,.06),(.05,.32,.04),m,0,e);box((-.86,0,.1),(.05,.04,.18),m,0,e)
+            cyl((.2,0,.3),.012,.16,tk,e,8);return e
+        def flagu(lo,la,u,h=1.1,w=1.0):
+            n0=set(bpy.data.objects);flag(lo,la,so,h,w);FL.append(([(o,tuple(o.scale),o.location.z) for o in set(bpy.data.objects)-n0],u))
+        def route(pts,a0,a1,n=60,r=.05):
+            R=path(pts,300)
+            for i in range(n):x,y=at(R,i/(n-1));dots.append((ball((x,y,.2),(r,r,r*.7),glow,None,10),a0+(a1-a0)*i/(n-1)))
+            return R
+        if var=='bose_sea1':
+            RT=route([(10.1,54.4),(7.5,57.6),(1,59.8),(-8,58.5),(-16,50),(-21,35),(-22,18),(-14,2),(-1,-9),(8,-22),(14,-34),(20,-38),(31,-36),(41,-31.5),(48.5,-28.5)],.0,1.0,90)
+            dk2=mat('ub',(.16,.17,.18),rough=.45,metal=.3);VE=[(sub(1.0,dk2),RT,0,0,1)]
+            flagu(10.1,54.4,-.1,.9,.8);flagu(48.5,-28.5,.97,.9,.8)
+            txt('Kiel',12.5,56.3,.6,lb,0,.06);txt('AFRICA',20,8,1.2,tk,0,.24);txt('EUROPE',18,49,1.0,tk,0,.24);txt('Atlantic Ocean',-31,15,.75,ink,0);txt('Madagascar',47,-18.5,.55,lb,0,.24);txt('Cape of Good Hope',24,-40.5,.5,lb,0,.06)
+        elif var=='bose_sea2':
+            RT=route([(48.5,-28.5),(56,-24),(64,-17),(73,-9),(82,-2),(90,3.5),(95.3,5.9)],.08,1.0,70)
+            dk2=mat('ub',(.16,.17,.18),rough=.45,metal=.3);jp=mat('ij',(.12,.14,.17),rough=.45,metal=.3)
+            u1=sub(1.0,dk2);x,y=P(50.8,-32.3);u1.location=(x,y,.04);u1.rotation_euler=(0,0,.55)
+            VE=[(sub(1.05,jp),RT,0,.08,1)]
+            flagu(48.5,-28.5,-.1,.9,.8);flagu(95.3,5.9,.97,.9,.8)
+            txt('Madagascar',47,-18.5,.55,lb,0,.24);txt('Indian Ocean',70,-22,.8,ink,0);txt('INDIA',79,21,1.1,tk,0,.24);txt('Sabang',96.5,8.6,.6,lb,0,.06);txt('SUMATRA',101,-1,.75,tk,0,.24)
+        elif var=='wwi_map':
+            B=(72.8,18.9)
+            R1=route([B,(62,14.5),(50,12.6),(43.6,12.6),(39,18.5),(34.5,26),(32.5,30.2),(30,32.6),(22,34.5),(12,38),(7,42.2),(5.4,43.3),(4.6,46.5),(3.5,49.2),(2.9,50.8)],.0,.72,90)
+            R3=route([B,(63,22.5),(57.5,25.8),(52,27.6),(48.8,29.6),(47.8,30.5)],.08,.38,40)
+            R4=route([B,(62,9),(50,1),(43,-3.8),(39.1,-5.1)],.18,.5,40)
+            R2=route([(30,32.6),(27.5,35.5),(25.6,38.6),(26.3,40.2)],.5,.72,30)
+            VE=[(ship(.75),R1,0,0,.72)]
+            for lo,la,u in((2.9,50.8,.72),(26.3,40.2,.72),(32.3,30.4,.45),(47.8,30.5,.38),(39.1,-5.1,.5)):flagu(lo,la,u,1.3)
+            txt('INDIA',79,22,1.3,tk,0,.24);txt('FRANCE',-2,46,1.0,tk,0,.24);txt('EGYPT',29,25,1.0,tk,0,.24);txt('EAST AFRICA',33,-1,.85,tk,0,.24)
+            txt('Flanders',2.9,54.3,1.0,lb,0,.24);txt('Gallipoli',26.3,43.8,1.0,lb,0,.24);txt('Mesopotamia',47.5,34.5,1.0,lb,0,.24);txt('Arabian Sea',63.5,14.5,.9,ink,0);txt('Mediterranean',18,35.8,.7,ink,0)
+        elif var=='wwi_flanders':
+            route([(4.4,44.5),(4.3,46.5),(3.6,48.6),(2.9,50.8)],.0,.3,40,.02)
+            flagu(2.9,50.8,.3,.6,.55)
+            txt('Hollebeke',2.9,50.3,.24,tk,0,.24);txt('BELGIUM',5.7,51.0,.26,tk,0,.24);txt('FRANCE',2.4,48.55,.3,tk,0,.24);txt('31 October 1914',2.9,49.72,.17,tk,0,.24);txt('North Sea',2.0,52.6,.22,ink,0)
+        elif var=='calico_india':
+            route([(78.4,17.4),(79.6,16.9),(81.2,16.2)],.42,.58,20,.03)
+            RT=route([(81.2,16.2),(82.6,11),(82.6,7.5),(80.5,4.6),(76,1)],.62,1.0,30,.03)
+            VE=[(ship(.42),RT,0,.62,1.05)]
+            flagu(88.3,22.6,.1,.8,.7);flagu(78.4,17.4,.32,.8,.7);flagu(81.2,16.2,.52,.8,.7)
+            txt('Bengal',90.6,24.2,.45,lb,0,.24);txt('Golconda',80.0,18.9,.45,lb,0,.24);txt('Coromandel Coast',84.8,14.3,.4,lb,0,.06);txt('Bay of Bengal',88.5,15.5,.55,ink,0)
+        else:
+            RT=route([(81.2,16.2),(82.6,7.5),(80.5,4.6),(70,-8),(52,-28),(33,-37.5),(19,-37),(9,-26),(0,-11),(-14,4),(-24,20),(-21,37),(-11,47),(-5,49.7),(0.5,51)],.0,1.0,100)
+            R2=route([(88.3,21.6),(86,14.5),(82.6,7.5)],.0,.06,14)
+            VE=[(ship(.6),RT,0,0,1),(ship(.5),RT,-.012,0,1),(ship(.5),RT,-.024,0,1)]
+            flagu(81.2,16.2,-.1,1.1);flagu(0.5,51.2,.97,1.1)
+            txt('INDIA',78.5,22,1.2,tk,0,.24);txt('AFRICA',20,6,1.4,tk,0,.24);txt('ENGLAND',-5,55.3,.75,tk,0,.24);txt('Coromandel',78.2,15.6,.5,lb,0,.24);txt('London',2.0,53.6,.6,lb,0,.06)
+            txt('Indian Ocean',68,-20,.9,ink,0);txt('Atlantic Ocean',-31,10,.9,ink,0);txt('Cape of Good Hope',24,-40.5,.5,lb,0,.06)
     elif var!='temple_map':
         LP=path([(43.4,12.4),(46.5,12.0),(51.8,12.9),(60,13.2),(68,12.2),(75.7,10.2)])
         form=[(0,0,.46),(-.05,.62,.36),(-.055,-.62,.36),(-.11,.12,.34),(-.125,1.1,.3),(-.12,-1.1,.3)]
@@ -146,6 +197,24 @@ if which=='map':
     bg.inputs[0].default_value=(.5,.55,.65,1);bg.inputs[1].default_value=.35;sun((.75,-.65,.2),3.3,(1,.8,.56),.06);C.lens=33;C.dof.use_dof=True;C.dof.aperture_fstop=.4
     def pose(f):
         t=f/(N-1);k=ez(t)
+        if var in J:
+            for o,u in dots:o.hide_render=not(u<t*1.02)
+            for obs,u in FL:
+                g=max(0,min(1,(t-u+.04)/.1))
+                for o,sc,z0 in obs:o.hide_render=g<=0;o.scale=(sc[0],sc[1],sc[2]*max(.001,g));o.location.z=.2+(z0-.2)*max(.001,g)
+            for e,R,dt,a0,a1 in VE:
+                u=max(.003,min(.997,(t-a0)/(a1-a0)+dt))
+                x,y=at(R,u);x2,y2=at(R,min(1,u+.01));a=math.atan2(y2-y,x2-x);ff=f*12/FPS3;e.location=(x,y,.04+.015*math.sin(ff*.5+dt*40));e.rotation_euler=(.04*math.sin(ff*.4+dt*30),.03*math.sin(ff*.45),a)
+            if var=='wwi_map':X,Y=P(70-40*k,20+10*k);look((X,Y-10-7*k,12+12*k),(X,Y+1,0))
+            elif var=='wwi_flanders':X,Y=P(2.9,50.6);a=-.35+.5*k;r=3.6-.6*k;look((X+r*math.sin(a),Y-r*math.cos(a),3.6-.8*k),(X,Y+.1,0));C.dof.aperture_fstop=2
+            elif var=='calico_india':X,Y=P(81.5-1*k,18.5-2*k);look((X+.8-1.6*k,Y-6.5+.8*k,7.5-1.2*k),(X,Y+.4,0))
+            else:
+                R=VE[0][1];g=lambda v:at(R,max(0,min(1,v)))
+                tt=max(0,min(1,(t-.08)/.92)) if var=='bose_sea2' else t
+                X,Y=[sum(c)/5 for c in zip(*[g(tt+d) for d in(-.06,-.03,0,.03,.06)])]
+                hh={'bose_sea1':11,'bose_sea2':10,'calico_map':11}[var]
+                look((X,Y-hh*.75,hh),(X,Y+.4,0))
+            C.dof.focus_distance=(Vector((X,Y,0))-cam.location).length;return
         if var in('jhansi_map','maurya_map'):
             for o,u in dots:o.hide_render=not(u<t*1.02)
             for obs,u in FL:
