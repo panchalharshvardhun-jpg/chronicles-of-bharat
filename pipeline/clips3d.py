@@ -1,13 +1,13 @@
 """3D clips for reels (Blender, module bpy). Usage: python3 pipeline/clips3d.py <shot> <frames_dir> [frame,frame]
-Shots: bose_sea1 bose_sea2 (Netaji's submarines) wwi_map (Indian Army WWI) calico_map (EIC cotton ships) | pepper_fleet pepper_coast temple_map ww2_map jhansi_map maurya_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
+Shots: vasco_sea vasco_calicut (da Gama) xz_route xz_india (Xuanzang) | kargil_map kargil_tiger (Kargil relief) | bose_sea1 bose_sea2 (Netaji's submarines) wwi_map (Indian Army WWI) calico_map (EIC cotton ships) | pepper_fleet pepper_coast temple_map ww2_map jhansi_map maurya_map (living map) | temple_fly temple_rise (Big Temple) | taj_fly taj_rise (Taj Mahal) | pepper_jar.
 New shots: add a duration to DUR and a camera/route branch. Then smooth to 30 fps with the ffmpeg line in RUNBOOK.md."""
 import bpy,math,random,sys,time,pickle,os
 from mathutils import Vector
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 random.seed(5);var=sys.argv[1];outd=sys.argv[2]
-FPS3=int(os.environ.get("FPS3","12"));DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13,jhansi_map=8.5,maurya_map=7.4,bose_sea1=6.1,bose_sea2=7.0,wwi_map=7.2,calico_map=6.8,wwi_flanders=7.67,calico_india=6.51)[var];N=int(DUR*FPS3)+1
-J=('bose_sea1','bose_sea2','wwi_map','calico_map','wwi_flanders','calico_india')
-which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map','jhansi_map','maurya_map')+J else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
+FPS3=int(os.environ.get("FPS3","12"));DUR=dict(pepper_fleet=6.92,pepper_coast=5.01,pepper_jar=7.77,temple_fly=5.58,temple_map=3.13,temple_rise=6.22,taj_fly=6.97,taj_rise=5.51,ww2_map=5.13,jhansi_map=8.5,maurya_map=7.4,bose_sea1=6.1,bose_sea2=7.0,wwi_map=7.2,calico_map=6.8,wwi_flanders=7.67,calico_india=6.51,vasco_sea=6.93,vasco_calicut=6.69,xz_route=6.6,xz_india=6.36,kargil_map=5.44,kargil_tiger=7.25)[var];N=int(DUR*FPS3)+1
+J=('bose_sea1','bose_sea2','wwi_map','calico_map','wwi_flanders','calico_india','vasco_sea','vasco_calicut','xz_route','xz_india')
+which='map' if var in('pepper_fleet','pepper_coast','temple_map','ww2_map','jhansi_map','maurya_map')+J else 'peaks' if 'kargil' in var else 'temple' if 'temple' in var else 'taj' if 'taj' in var else 'jar'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;L=S.collection.objects.link
 def mat(n,c,c2=None,scale=3,bump=.3,rough=.6,metal=0,em=0,dist=.05):
     m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;b=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Roughness'].default_value=rough;b.inputs['Metallic'].default_value=metal
@@ -142,7 +142,31 @@ if which=='map':
             R=path(pts,300)
             for i in range(n):x,y=at(R,i/(n-1));dots.append((ball((x,y,.2),(r,r,r*.7),glow,None,10),a0+(a1-a0)*i/(n-1)))
             return R
-        if var=='bose_sea1':
+        def monk(s):
+            e=empty();e.scale=(s,)*3;cyl((0,0,.32),.16,.64,saf,e,16,.07);ball((0,0,.74),(.09,.09,.1),mat('skin',(.62,.4,.25)),e,16)
+            cyl((.17,.02,.45),.012,.95,wood,e,8);box((-.14,0,.42),(.12,.2,.3),mat('pack',(.42,.26,.12)),.02,e);return e
+        if var=='vasco_sea':
+            RT=route([(-9.2,38.7),(-14,28),(-20,15),(-24,0),(-21,-16),(-10,-30),(6,-37.5),(19,-36.5),(29,-32),(36.5,-24),(42.6,-14),(42.0,-3.6)],.0,1.0,90)
+            VE=[(ship(.6),RT,0,0,1),(ship(.5),RT,-.03,0,1),(ship(.5),RT,-.06,0,1)]
+            flagu(-9.2,38.7,-.1,1.0);flagu(40.1,-3.2,.97,1.0)
+            txt('Lisbon',-14.5,40.5,.6,lb,0,.06);txt('AFRICA',20,6,1.4,tk,0,.24);txt('Atlantic Ocean',-31,12,.8,ink,0);txt('Cape of Good Hope',22,-40.5,.5,lb,0,.06);txt('Malindi',45.5,-4.5,.6,lb,0,.06)
+        elif var=='vasco_calicut':
+            RT=route([(42.0,-3.6),(47,0.5),(55,4),(63,7.5),(70,10),(75.4,11.25)],.08,1.0,70)
+            VE=[(ship(.6),RT,0,.08,1),(ship(.5),RT,-.035,.08,1),(ship(.5),RT,-.07,.08,1)]
+            flagu(40.1,-3.2,-.1,1.0);flagu(75.78,11.25,.97,1.0)
+            txt('Malindi',45.5,-6.0,.6,lb,0,.06);txt('AFRICA',33,4,1.2,tk,0,.24);txt('INDIA',79,21,1.2,tk,0,.24);txt('Arabian Sea',62,14,.8,ink,0);txt('Calicut',70.5,8.6,.65,lb,0,.06);txt('Indian Ocean',57,-5,.8,ink,0)
+        elif var=='xz_route':
+            RT=route([(108.9,34.3),(103.8,36.1),(98.5,39.8),(94.7,40.1),(89.2,42.9),(83,41.7),(75.3,42.8),(70.5,40.8),(67,39.65),(66.9,36.75),(67.8,34.8),(70,34.4),(71.6,34.0),(73.5,34.2),(74.8,34.1)],.0,1.0,100,.045)
+            VE=[(monk(1.15),RT,0,0,1)]
+            for lo,la,u in((108.9,34.3,-.1),(89.2,42.9,.3),(67,39.65,.6),(67.8,34.8,.76),(71.6,34.0,.88)):flagu(lo,la,u,1.0,.85)
+            txt("Chang'an",108.9,31.6,.8,lb,0,.24);txt('Turfan',89.2,45.3,.8,lb,0,.24);txt('Samarkand',67,42.0,.8,lb,0,.24);txt('Bamiyan',64.5,33.2,.75,lb,0,.24);txt('Gandhara',71.6,31.9,.75,lb,0,.24)
+            txt('Taklamakan Desert',83,38.6,.6,ink,0,.24);txt('CHINA',104,40,1.1,tk,0,.24)
+        elif var=='xz_india':
+            RT=route([(74.8,34.1),(75.6,31.5),(77.2,28.9),(78.8,27.6),(79.9,27.05),(81.85,25.45),(83,25.3),(85.44,25.13)],.05,.95,70,.04)
+            VE=[(monk(.85),RT,0,.05,.95)]
+            flagu(74.8,34.1,-.1,.9,.8);flagu(79.92,27.05,.42,.9,.8);flagu(85.44,25.13,.9,1.1,.9)
+            txt('Kashmir',72.3,34.8,.55,lb,0,.24);txt('Kanauj',78.6,25.7,.55,lb,0,.24);txt('Nalanda',86.2,23.4,.65,lb,0,.24);txt('INDIA',80,21.5,1.0,tk,0,.24);txt('Ganga',83.5,26.4,.45,ink,0,.24)
+        elif var=='bose_sea1':
             RT=route([(10.1,54.4),(7.5,57.6),(1,59.8),(-8,58.5),(-16,50),(-21,35),(-22,18),(-14,2),(-1,-9),(8,-22),(14,-34),(20,-38),(31,-36),(41,-31.5),(48.5,-28.5)],.0,1.0,90)
             dk2=mat('ub',(.16,.17,.18),rough=.45,metal=.3);VE=[(sub(1.0,dk2),RT,0,0,1)]
             flagu(10.1,54.4,-.1,.9,.8);flagu(48.5,-28.5,.97,.9,.8)
@@ -208,11 +232,12 @@ if which=='map':
             if var=='wwi_map':X,Y=P(70-40*k,20+10*k);look((X,Y-10-7*k,12+12*k),(X,Y+1,0))
             elif var=='wwi_flanders':X,Y=P(2.9,50.6);a=-.35+.5*k;r=3.6-.6*k;look((X+r*math.sin(a),Y-r*math.cos(a),3.6-.8*k),(X,Y+.1,0));C.dof.aperture_fstop=2
             elif var=='calico_india':X,Y=P(81.5-1*k,18.5-2*k);look((X+.8-1.6*k,Y-6.5+.8*k,7.5-1.2*k),(X,Y+.4,0))
+            elif var=='xz_india':X,Y=P(77.3+5.7*k,29.5-3.5*k);look((X-1.2+1.8*k,Y-6.8+.6*k,7.0-.8*k),(X,Y+.4,0))
             else:
                 R=VE[0][1];g=lambda v:at(R,max(0,min(1,v)))
-                tt=max(0,min(1,(t-.08)/.92)) if var=='bose_sea2' else t
+                tt=max(0,min(1,(t-.08)/.92)) if var in('bose_sea2','vasco_calicut') else t
                 X,Y=[sum(c)/5 for c in zip(*[g(tt+d) for d in(-.06,-.03,0,.03,.06)])]
-                hh={'bose_sea1':11,'bose_sea2':10,'calico_map':11}[var]
+                hh={'bose_sea1':11,'bose_sea2':10,'calico_map':11,'vasco_sea':11,'vasco_calicut':10,'xz_route':10}[var]
                 look((X,Y-hh*.75,hh),(X,Y+.4,0))
             C.dof.focus_distance=(Vector((X,Y,0))-cam.location).length;return
         if var in('jhansi_map','maurya_map'):
@@ -235,6 +260,66 @@ if which=='map':
         elif var=='pepper_coast':X,Y=P(75.6,10.8);ca=(X-2.6+1.0*k,Y-4.6+.9*k,4.0-1.0*k);tg=(X-.35+.2*k,Y+.3,.3);x,y=X,Y
         else:X,Y=P(80.4,11.6);ca=(X+.8-.5*k,Y-5.4+1.6*k,4.8-1.2*k);tg=(X,Y+.35,.3);x,y=X,Y
         look(ca,tg);C.dof.focus_distance=(Vector((x,y,.3))-cam.location).length
+elif which=='peaks':
+    X=lambda lo:(lo-75.92)*16.4;Y=lambda la:(la-34.5)*20
+    RD=[(X(a),Y(b)) for a,b in((75.35,34.27),(75.55,34.35),(75.76,34.43),(75.9,34.46),(76.02,34.52),(76.13,34.55),(76.3,34.56),(76.55,34.6))]
+    TOL=(X(75.79),Y(34.49));TIG=(X(75.70),Y(34.555));DRAS=(X(75.76),Y(34.43));KAR=(X(76.13),Y(34.55))
+    def droad(x,y):
+        b=9
+        for (x1,y1),(x2,y2) in zip(RD,RD[1:]):
+            dx,dy=x2-x1,y2-y1;u=max(0,min(1,((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy)));b=min(b,math.hypot(x-x1-u*dx,y-y1-u*dy))
+        return b
+    HL=[(random.uniform(-11,11),random.uniform(-8,10),random.uniform(.4,1.0),random.uniform(.5,1.2)) for i in range(90)]
+    NP=[(TOL[0],TOL[1],1.1,.42),(TIG[0],TIG[1],1.5,.45)]
+    def H(x,y):
+        g=sum(a*math.exp(-((x-hx)**2+(y-hy)**2)/(2*s*s)) for hx,hy,a,s in HL);v=min(1,droad(x,y)/1.4);v=v*v*(3-2*v)
+        from mathutils import noise as mn
+        r=mn.ridged_multi_fractal(Vector((x*.42,y*.42,3.7)),.9,2.1,5,1.0,2.2)
+        g=.18+(g*.55+.42*r)*(.1+.9*v)
+        return g+sum(a*math.exp(-((x-hx)**2+(y-hy)**2)/(2*s*s)) for hx,hy,a,s in NP)
+    n=170;v=[];fa=[]
+    for j in range(n):
+        for i in range(n):x=-12+24*i/(n-1);y=-9+20*j/(n-1);v.append((x,y,H(x,y)))
+    for j in range(n-1):
+        for i in range(n-1):q=j*n+i;fa.append((q,q+1,q+n+1,q+n))
+    rk=bpy.data.materials.new('rk');rk.use_nodes=True;t_=rk.node_tree;b=next(x for x in t_.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Roughness'].default_value=.85
+    g=t_.nodes.new('ShaderNodeNewGeometry');sx=t_.nodes.new('ShaderNodeSeparateXYZ');no=t_.nodes.new('ShaderNodeTexNoise');no.inputs['Scale'].default_value=2.5;no.inputs['Detail'].default_value=8
+    ad=t_.nodes.new('ShaderNodeMath');ad.operation='MULTIPLY_ADD';ad.inputs[1].default_value=.55
+    mr=t_.nodes.new('ShaderNodeMapRange');mr.inputs['From Min'].default_value=.1;mr.inputs['From Max'].default_value=3.4
+    cr_=t_.nodes.new('ShaderNodeValToRGB');e=cr_.color_ramp.elements;e[0].position=.12;e[0].color=(.3,.22,.15,1);e[1].position=.68;e[1].color=(.95,.95,.97,1);m_=e.new(.4);m_.color=(.5,.4,.31,1);m_=e.new(.55);m_.color=(.6,.55,.5,1);m_=e.new(.62);m_.color=(.88,.87,.86,1)
+    t_.links.new(g.outputs['Position'],sx.inputs[0]);t_.links.new(g.outputs['Position'],no.inputs['Vector']);t_.links.new(no.outputs[0],ad.inputs[0]);t_.links.new(sx.outputs[2],ad.inputs[2])
+    t_.links.new(ad.outputs[0],mr.inputs['Value']);t_.links.new(mr.outputs[0],cr_.inputs[0]);t_.links.new(cr_.outputs[0],b.inputs['Base Color'])
+    bu=t_.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.35;t_.links.new(no.outputs[0],bu.inputs['Height']);t_.links.new(bu.outputs[0],b.inputs['Normal'])
+    mesh('terrain',v,fa,rk)
+    glow=mat('glow',(1,.55,.12),em=3.5);RP=[]
+    for (x1,y1),(x2,y2) in zip(RD,RD[1:]):
+        L_=math.hypot(x2-x1,y2-y1)
+        for k_ in range(int(L_/.12)):u=k_/int(L_/.12);x,y=x1+u*(x2-x1),y1+u*(y2-y1);ball((x,y,H(x,y)+.03),(.035,.035,.025),glow,None,8)
+    f_=bpy.data.fonts.load(ROOT+'/assets/fonts/Cardo-Bold.ttf');lab=mat('lab',(.98,.92,.75),em=.6);tk=mat('tk',(.28,.1,.04))
+    def tx(s_,x,y,z,sz,m=lab):
+        c=bpy.data.curves.new('t','FONT');c.body=s_;c.font=f_;c.size=sz;c.align_x='CENTER';c.extrude=.01;o=bpy.data.objects.new('t',c);L(o);o.location=(x,y,z);o.rotation_euler=(math.pi/2-.35,0,0);c.materials.append(m);return o
+    sf=mat('sf',(.95,.45,.08));wh=mat('wh',(.96,.95,.92));gr=mat('gr',(.08,.45,.12));nv=mat('nv',(.05,.08,.4),em=.5);FL=[]
+    def tri(x,y,u,h=.75):
+        n0=set(bpy.data.objects);z0=H(x,y);cyl((x,y,z0+h/2),.014,h,wood)
+        for k_,m in enumerate((sf,wh,gr)):
+            zz=z0+h-.03-k_*.09;mesh('fl',[(x+.4*i/8,y+.03*math.sin(i*.9),z) for i in range(9) for z in(zz-.09,zz)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(8)],m)
+        ball((x+.2,y-.025,z0+h-.165),(.032,.006,.032),nv,None,12)
+        FL.append(([(o,tuple(o.scale),o.location.z,z0) for o in set(bpy.data.objects)-n0],u))
+    tx('Dras',DRAS[0],DRAS[1]-.35,H(*DRAS)+.5,.42);tx('Kargil',KAR[0],KAR[1]-.35,H(*KAR)+.5,.42);tx('to Leh',X(76.5),Y(34.58)-.3,H(X(76.5),Y(34.58))+.4,.24)
+    tx('Tololing',TOL[0]+.1,TOL[1],H(*TOL)+(.85 if var=='kargil_tiger' else .35),.4);tx('Tiger Hill',TIG[0],TIG[1],H(*TIG)+(.85 if var=='kargil_tiger' else .35),.42)
+    if var=='kargil_tiger':tri(TOL[0],TOL[1],.18);tri(TIG[0],TIG[1],.62)
+    tc=wt.nodes.new('ShaderNodeTexCoord');sp=wt.nodes.new('ShaderNodeSeparateXYZ');rp=wt.nodes.new('ShaderNodeValToRGB');e=rp.color_ramp.elements;e[0].position=0;e[0].color=(.98,.78,.55,1);e[1].position=.62;e[1].color=(.08,.22,.55,1);m_=e.new(.3);m_.color=(.55,.66,.85,1)
+    wt.links.new(tc.outputs['Generated'],sp.inputs[0]);wt.links.new(sp.outputs[2],rp.inputs[0]);wt.links.new(rp.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=.7
+    sun((1.05,.15,-.75),4.2,(1,.82,.62),.05);C.lens=30;C.dof.use_dof=False
+    def pose(f):
+        t=f/(N-1);k=ez(t)
+        for obs,u in FL:
+            g_=max(0,min(1,(t-u+.04)/.1))
+            for o,sc,z0,zb in obs:o.hide_render=g_<=0;o.scale=(sc[0],sc[1],sc[2]*max(.001,g_));o.location.z=zb+(z0-zb)*max(.001,g_)
+        if var=='kargil_map':x=-3.0+4.6*k;y=-.3+.6*k;look((x-1.4+.8*k,y-7.6+1.0*k,7.6-.9*k),(x+.3,y+1.2,.6))
+        else:
+            w=ez(max(0,min(1,(t-.32)/.36)));x=TOL[0]+(TIG[0]-TOL[0])*w;y=TOL[1]+(TIG[1]-TOL[1])*w;a=-.35+.55*k
+            look((x+3.9*math.sin(a),y-3.9*math.cos(a),H(x,y)+2.4-.3*k),(x,y+.3,H(x,y)+.1))
 elif which=='temple':
     gr=mat('granite',(.72,.46,.27),(.45,.25,.14),2.6,.6,.8);gr2=mat('granite2',(.6,.35,.2),(.32,.16,.09),4,.7,.85);dk=mat('dark',(.05,.025,.02));gold=mat('gold',(1,.6,.15),rough=.22,metal=1);sand=mat('sand',(.62,.4,.23),(.42,.25,.14),1.2,.5,.9)
     bpy.ops.mesh.primitive_plane_add(size=300);fin(bpy.context.object,sand)

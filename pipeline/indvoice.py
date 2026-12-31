@@ -70,6 +70,10 @@ LEX = {
  "netaji": "neːtˈɑːdʒiː", "subhas": "sʊbʰˈɑːʃ", "abid": "ˈɑːbɪd", "hasan": "hˈəsən", "azad": "ɑːzˈɑːd", "hind": "hˈɪnd",
  "sabang": "sˈɑːbɑŋ", "cuttack": "kˈəʈʈək", "chalo": "tʃˈəloː", "dilli": "dˈɪlliː", "kiel": "kˈiːl",
  "khudadad": "kʰʊdɑːdˈɑːd", "khan": "kʰˈɑːn", "hollebeke": "hˈɔləbeːkə", "chhint": "tʃʰˈiːɳʈ",
+ "kargil": "kˈəɾɡɪl", "safed": "səfˈeːd", "sagar": "sˈɑːɡəɾ", "tololing": "toːloːlˈɪŋ", "batra": "bˈətɾɑː", "yeh": "jˈeː", "dil": "dˈɪl",
+ "maange": "mˈɑːŋɡeː", "param": "pˈəɾəm", "vir": "ʋˈiːɾ", "leh": "lˈeː", "ladakh": "lədˈɑːkʰ", "dras": "dɾˈɑːs",
+ "shilabhadra": "ʃiːləbʰˈədɾə", "harsha": "hˈəɾʃə", "kanauj": "kənˈɔːdʒ", "gandhara": "ɡɑːndʰˈɑːɾə", "bamiyan": "bɑːmiːjˈɑːn",
+ "malindi": "məlˈɪndiː", "zamorin": "zˈæmɔːɹɪn", "malabar": "mˈæləbɑːɹ", "vasco": "vˈæskoʊ", "gama": "ɡˈɑːmə",
 }
 # English phonemes -> Indian English (tapped r, v/w merger, dental th, monophthong o/e)
 def indianise(ph):

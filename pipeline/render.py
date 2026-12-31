@@ -723,6 +723,17 @@ def ic_fort(cr, t):
     cr.move_to(0, -30); cr.line_to(0, -170); cr.set_line_width(6); setc(cr, INK); cr.stroke()
     w = 8*math.sin(t*4)
     cr.move_to(0, -170); cr.curve_to(40, -170 + w, 60, -150 - w, 95, -150); cr.line_to(0, -125); cr.close_path(); stroke_fill(cr, SAF, 4)
+def ic_peak(cr, t):
+    # snowy Himalayan peaks with a tricolour planted on the summit
+    cr.move_to(-210, 150); cr.line_to(-90, -40); cr.line_to(10, 150); cr.close_path(); stroke_fill(cr, hx('a5754a'))
+    cr.move_to(-120, 150); cr.line_to(30, -150); cr.line_to(200, 150); cr.close_path(); stroke_fill(cr, hx('b8875a'))
+    cr.move_to(30, -150); cr.line_to(-14, -62); cr.line_to(8, -76); cr.line_to(28, -56); cr.line_to(50, -78); cr.line_to(74, -62); cr.close_path(); stroke_fill(cr, PAPER_L, 5)
+    cr.move_to(-90, -40); cr.line_to(-118, 16); cr.line_to(-96, 6); cr.line_to(-72, 18); cr.close_path(); stroke_fill(cr, PAPER_L, 5)
+    cr.move_to(30, -150); cr.line_to(30, -250); cr.set_line_width(6); setc(cr, INK); cr.stroke()
+    w = 6*math.sin(t*4)
+    for k, c in enumerate((SAF, PAPER_L, hx('2f7a3a'))):
+        y = -248 + k*20; cr.move_to(32, y); cr.curve_to(60, y - w, 85, y + w, 112, y); cr.line_to(112, y + 20); cr.curve_to(85, y + 20 + w, 60, y + 20 - w, 32, y + 20); cr.close_path(); setc(cr, c); cr.fill()
+    cr.rectangle(32, -248, 80, 60); cr.set_line_width(4); setc(cr, INK); cr.stroke()
 def ic_gate(cr, t):
     # memorial arch (India Gate style): plinth, arch body with opening, cornice, shallow dome bowl, glowing flame
     cr.move_to(-190, 150); cr.line_to(190, 150); cr.line_to(190, 125); cr.line_to(-190, 125); cr.close_path(); stroke_fill(cr, hx('a5754a'))

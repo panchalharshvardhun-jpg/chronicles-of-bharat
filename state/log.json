@@ -504,6 +504,27 @@
    "batch": "batch11",
    "status": "queued",
    "how": "auto"
+  },
+  {
+   "id": "b12_vasco",
+   "topic": "Vasco da Gama's voyage to Calicut 1497-98 / Zamorin / spice trade",
+   "batch": "batch12",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b12_xuanzang",
+   "topic": "Xuanzang's journey to India 629-645 / Nalanda, Shilabhadra, Harsha / 657 texts",
+   "batch": "batch12",
+   "status": "queued",
+   "how": "auto"
+  },
+  {
+   "id": "b12_kargil",
+   "topic": "Kargil 1999 / Operation Vijay, Safed Sagar / Tololing, Tiger Hill / 4 PVCs / Vijay Diwas",
+   "batch": "batch12",
+   "status": "queued",
+   "how": "auto"
   }
  ],
  "ready_unposted": [],
@@ -521,7 +542,8 @@
   "24 Dec 2026 run: batch10 (4 reels) queued. New 3D shots in clips3d.py: jhansi_map (Jhansi->Kalpi->Gwalior, flags rise in turn, no mountains), maurya_map (Pataliputra->Taxila->Kandahar). flag() takes a width factor. b10_cotton and b10_population have no 3D clip. New LEX words (Chanakya, Kautilya, Arthashastra, Jhansi, Lakshmibai, Gwalior, Kalpi, Mehrgarh...). Avoided: Rani's birth year (1827 vs 1835) and death day (17 vs 18 June), 'Main apni Jhansi nahi doongi' (traditional, possibly from a 1946 novel), her role in the June 1857 killings, 'first Indian empire', Mauryan army sizes, Harappan cotton exports to Egypt/Mesopotamia (single source), exact age of the Mehrgarh bead (said 7,000+ years).",
   "25 Dec 2026 (Harsh's decision): Buffer is no longer used at all. Publisher and upload-check tasks disabled; the last scheduled Buffer post (b06_diamonds IG, 25 Dec 12:30) was deleted and unmarked. Harsh posts manually from the daily posting kit artifact (slug 47403b9d-58b6-4d5a-b74e-079cac456a12), one reel per platform per day; ticks live in its db collection 'posted'. b03_patel, b04_panchatantra, b05_madhava were re-rendered and unmarked on YouTube (Buffer had failed them on the daily limit), so they lead the YouTube queue.",
   "25 Dec 2026 (Harsh's rule): every NEW reel must have 3D animation (at least one clip scene, ideally 2-3). Reels already made stay as they are (only 6 of the 31 waiting have 3D).",
-  "28 Dec 2026 run: batch11 (3 reels, each with TWO 3D clips) queued. New 3D shots in clips3d.py (generic 'J' journey branch: route(), flagu(), sub() submarine, follow camera): bose_sea1 (Kiel->around Africa->off Madagascar), bose_sea2 (I-29 to Sabang), wwi_map (India->France/Gallipoli/Egypt/Basra/East Africa), wwi_flanders (Hollebeke close-up), calico_map (EIC fleet Coromandel->Cape->London), calico_india (Bengal/Golconda/Coromandel). Renders ~6-7 s/frame on this box (much faster than before), but slow down a lot if previews render at the same time. New icons: gate (India Gate), sub. Avoided: Bose transfer exact day (26/27/28 Apr) and spot, voyage length, 'Give me blood' quote; WWI death toll (53,486 vs CWGC), India Gate name count, overseas total; Calico 15 million yards/yr (single source), chintz from Sanskrit chitra (disputed), 1721 fines, Spitalfields riot dates."
+  "28 Dec 2026 run: batch11 (3 reels, each with TWO 3D clips) queued. New 3D shots in clips3d.py (generic 'J' journey branch: route(), flagu(), sub() submarine, follow camera): bose_sea1 (Kiel->around Africa->off Madagascar), bose_sea2 (I-29 to Sabang), wwi_map (India->France/Gallipoli/Egypt/Basra/East Africa), wwi_flanders (Hollebeke close-up), calico_map (EIC fleet Coromandel->Cape->London), calico_india (Bengal/Golconda/Coromandel). Renders ~6-7 s/frame on this box (much faster than before), but slow down a lot if previews render at the same time. New icons: gate (India Gate), sub. Avoided: Bose transfer exact day (26/27/28 Apr) and spot, voyage length, 'Give me blood' quote; WWI death toll (53,486 vs CWGC), India Gate name count, overseas total; Calico 15 million yards/yr (single source), chintz from Sanskrit chitra (disputed), 1721 fines, Spitalfields riot dates.",
+  "31 Dec 2026 run: batch12 (3 reels, each with TWO 3D clips) queued. New 3D shots in clips3d.py: vasco_sea (3 ships Lisbon->around Africa->Malindi), vasco_calicut (Malindi->Calicut), xz_route (monk figure Chang'an->Turfan->Samarkand->Bamiyan->Gandhara->Kashmir), xz_india (Kashmir->Kanauj->Nalanda), new 'peaks' branch: kargil_map (stylised relief of Dras-Kargil with glowing road), kargil_tiger (tricolour flags rise on Tololing and Tiger Hill). New icon: peak. Avoided: Vasco arrival day (18 vs 20 May), Malindi pilot's identity (disputed), cargo profit claims; Xuanzang journey length/distance, years at Nalanda, debate stories; Kargil death toll (527 vs PIB's 545), altitudes in feet, exact peak positions (relief is stylised)."
  ],
  "tiktok_posted": [
   "01_zero",

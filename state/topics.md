@@ -17,7 +17,6 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 
 ## Freedom struggle & modern politics
 - Pokhran 1998 (neutral, factual)
-- Kargil 1999 (Vijay Diwas, 26 July)
 - India's G20 presidency 2023
 
 ## Economy & tech
@@ -65,5 +64,8 @@ Every claim must be verifiable in reliable sources (encyclopaedias, museums, uni
 ## Done (28 Dec 2026 run)
 - Netaji's submarine voyage/INA (b11_bose), Indians in WWI/Khudadad Khan (b11_wwi), Calico Acts (b11_calico)
 
+## Done (31 Dec 2026 run)
+- Vasco da Gama reaches Calicut (b12_vasco), Xuanzang's journey to Nalanda (b12_xuanzang), Kargil 1999 (b12_kargil)
+
 ## New ideas
-- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri, Tatya Tope, Bindusara and Ashoka's edicts in Greek/Aramaic (Kandahar), INA trials at the Red Fort 1945, Siege of Kut 1916 (careful), Indian textiles: Dhaka muslin
+- Kalam beyond SLV-3 (Agni/President years), Rajguru & Sukhdev, other Maratha sea forts (Vijaydurg, Kolaba), Operation Flood follow-up: White Revolution vs Green Revolution, Fatehpur Sikri, Tatya Tope, Bindusara and Ashoka's edicts in Greek/Aramaic (Kandahar), INA trials at the Red Fort 1945, Siege of Kut 1916 (careful), Indian textiles: Dhaka muslin, Fa-Hien/Faxian's travels (c. 400 CE), Ibn Battuta in Delhi, Zamorin's navy and Kunjali Marakkar, Captain Manoj Pandey / Yogendra Yadav (PVC stories)
