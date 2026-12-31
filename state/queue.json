@@ -86,7 +86,9 @@
       "b04_hampi",
       "b04_1991",
       "b04_ramanujan",
-      "b05_quitindia"
+      "b05_quitindia",
+      "b04_panchatantra",
+      "b05_madhava"
     ],
     "instagram": [
       "05_nalanda",
@@ -697,6 +699,18 @@
       "id": "b06_diamonds",
       "buffer_post_id": "6b2e4ae63b7750b7ea83452f",
       "slot": "2026-12-25 12:30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b04_panchatantra",
+      "buffer_post_id": "manual",
+      "slot": "2026-12-30"
+    },
+    {
+      "channel": "youtube",
+      "id": "b05_madhava",
+      "buffer_post_id": "manual",
+      "slot": "2026-12-30"
     }
   ]
 }
